@@ -3,6 +3,8 @@ import html, json, re
 from datetime import date
 from pathlib import Path
 
+from english import english
+
 GENERIC = "Dein deutsches College Football Briefing"
 # Published under a placeholder title, or with a typo in the subtitle
 TITLE = {"new-post-4a41": "Week 2 Preview", "new-post-30ff": "Week 2 Recap", "new-post-42d1": "Week 3 Preview", "preview-week-10": "Week 10 Preview",
@@ -60,6 +62,11 @@ def long(d, lang):
     return f"{d.day}. {L_DE[d.month - 1]} {d.year}" if lang == "de" else f"{L_EN[d.month - 1]} {d.day}, {d.year}"
 
 
+def link(i, lang):
+    """Address of an issue; English pages link to the translation where there is one."""
+    return f'en/issues/{i["slug"]}/' if lang == "en" and english(i["slug"]) else f'ausgaben/{i["slug"]}/'
+
+
 def cards(lang, base=""):
     out = []
     for k, i in enumerate(load()[:6]):
@@ -67,7 +74,7 @@ def cards(lang, base=""):
         if k == 0:
             day = long(d, lang)
             new, read = ("Neu", "Jetzt lesen") if lang == "de" else ("New", "Read now")
-            out.append(f'''      <a class="ed big rv" href="{base}ausgaben/{i["slug"]}/">
+            out.append(f'''      <a class="ed big rv" href="{base}{link(i, lang)}">
         {img}
         <div class="body">
           <div class="meta"><b>{new}</b><span>{day}</span></div>
@@ -77,7 +84,7 @@ def cards(lang, base=""):
       </a>''')
         else:
             kind = i["kind"]
-            out.append(f'''      <a class="ed rv" href="{base}ausgaben/{i["slug"]}/">
+            out.append(f'''      <a class="ed rv" href="{base}{link(i, lang)}">
         {img}
         <div class="body"><div class="meta"><b>{kind}</b><span>{short(d, lang)}</span></div><h3>{title}</h3></div>
       </a>''')

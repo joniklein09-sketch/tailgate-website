@@ -31,7 +31,9 @@ def target(href):
         return None
     if u.netloc == BEEHIIV:
         m = re.match(r"/p/([\w-]+)", u.path)
-        return f"/ausgaben/{m[1]}/" if m else "/"
+        return f"/ausgaben/{m[1]}/" if m else "/teilen/" if u.path in ("/subscribe", "/recommendations") else "/"
+    if u.netloc in ("thetailgate.de", "www.thetailgate.de"):
+        return u.path or "/"
     return href
 
 

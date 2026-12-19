@@ -293,6 +293,9 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .in .ok svg { width: 40px; height: 40px; stroke-dasharray: 30; animation: tickin .4s .35s ease-out both; }
 .in .intro { margin: 0 auto; }
 .in .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 34px 0 40px; }
+.in #msg { background: var(--mist); color: var(--navy); border-radius: 6px; padding: 18px 22px; margin-bottom: 22px; }
+.in button.btn { font-family: inherit; line-height: inherit; }
+.in [hidden] { display: none; }
 .in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 @keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
@@ -339,6 +342,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
   .text .col { font-size: inherit; line-height: inherit; }
 }
 @media (max-width: 760px) {
+  .share .acts { display: grid; width: 260px; }
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
   .list svg { grid-column: 2; grid-row: 1 / span 3; }
@@ -425,7 +429,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>🟠 <strong>Was für Texas spricht: </strong></p>
 <ul><li>Das Ohio State Team, gegen das Texas in den Playoffs verloren hat, ist nicht mehr dasselbe. Ohio State hat 14 Spieler im NFL Draft verloren, darunter vier First-Rounder. Der neue Buckeyes-QB, Julian Sayin, hat in seiner College-Karriere erst 12 Pässe geworfen.</li><li>Die Longhorns hatten letzte Saison mit 22 Interceptions die beste Pass-Defense. Außerdem hat Texas 11 Auswärtsspiele in Folge gewonnen, was die längste aktive Serie ist. </li></ul>
 <p><strong>Dir gefällt was du liest? Be a friend &amp; tell a friend:)</strong></p>
-<a href="/" class="btn">Teile diesen Link mit deinen Freunden</a><h5>Add On</h5>
+<a href="/teilen/" class="btn">Teile diesen Link mit deinen Freunden</a><h5>Add On</h5>
 <h2><strong>Last But Not Least</strong></h2>
 <p>#1 Texas vs. #3 Ohio State wird nicht auf DAZN gezeigt. NO PROBLEM! </p>
 <p>Hier sind <strong>4 weitere Top Spiele</strong>, die wir dieses Wochenende auf DAZN schauen können.</p>
@@ -457,9 +461,20 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <p>PS: Wir verlinken oft Artikel von The Athletic (NY Times). Du kannst sie kostenlos lesen,  musst dir aber einen gratis Account bei <a href="https://www.nytimes.com/athletic/login2/?login_source=site_nav&amp;redirect_uri=https%3A%2F%2Fwww.nytimes.com%2Fathletic%2Fuk%2F&amp;ref_page=https%3A%2F%2Fwww.nytimes.com%2Fathletic%2Fuk%2F" target="_blank" rel="noopener">The Athletic</a> erstellen. Vertrau uns, it’s worth it🤝</p>
 </div>
-<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
+<div class="join"><h2 class="h">Bock auf mehr?</h2><p>Jeden Montag und Freitag College Football in deiner Inbox. Immer gratis.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a class="new" href="/ausgaben/college-football-week-1-recap/">Neuere Ausgabe →</a></nav>
 </article>
+<script>
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="/teilen/"]');
+  if (!a) return;
+  e.preventDefault();
+  const page = '/teilen/#' + location.pathname;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches)
+    navigator.share({ title: document.title, url: location.origin + location.pathname }).catch(x => { if (x.name !== 'AbortError') location.href = page; });
+  else location.href = page;
+});
+</script>
 </div></main>
 
 <footer>

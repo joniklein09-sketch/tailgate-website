@@ -293,6 +293,9 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .in .ok svg { width: 40px; height: 40px; stroke-dasharray: 30; animation: tickin .4s .35s ease-out both; }
 .in .intro { margin: 0 auto; }
 .in .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 34px 0 40px; }
+.in #msg { background: var(--mist); color: var(--navy); border-radius: 6px; padding: 18px 22px; margin-bottom: 22px; }
+.in button.btn { font-family: inherit; line-height: inherit; }
+.in [hidden] { display: none; }
 .in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 @keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
@@ -339,6 +342,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
   .text .col { font-size: inherit; line-height: inherit; }
 }
 @media (max-width: 760px) {
+  .share .acts { display: grid; width: 260px; }
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
   .list svg { grid-column: 2; grid-row: 1 / span 3; }
@@ -377,7 +381,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Unser Zitat des Wochenendes kommt aus Michigan. Nach dem 7:31 gegen Oregon hat Head Coach Kyle Whittingham erklärt, warum die Ducks so gut sind: Dan Lanning sei ein großartiger Coach und Recruiter, und es schade auch nicht, wenn man <a href="https://bleacherreport.com/articles/25532351-dan-lanning-shades-michigan-after-kyle-whittinghams-comments-about-oregons-nil-spending" target="_blank" rel="noopener">„$50-plus million dollars“ zur Verfügung hat</a>. Gesagt hat das wohlgemerkt der Coach von Michigan. Wir lassen das einfach mal so stehen:)</p>
 <p>Let’s dive in!</p>
 <p class="c"><em>Dir gefällt was du liest? Be a friend &amp; tell a friend :)</em></p>
-<a href="/" class="btn">Mit Freunden teilen 🤝</a><h5>Top Story</h5>
+<a href="/teilen/" class="btn">Mit Freunden teilen 🤝</a><h5>Top Story</h5>
 <h2>Escape from Death Valley</h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/30bb66c7-25f1-45a5-8c9f-d0b2f09771df/Unbenannt_-_27._Oktober_2026_um_21.55.36-35.png?t=1794778535" alt="" width="1200" height="675" loading="lazy"><figcaption>#6 Texas vs. #21 LSU (22:21)</figcaption></figure>
 <h3>#6 Texas vs. #21 LSU (22:21)</h3>
@@ -423,9 +427,20 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p class="c">Stay Crispy &amp; See you on Friday,</p>
 <figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
-<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
+<div class="join"><h2 class="h">Bock auf mehr?</h2><p>Jeden Montag und Freitag College Football in deiner Inbox. Immer gratis.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-11-preview-99a8/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-12-recap/">Neuere Ausgabe →</a></nav>
 </article>
+<script>
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="/teilen/"]');
+  if (!a) return;
+  e.preventDefault();
+  const page = '/teilen/#' + location.pathname;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches)
+    navigator.share({ title: document.title, url: location.origin + location.pathname }).catch(x => { if (x.name !== 'AbortError') location.href = page; });
+  else location.href = page;
+});
+</script>
 </div></main>
 
 <footer>

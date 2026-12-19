@@ -293,6 +293,9 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .in .ok svg { width: 40px; height: 40px; stroke-dasharray: 30; animation: tickin .4s .35s ease-out both; }
 .in .intro { margin: 0 auto; }
 .in .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 34px 0 40px; }
+.in #msg { background: var(--mist); color: var(--navy); border-radius: 6px; padding: 18px 22px; margin-bottom: 22px; }
+.in button.btn { font-family: inherit; line-height: inherit; }
+.in [hidden] { display: none; }
 .in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 @keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
@@ -339,6 +342,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
   .text .col { font-size: inherit; line-height: inherit; }
 }
 @media (max-width: 760px) {
+  .share .acts { display: grid; width: 260px; }
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
   .list svg { grid-column: 2; grid-row: 1 / span 3; }
@@ -417,15 +421,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p><strong>♦️ Texas A&amp;M gewinnt, wenn:</strong> Die O-Line der Aggies das Spiel kontrolliert. Aggies-QB Marcel Reed bringt unter Druck nur 42 % seiner Würfe an, wurde aber nur bei 25 % seiner Dropbacks unter Druck gesetzt. In der Verteidigung hat A&amp;M einen deutlichen Vorteil, wenn es Texas in Third Downs bringt. Die Aggies haben die beste Third-Down-Verteidigung des Landes und lassen nur in 21,5 % der Fälle ein First Down zu, was in den letzten 20 Jahren der zweitbeste Wert ist.</p>
 <p>🤠<strong> Texas gewinnt, wenn:</strong> Arch Manning weiterhin effizient die Offense leitet. Die Aggies erzielen durchschnittlich einen Sack bei 10,6 % der Dropbacks, was der zweitbeste Wert ist – und Manning hat sich wohlgefühlt, schnelle Pässe auf Ryan Wingo und Emmett Mosley zu werfen, die in den letzten vier Spielen zusammen 40 Catches und 785 Yards erzielt haben. In der Defense müssen die Longhorns große Spielzüge einschränken: Reed hat 43 Pässe von 20 oder mehr Yards, an zweiter Stelle hinter Ty Simpson (45) aus Alabama. Texas hat bisher 37 (also zu viele) solcher Pässe zugelassen.</p>
 <p><strong>Dir gefällt was du liest? Be a friend &amp; tell a friend:)</strong></p>
-<a href="/" class="btn">Teile diesen Link mit deinen Freunden</a><h5>A Final Note</h5>
+<a href="/teilen/" class="btn">Teile diesen Link mit deinen Freunden</a><h5>A Final Note</h5>
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir – und du kannst Teil davon sein. Diese Saison wird special!</li></ul>
 <p class="c">Stay Crispy &amp; See you on Monday,</p>
 <figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
-<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
+<div class="join"><h2 class="h">Bock auf mehr?</h2><p>Jeden Montag und Freitag College Football in deiner Inbox. Immer gratis.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-13-recap/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-14-recap/">Neuere Ausgabe →</a></nav>
 </article>
+<script>
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="/teilen/"]');
+  if (!a) return;
+  e.preventDefault();
+  const page = '/teilen/#' + location.pathname;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches)
+    navigator.share({ title: document.title, url: location.origin + location.pathname }).catch(x => { if (x.name !== 'AbortError') location.href = page; });
+  else location.href = page;
+});
+</script>
 </div></main>
 
 <footer>

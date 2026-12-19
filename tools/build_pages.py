@@ -10,7 +10,8 @@ Style, header and footer come from the home pages, so they always match.
 import html, re, shutil, subprocess, sys
 from pathlib import Path
 
-from issues import cards, load, long, short
+from english import english
+from issues import cards, link, load, long, short
 
 SITE = Path(__file__).resolve().parent.parent
 home = (SITE / "index.html").read_text(encoding="utf-8")
@@ -40,6 +41,9 @@ CSS = """
 .in .ok svg { width: 40px; height: 40px; stroke-dasharray: 30; animation: tickin .4s .35s ease-out both; }
 .in .intro { margin: 0 auto; }
 .in .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 34px 0 40px; }
+.in #msg { background: var(--mist); color: var(--navy); border-radius: 6px; padding: 18px 22px; margin-bottom: 22px; }
+.in button.btn { font-family: inherit; line-height: inherit; }
+.in [hidden] { display: none; }
 .in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 @keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
@@ -86,6 +90,7 @@ CSS = """
   .text .col { font-size: inherit; line-height: inherit; }
 }
 @media (max-width: 760px) {
+  .share .acts { display: grid; width: 260px; }
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
   .list svg { grid-column: 2; grid-row: 1 / span 3; }
@@ -167,7 +172,8 @@ def archive(lang):
     for year, rows in seasons.items():
         out.append(f'<section class="season"><h2 class="h">{"Saison" if lang == "de" else "Season"} {year}</h2>\n<ul class="list">')
         for i in rows:
-            out.append(f'<li><a href="/ausgaben/{i["slug"]}/"><time datetime="{i["date"]}">{short(i["date"], lang)}</time><b>{html.escape(i["title"])}</b><span{"" if lang == "de" else " lang=de"}>{html.escape(i["sub"])}</span>{ARROW}</a></li>')
+            en = lang == "en" and english(i["slug"])
+            out.append(f'<li><a href="/{link(i, lang)}"><time datetime="{i["date"]}">{short(i["date"], lang)}</time><b>{html.escape(i["title"])}</b><span>{html.escape(en[0] if en else i["sub"])}</span>{ARROW}</a></li>')
         out.append("</ul></section>")
     return "\n".join(out)
 
@@ -180,33 +186,68 @@ write("ausgaben", page("de", "Alle Ausgaben | The Tailgate", "Alle Ausgaben von 
 <div class="cta"><a class="btn" href="/#abo">Gratis anmelden</a></div>""", *A))
 write("en/issues", page("en", "All issues | The Tailgate", "Every issue of The Tailgate, your college football briefing in German.", f"""<span class="label">Archive</span>
 <h1 class="h">All issues</h1>
-<p class="intro">Every recap, every preview, all the drama. Pick one and start reading. All issues are in German.</p>
+<p class="intro">Every recap, every preview, all the drama. Pick one and start reading. {"" if all(english(i["slug"]) for i in load()) else "Some older issues are still in German."}</p>
 {archive("en")}
 <div class="cta"><a class="btn" href="/en/#abo">Sign up free</a></div>""", *A))
 
-rows = load()
-for k, i in enumerate(rows):
-    text = (SITE / "tools/issues" / (i["slug"] + ".html")).read_text(encoding="utf-8")
-    title, sub, d = html.escape(i["title"]), html.escape(i["sub"]), i["date"]
+# Everything that differs between the German and the English reading page
+WORDS = {
+    "de": dict(all="← Alle Ausgaben", old="← Ältere Ausgabe", new="Neuere Ausgabe →", min="Min. Lesezeit", more="Weitere Ausgaben", title="{} vom {}", about="College Football auf Deutsch",
+               join="Bock auf mehr?", when="Jeden Montag und Freitag College Football in deiner Inbox. Immer gratis.", sign="Gratis anmelden", home="/", archive="/ausgaben/", share="/teilen/"),
+    "en": dict(all="← All issues", old="← Older issue", new="Newer issue →", min="min read", more="More issues", title="{}, {}", about="College football, short and to the point",
+               join="Want more?", when="College football in your inbox every Monday and Friday. In German and always free.", sign="Sign up free", home="/en/", archive="/en/issues/", share="/en/share/"),
+}
+# The share button opens the phone's own share menu; everywhere else it leads to the share page
+SHARE = """<script>
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="%s"]');
+  if (!a) return;
+  e.preventDefault();
+  const page = '%s#' + location.pathname;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches)
+    navigator.share({ title: document.title, url: location.origin + location.pathname }).catch(x => { if (x.name !== 'AbortError') location.href = page; });
+  else location.href = page;
+});
+</script>"""
+
+
+def reading(i, lang, text, sub, older, newer, has_en):
+    w, d = WORDS[lang], i["date"]
+    title, sub = html.escape(i["title"]), html.escape(sub)
+    de_url, en_url = f'/ausgaben/{i["slug"]}/', f'/en/issues/{i["slug"]}/'
+    own = de_url if lang == "de" else en_url
     minutes = max(1, round(len(re.sub(r"<[^>]+>", " ", text).split()) / 200))
-    near = "".join(f'<a{cls} href="/ausgaben/{n["slug"]}/">{label}</a>' for n, label, cls in (
-        (rows[k + 1] if k + 1 < len(rows) else None, "← Ältere Ausgabe", ""), (rows[k - 1] if k else None, "Neuere Ausgabe →", ' class="new"')) if n)
-    own = f'/ausgaben/{i["slug"]}/'
-    head = (f'<meta property="og:title" content="{title} | The Tailgate">\n<meta property="og:description" content="{sub or "College Football auf Deutsch"}">\n'
+    if lang == "en":
+        text = re.sub(r'href="/ausgaben/([\w-]+)/"', lambda m: f'href="/{link({"slug": m[1]}, "en")}"', text).replace('href="/teilen/"', 'href="/en/share/"')
+    near = "".join(f'<a{cls} href="/{link(n, lang)}">{label}</a>' for n, label, cls in ((older, w["old"], ""), (newer, w["new"], ' class="new"')) if n)
+    head = (f'<meta property="og:title" content="{title} | The Tailgate">\n<meta property="og:description" content="{sub or w["about"]}">\n'
             f'<meta property="og:image" content="https://thetailgate.de/img/{i["photo"]}.jpg">\n<meta property="og:url" content="https://thetailgate.de{own}">\n')
-    write(f'ausgaben/{i["slug"]}', page("de", f"{title} vom {long(d, 'de')} | The Tailgate", sub or f"{title}: College Football auf Deutsch.", f"""<article class="read">
-<a class="back" href="/ausgaben/">← Alle Ausgaben</a>
+    write(own.strip("/"), page(lang, f'{w["title"].format(title, long(d, lang))} | The Tailgate', sub or f'{title}: {w["about"]}.', f"""<article class="read">
+<a class="back" href="{w["archive"]}">{w["all"]}</a>
 <header>
 <span class="label">{i["kind"]}</span>
 <h1 class="h">{title}</h1>
 {f'<p class="intro">{sub}</p>' if sub else ""}
-<p class="when"><time datetime="{d}">{long(d, "de")}</time> · {minutes} Min. Lesezeit</p>
+<p class="when"><time datetime="{d}">{long(d, lang)}</time> · {minutes} {w["min"]}</p>
 </header>
 <div class="text">
 {text}</div>
-<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
-<nav class="near" aria-label="Weitere Ausgaben">{near}</nav>
-</article>""", own, "/en/issues/", head=head, alt=False))
+<div class="join"><h2 class="h">{w["join"]}</h2><p>{w["when"]}</p><a class="btn white" href="{w["home"]}#abo">{w["sign"]}</a></div>
+<nav class="near" aria-label="{w["more"]}">{near}</nav>
+</article>
+{SHARE % (w["share"], w["share"])}""", de_url, en_url if has_en else "/en/issues/", head=head, alt=has_en, own=own))
+
+
+rows = load()
+for k, i in enumerate(rows):
+    older, newer = rows[k + 1] if k + 1 < len(rows) else None, rows[k - 1] if k else None
+    en = english(i["slug"])
+    reading(i, "de", (SITE / "tools/issues" / (i["slug"] + ".html")).read_text(encoding="utf-8"), i["sub"], older, newer, bool(en))
+    if en:
+        reading(i, "en", en[1], en[0], older, newer, True)
+for folder in (SITE / "en/issues").iterdir():
+    if folder.is_dir() and not english(folder.name):
+        shutil.rmtree(folder)
 for folder in (SITE / "ausgaben").iterdir():
     if folder.is_dir() and folder.name not in {i["slug"] for i in rows}:
         shutil.rmtree(folder)
@@ -226,3 +267,36 @@ write("en/welcome", page("en", "You're in! | The Tailgate", "Your signup is conf
 <p class="intro">That worked. From now on, college football lands in your inbox every Monday and Friday, in German.</p>
 <div class="acts"><a class="btn" href="/en/issues/">Start reading</a><a class="btn line" href="https://www.instagram.com/thetailgateee/" target="_blank" rel="noopener">Follow us on Instagram</a></div>
 <p class="tip">Quick tip: if one of our emails ends up in spam or promotions, drag it into your inbox once. That way you won't miss an issue.</p></div>""", *W, noindex=True))
+
+S = ("/teilen/", "/en/share/")
+
+
+def share(lang, label, head, intro, tip, wa, mail, copy, copied, more, subject, msg):
+    """Where the share button in the newsletter leads. #/ausgaben/... shares that issue instead of the home page."""
+    home = "/" if lang == "de" else "/en/"
+    return f"""<div class="in share"><span class="label">{label}</span>
+<h1 class="h">{head}</h1>
+<p class="intro">{intro}</p>
+<div class="acts"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">{wa}</a><a class="btn line" id="mail" href="mailto:">{mail}</a><button class="btn line" id="copy" type="button">{copy}</button><button class="btn line" id="more" type="button" hidden>{more}</button></div>
+<p class="tip" id="msg">{msg}</p>
+<p class="tip">{tip}</p></div>
+<script>
+const at = /^#(\\/(?:ausgaben|en\\/issues)\\/[\\w-]+\\/)$/.exec(location.hash);
+const url = 'https://thetailgate.de' + (at ? at[1] : '{home}'), el = id => document.getElementById(id);
+const text = el('msg').textContent;
+el('msg').textContent = '„' + text + ' ' + url.replace('https://', '').replace(/\\/$/, '') + '“';
+el('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+el('mail').href = 'mailto:?subject=' + encodeURIComponent('{subject}') + '&body=' + encodeURIComponent(text + '\\n\\n' + url);
+el('copy').onclick = async () => {{ try {{ await navigator.clipboard.writeText(url); el('copy').textContent = '{copied}'; }} catch (e) {{ prompt('', url); }} }};
+if (navigator.share) {{ el('more').hidden = false; el('more').onclick = () => navigator.share({{ title: 'The Tailgate', text, url }}).catch(() => {{}}); }}
+</script>"""
+
+
+write("teilen", page("de", "Mit Freunden teilen | The Tailgate", "Schick The Tailgate an deine Freunde.", share(
+    "de", "Mit Freunden teilen", "Wer fehlt noch?", "Du kennst jemanden, der samstags auch nicht ins Bett kommt? Schick The Tailgate weiter.",
+    "Ein Tipp von dir bringt uns mehr als jede Werbung. Danke!", "Per WhatsApp schicken", "Per Mail schicken", "Link kopieren", "Kopiert!", "Andere App",
+    "Das musst du lesen", "Kennst du schon The Tailgate? College Football auf Deutsch, jeden Montag und Freitag, gratis:"), *S, noindex=True))
+write("en/share", page("en", "Share with friends | The Tailgate", "Send The Tailgate to your friends.", share(
+    "en", "Share with friends", "Who's missing?", "Know someone who can't get to bed on Saturdays either? Send them The Tailgate.",
+    "A tip from you beats any ad. Thank you!", "Send on WhatsApp", "Send by email", "Copy link", "Copied!", "Other app",
+    "You have to read this", "Do you know The Tailgate? Free college football briefing, every Monday and Friday:"), *S, noindex=True).replace("'„'", "'“'").replace("+ '“';", "+ '”';"))

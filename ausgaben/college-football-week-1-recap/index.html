@@ -293,6 +293,9 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .in .ok svg { width: 40px; height: 40px; stroke-dasharray: 30; animation: tickin .4s .35s ease-out both; }
 .in .intro { margin: 0 auto; }
 .in .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 34px 0 40px; }
+.in #msg { background: var(--mist); color: var(--navy); border-radius: 6px; padding: 18px 22px; margin-bottom: 22px; }
+.in button.btn { font-family: inherit; line-height: inherit; }
+.in [hidden] { display: none; }
 .in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 @keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
@@ -339,6 +342,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
   .text .col { font-size: inherit; line-height: inherit; }
 }
 @media (max-width: 760px) {
+  .share .acts { display: grid; width: 260px; }
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
   .list svg { grid-column: 2; grid-row: 1 / span 3; }
@@ -425,7 +429,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Nachdem Alabama auf einen Score Rückstand verkürzt hatte, stand FSU an der eigenen 36-Yard-Linie vor einem 4th &amp; 1 und – surprise – spielten ein Run-Play und konvertierten es. <a href="https://youtu.be/Oo7HDUgPya0?si=30XhGcMVLkkdOa4N" target="_blank" rel="noopener">(Highlights)</a></p>
 <p>Manche haben Star WR <a href="https://x.com/Gr4nts/status/1961927480433856694?ref_src=twsrc%5Etfw%7Ctwcamp%5Etweetembed%7Ctwterm%5E1961927480433856694%7Ctwgr%5Ebd44a7ec4583881b4ef5316c0c5dbaea8b573c20%7Ctwcon%5Es1_c10&amp;ref_url=https%3A%2F%2Fwww.newsbreak.com%2Fcollege-sports-network-302312545%2F4206679936131-top-7-ryan-williams-jokes-as-alabama-wr-falls-flat-in-major-upset-vs-florida-state" target="_blank" rel="noopener">Ryan Williams</a> in diesem Spiel mit Kadarius Toney verwechselt – so viele Pässe wie er droppte. </p>
 <p><strong>Dir gefällt was du liest? Be a friend &amp; tell a friend:)</strong></p>
-<a href="/" class="btn">Teile diesen Link mit deinen Freunden</a><h5>Add On</h5>
+<a href="/teilen/" class="btn">Teile diesen Link mit deinen Freunden</a><h5>Add On</h5>
 <h2><strong>Best Plays</strong></h2>
 <p>Hier unsere Top 4 Plays von Woche 1. Lean Back &amp; Enjoy🍿</p>
 <div class="cols">
@@ -456,9 +460,20 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <p>PS: Wir verlinken oft Artikel von The Athletic (NY Times). Du kannst sie kostenlos lesen,  musst dir aber einen gratis Account bei <a href="https://www.nytimes.com/athletic/login2/?login_source=site_nav&amp;redirect_uri=https%3A%2F%2Fwww.nytimes.com%2Fathletic%2Fuk%2F&amp;ref_page=https%3A%2F%2Fwww.nytimes.com%2Fathletic%2Fuk%2F" target="_blank" rel="noopener">The Athletic</a> erstellen. Vertrau uns, it’s worth it🤝</p>
 </div>
-<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
+<div class="join"><h2 class="h">Bock auf mehr?</h2><p>Jeden Montag und Freitag College Football in deiner Inbox. Immer gratis.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/college-football-week-1-here-we-go-31a1ddbb427954ce/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/new-post-4a41/">Neuere Ausgabe →</a></nav>
 </article>
+<script>
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="/teilen/"]');
+  if (!a) return;
+  e.preventDefault();
+  const page = '/teilen/#' + location.pathname;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches)
+    navigator.share({ title: document.title, url: location.origin + location.pathname }).catch(x => { if (x.name !== 'AbortError') location.href = page; });
+  else location.href = page;
+});
+</script>
 </div></main>
 
 <footer>
