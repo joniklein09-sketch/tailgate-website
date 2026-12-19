@@ -185,7 +185,7 @@ write("ausgaben", page("de", "Alle Ausgaben | The Tailgate", "Alle Ausgaben von 
 <p class="intro">Jeder Recap, jede Preview, jedes Drama. Such dir was aus und lies los.</p>
 {archive("de")}
 <div class="cta"><a class="btn" href="/#abo">Gratis anmelden</a></div>""", *A))
-write("en/issues", page("en", "All issues | The Tailgate", "Every issue of The Tailgate, your college football briefing in German.", f"""<span class="label">Archive</span>
+write("en/issues", page("en", "All issues | The Tailgate", "Every issue of The Tailgate, your college football briefing.", f"""<span class="label">Archive</span>
 <h1 class="h">All issues</h1>
 <p class="intro">Every recap, every preview, all the drama. Pick one and start reading. {"" if all(english(i["slug"]) for i in load()) else "Some older issues are still in German."}</p>
 {archive("en")}
@@ -196,7 +196,7 @@ WORDS = {
     "de": dict(all="← Alle Ausgaben", old="← Ältere Ausgabe", new="Neuere Ausgabe →", min="Min. Lesezeit", more="Weitere Ausgaben", title="{} vom {}", about="College Football auf Deutsch",
                join="Bock auf mehr?", when="Jeden Montag und Freitag College Football in deiner Inbox. Immer gratis.", sign="Gratis anmelden", home="/", archive="/ausgaben/", share="/teilen/"),
     "en": dict(all="← All issues", old="← Older issue", new="Newer issue →", min="min read", more="More issues", title="{}, {}", about="College football, short and to the point",
-               join="Want more?", when="College football in your inbox every Monday and Friday. In German and always free.", sign="Sign up free", home="/en/", archive="/en/issues/", share="/en/share/"),
+               join="Want more?", when="College football in your inbox every Monday and Friday. Always free.", sign="Sign up free", home="/en/", archive="/en/issues/", share="/en/share/"),
 }
 # The share button opens the phone's own share menu; everywhere else it leads to the share page
 SHARE = """<script>
@@ -254,18 +254,17 @@ for folder in (SITE / "ausgaben").iterdir():
         shutil.rmtree(folder)
 
 W = ("/willkommen/#de", "/en/welcome/")
-# beehiiv sends everyone to the German page. Browsers without German go on to the English one, unless DE was clicked.
-JUMP = "<script>if (location.hash !== '#de' && !(navigator.languages || [navigator.language]).some(l => /^de/i.test(l))) location.replace('/en/welcome/');</script>\n"
+# Each beehiiv account sends its readers to the page in their own language.
 write("willkommen", page("de", "Du bist drin! | The Tailgate", "Deine Anmeldung ist bestätigt.", f"""<div class="in">{CHECK}
 <span class="label">Anmeldung bestätigt</span>
 <h1 class="h">Du bist drin!</h1>
 <p class="intro">Hat alles geklappt. Ab jetzt landet jeden Montag und Freitag College Football in deiner Inbox.</p>
 <div class="acts"><a class="btn" href="/ausgaben/">Schon mal reinlesen</a><a class="btn line" href="https://www.instagram.com/thetailgateee/" target="_blank" rel="noopener">Auf Instagram folgen</a></div>
-<p class="tip">Kleiner Tipp: Falls unsere Mail mal im Spam oder unter Werbung landet, zieh sie einmal in deinen Posteingang. Dann verpasst du keine Ausgabe.</p></div>""", *W, noindex=True, head=JUMP))
+<p class="tip">Kleiner Tipp: Falls unsere Mail mal im Spam oder unter Werbung landet, zieh sie einmal in deinen Posteingang. Dann verpasst du keine Ausgabe.</p></div>""", *W, noindex=True))
 write("en/welcome", page("en", "You're in! | The Tailgate", "Your signup is confirmed.", f"""<div class="in">{CHECK}
 <span class="label">Signup confirmed</span>
 <h1 class="h">You're in!</h1>
-<p class="intro">That worked. From now on, college football lands in your inbox every Monday and Friday, in German.</p>
+<p class="intro">That worked. From now on, college football lands in your inbox every Monday and Friday.</p>
 <div class="acts"><a class="btn" href="/en/issues/">Start reading</a><a class="btn line" href="https://www.instagram.com/thetailgateee/" target="_blank" rel="noopener">Follow us on Instagram</a></div>
 <p class="tip">Quick tip: if one of our emails ends up in spam or promotions, drag it into your inbox once. That way you won't miss an issue.</p></div>""", *W, noindex=True))
 
