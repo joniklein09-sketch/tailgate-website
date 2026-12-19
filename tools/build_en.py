@@ -11,16 +11,18 @@ from issues import cards
 
 SITE = Path(__file__).resolve().parent.parent
 FORM_DE = "88c0de85-cc76-44cb-a0d6-4f3ff56f4e0f"
-FORM_EN = "29a8e7d7-3e49-456b-b098-010f1572bb81"
+# The English form belongs to the English beehiiv account
+FORM_EN = "6ccc674d-16d9-4672-b666-58bdc6238dfb"
+SUBSCRIBE_EN = "https://jonathans-newsletter-82022d.beehiiv.com/subscribe"
 
 # (German, English, how often it occurs)
 T = [
     ('<html lang="de">', '<html lang="en">', 1),
-    ("The Tailgate | Dein College Football Briefing auf Deutsch", "The Tailgate | Your College Football Briefing in German", 1),
+    ("The Tailgate | Dein College Football Briefing auf Deutsch", "The Tailgate | Your College Football Briefing", 1),
     ("The Tailgate ist dein gratis College Football Briefing auf Deutsch. Recaps, Previews, Rankings und das ganze Drama, jeden Montag und Freitag in deiner Inbox.",
-     "The Tailgate is your free college football briefing, written in German. Recaps, previews, rankings and all the drama, in your inbox every Monday and Friday.", 1),
-    ("The Tailgate | College Football auf Deutsch", "The Tailgate | College Football in German", 1),
-    ("Dein gratis College Football Briefing. Jeden Montag und Freitag in deiner Inbox.", "Your free college football briefing, written in German. In your inbox every Monday and Friday.", 1),
+     "The Tailgate is your free college football briefing. Recaps, previews, rankings and all the drama, in your inbox every Monday and Friday.", 1),
+    ("The Tailgate | College Football auf Deutsch", "The Tailgate | Your College Football Briefing", 1),
+    ("Dein gratis College Football Briefing. Jeden Montag und Freitag in deiner Inbox.", "Your free college football briefing. In your inbox every Monday and Friday.", 1),
     ('<meta property="og:url" content="https://thetailgate.de/">', '<meta property="og:url" content="https://thetailgate.de/en/">', 1),
     ('<link rel="canonical" href="https://thetailgate.de/">', '<link rel="canonical" href="https://thetailgate.de/en/">', 1),
     # nav
@@ -32,7 +34,7 @@ T = [
      '<div class="lang" role="group" aria-label="Language"><a href="../" lang="de" hreflang="de" aria-label="Deutsch">DE</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a></div>', 1),
     ("Gratis anmelden", "Sign up free", 3),
     # hero
-    ("Dein College Football Briefing <span>auf Deutsch</span>", "Your College Football Briefing <span>in German</span>", 1),
+    ("Dein College Football Briefing <span>auf Deutsch</span>", "Your College Football <span>Briefing</span>", 1),
     ("Jeden Montag und Freitag gratis in deiner Inbox.", "Free in your inbox every Monday and Friday.", 1),
     ('placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse"', 'placeholder="Your email address" aria-label="Email address"', 2),
     ("Kostenlos. Abmelden jederzeit mit einem Klick.", "Free. Unsubscribe anytime with one click.", 2),
@@ -69,7 +71,7 @@ T = [
     # issues
     ("Frisch aus der Inbox", "Fresh from the inbox", 1),
     ("Letzte Ausgaben", "Latest issues", 1),
-    ("Lies rein, bevor du dich anmeldest. Alle Ausgaben findest du im Archiv.", "Take a look before you sign up. All issues are in German.", 1),
+    ("Lies rein, bevor du dich anmeldest. Alle Ausgaben findest du im Archiv.", "Take a look before you sign up. You'll find every issue in the archive.", 1),
     ('href="ausgaben/">Alle Ausgaben im Archiv', 'href="issues/">All issues in the archive', 1),
     # instagram
     ("Zwischen den Mails", "Between emails", 1),
@@ -83,7 +85,7 @@ T = [
     ("Wir sind Jonathan und Mason. Wir haben beide in den USA studiert und dort erlebt, was College Football mit einer Stadt macht: Samstags steht alles still, und das Stadion bebt. Wir hatten außerdem die Ehre, mit einem Athletics-Programm zusammenzuarbeiten, und haben dabei gesehen, was hinter den Kulissen abgeht.",
      "We're Jonathan and Mason. We both went to college in the US and saw what college football does to a town: on Saturdays everything stops, and the stadium shakes. We also had the honor of working with an athletics program and got to see what goes on behind the scenes.", 1),
     ("Zurück in Deutschland gab es darüber kaum etwas zu lesen. Also schreiben wir es selbst, jeden Montag und Freitag. Ob du College Football Rookie oder Veteran bist, hier bist du genau richtig. Nice, dass du da bist ;-)",
-     "Back in Germany, there was hardly anything to read about it in German. So we write it ourselves, every Monday and Friday. Whether you're a college football rookie or a veteran, you're in the right place. Glad you're here ;-)", 1),
+     "Back in Germany, there was hardly anything to read about it. So we write it ourselves, every Monday and Friday. Whether you're a college football rookie or a veteran, you're in the right place. Glad you're here ;-)", 1),
     ("Alabama gegen LSU", "Alabama vs. LSU", 1),
     # tailgating
     ("Kurz erklärt", "Quick explainer", 1),
@@ -111,7 +113,7 @@ T = [
     ("Bereit für Samstag?", "Ready for Saturday?", 1),
     ("Dein Gameday<br>startet hier.", "Your gameday<br>starts here.", 1),
     ("Während die anderen noch googeln, weißt du schon Bescheid. Trag dich ein und bekomm die nächste Ausgabe direkt in deine Inbox.",
-     "While everyone else is still googling, you already know. Sign up and get the next issue straight to your inbox, in German.", 1),
+     "While everyone else is still googling, you already know. Sign up and get the next issue straight to your inbox.", 1),
     # footer
     ('<a href="ausgaben/">Alle Ausgaben</a>', '<a href="issues/">All issues</a>', 1),
     ('<a href="impressum.html">Impressum</a>', '<a href="legal-notice.html">Legal notice</a>', 1),
@@ -119,6 +121,7 @@ T = [
     ("The Tailgate auf Instagram", "The Tailgate on Instagram", 1),
     ("The Tailgate auf TikTok", "The Tailgate on TikTok", 1),
     (FORM_DE, FORM_EN, 2),
+    ("https://thetailgate.beehiiv.com/subscribe", SUBSCRIBE_EN, 2),
 ]
 
 s = (SITE / "index.html").read_text(encoding="utf-8")
