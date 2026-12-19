@@ -593,6 +593,20 @@ auto();
   }
 })();
 </script>
+<script>
+/* beehiiv keeps its form at height 0 when its robot check starts before the form has reported its size. Show it after 4 seconds, so the check can be solved. */
+(function () {
+  var rounds = 0, timer = setInterval(function () {
+    document.querySelectorAll('.bh-form iframe').forEach(function (f) {
+      f.waited = (f.waited || 0) + 1;
+      if (f.waited < 4 || f.hasAttribute('data-bhv-sized') || f.parentNode.style.height !== '0px') return;
+      f.parentNode.style.height = f.parentNode.style.overflow = '';
+      f.style.height = '350px';
+    });
+    if (++rounds > 30) clearInterval(timer);
+  }, 1000);
+})();
+</script>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </body>
 </html>
