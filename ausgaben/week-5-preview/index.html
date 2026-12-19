@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Week 5 Preview | The Tailgate">
+<meta property="og:description" content="College Football auf Deutsch">
+<meta property="og:image" content="https://thetailgate.de/img/miami.jpg">
+<meta property="og:url" content="https://thetailgate.de/ausgaben/week-5-preview/">
+<title>Week 5 Preview vom 26. September 2025 | The Tailgate</title>
+<meta name="description" content="Week 5 Preview: College Football auf Deutsch.">
+<link rel="canonical" href="https://thetailgate.de/ausgaben/week-5-preview/">
+<meta name="theme-color" content="#0008ff">
+<link rel="icon" type="image/png" href="/img/favicon-blau.png">
+<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Anton; src: url(/fonts/anton-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --blue: #0008ff;
+  --blue-d: #0006cc;
+  --navy: #0c1424;
+  --paper: #ffffff;
+  --mist: #f2f4f8;
+  --ink: #0c1424;
+  --grey: #5a6478;
+  --rule: #dfe3ea;
+  --pad: clamp(20px, 5vw, 64px);
+  --ease: cubic-bezier(.2,.7,.1,1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; position: relative; width: 100%; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+/* Anton headlines: tight, but loose enough that Ä/Ö/Ü dots never touch the line above */
+.h { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.04; letter-spacing: 0; }
+.label { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+
+/* ---------- Buttons + form ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; padding: 14px 22px; border-radius: 6px; border: 0; cursor: pointer; white-space: nowrap; transition: background .2s; }
+.btn:hover { background: var(--blue-d); }
+.btn.line { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
+.btn.line:hover { background: var(--blue); color: #fff; }
+.btn.white { background: #fff; color: var(--blue); }
+.btn.white:hover { background: var(--mist); }
+.signup { display: flex; width: min(500px, 100%); }
+.signup input { flex: 1; min-width: 0; font: 500 16px Inter, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--blue); border-right: 0; border-radius: 6px 0 0 6px; padding: 0 16px; height: 54px; outline: 0; }
+.signup input:focus { border-color: var(--blue-d); }
+.signup .btn { border-radius: 0 6px 6px 0; height: 54px; }
+.note { font-size: 13px; color: var(--grey); margin-top: 10px; }
+
+/* ---------- Nav ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--rule); }
+.nav .bar { display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); height: 72px; padding: 0 clamp(16px, 2.5vw, 36px); }
+.nav .lang { margin-left: auto; display: flex; font-weight: 600; font-size: 14px; color: var(--grey); }
+.nav .lang a { display: grid; place-items: center; min-width: 36px; height: 44px; }
+.nav .lang a + a { position: relative; }
+.nav .lang a + a::before { content: ""; position: absolute; left: 0; top: 15px; height: 14px; width: 1px; background: var(--rule); }
+.nav .lang a:hover, .nav .lang a[aria-current] { color: var(--blue); }
+.nav .lang a[aria-current] { font-weight: 800; }
+.nav .brand { flex: none; }
+.nav .brand img { height: 40px; width: auto; max-width: none; }
+.nav ul { display: flex; gap: 32px; list-style: none; font-weight: 600; font-size: 15px; color: var(--navy); }
+.nav ul a:hover { color: var(--blue); }
+.nav .btn { padding: 11px 18px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; overflow: clip; color: var(--ink); text-align: center; isolation: isolate; background: #fff;
+  min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: space-between; }
+.hero-text { display: flex; flex-direction: column; align-items: center; padding: clamp(56px, 10vh, 112px) var(--pad) clamp(40px, 6vh, 64px); }
+.hero .logo { width: clamp(220px, 23vw, 360px); height: auto; margin: 0; }
+.hero h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.14; letter-spacing: .012em; margin-bottom: 14px; color: var(--ink); }
+.hero h1 span { color: var(--blue); white-space: nowrap; }
+.hero p { font-size: 17px; color: #3d4659; max-width: 520px; margin-bottom: 30px; }
+.hero .note { color: var(--grey); }
+.strip { padding-bottom: clamp(36px, 6vh, 64px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.strip .row { display: flex; gap: 12px; width: max-content; animation: tick 80s linear infinite; }
+.strip img { width: clamp(140px, 14vw, 210px); aspect-ratio: 4/5; object-fit: cover; border-radius: 3px; flex: none; }
+
+
+.bh-form { width: 100%; max-width: 368px; min-height: 48px; margin: 0 auto; }
+/* Phones: keep the beehiiv form at its full 368px and scale it down, so the button stays on one line */
+@media (max-width: 407px) { .bh-form { width: 368px; max-width: none; flex: none; margin: 0 calc((100% - 368px) / 2); scale: .95; } }
+@media (max-width: 389px) { .bh-form { scale: .91; } }
+@media (max-width: 374px) { .bh-form { scale: .87; } }
+@media (max-width: 359px) { .bh-form { scale: .76; } }
+
+/* Hero motion */
+.hero .spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(0,8,255,.07), rgba(0,8,255,0) 70%); }
+.hero:hover .spot { opacity: 1; }
+.hero canvas.trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero-text, .strip { position: relative; z-index: 1; }
+
+/* Intro */
+.hero .shine { position: relative; display: block; margin-bottom: 34px; line-height: 0; overflow: hidden; -webkit-mask: url(/img/logo-royal.png) center / contain no-repeat; mask: url(/img/logo-royal.png) center / contain no-repeat; }
+.hero .logo { animation: logoIn 1s cubic-bezier(.2,.9,.25,1.12) both; }
+@keyframes logoIn { 0% { opacity: 0; transform: translateY(-24px) scale(.86); filter: blur(8px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
+.hero .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.85) 50%, transparent 65%); transform: translateX(-120%); animation: shine 1.2s .9s ease-out both; }
+@keyframes shine { to { transform: translateX(120%); } }
+.hero h1, .hero p, .hero .bh-form, .hero .note { animation: up .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 { animation-delay: .4s; } .hero p { animation-delay: .55s; } .hero .bh-form { animation-delay: .68s; } .hero .note { animation-delay: .78s; }
+.hero .strip { animation: up 1s .85s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero * { animation: none !important; } .hero canvas.trail { display: none; } }
+
+/* ---------- Ticker ---------- */
+.ticker { background: var(--blue); color: #fff; overflow: hidden; overflow: clip; }
+.ticker .track { display: flex; width: max-content; animation: tick 45s linear infinite reverse; }
+.ticker span { font-family: Anton, sans-serif; text-transform: uppercase; font-size: 21px; padding: 15px 0; white-space: nowrap; }
+.ticker span::after { content: "/"; color: rgba(255,255,255,.45); margin: 0 26px; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- Sections ---------- */
+.sec { padding: clamp(72px, 10vw, 128px) 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 44px; flex-wrap: wrap; }
+.head h2 { font-size: clamp(46px, 6vw, 88px); color: var(--blue); margin-top: 8px; }
+.head p { max-width: 400px; color: var(--grey); }
+
+/* Week */
+.week { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.day { position: relative; min-height: 500px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(26px, 3vw, 40px); color: #fff; isolation: isolate; border-radius: 4px; }
+.day img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1s var(--ease); }
+.day:hover img { transform: scale(1.04); }
+.day::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,10,40,0) 35%, rgba(5,10,40,.85) 90%); }
+.day .chip { align-self: flex-start; background: var(--blue); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px; margin-bottom: 14px; }
+.day .d { font-family: Anton, sans-serif; text-transform: uppercase; font-size: clamp(76px, 9vw, 136px); line-height: .9; }
+.day p { max-width: 420px; margin-top: 14px; color: rgba(255,255,255,.9); }
+
+/* Inside (blue block) */
+.inside { background: var(--blue); color: #fff; }
+.inside .label { color: rgba(255,255,255,.75); }
+.inside .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.inside h2 { font-size: clamp(46px, 6vw, 88px); margin: 8px 0 30px; }
+.topics { list-style: none; border-top: 1px solid rgba(255,255,255,.3); }
+.topics li { border-bottom: 1px solid rgba(255,255,255,.3); padding: 18px 0 18px 22px; position: relative; cursor: pointer; }
+.topics li::before { content: ""; position: absolute; left: 0; top: 26px; bottom: 26px; width: 4px; background: #fff; transform: scaleY(0); transition: transform .35s var(--ease); }
+.topics li.on::before { transform: scaleY(1); }
+.topics h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.08; opacity: .55; transition: opacity .3s; }
+.topics li.on h3, .topics li:hover h3 { opacity: 1; }
+.topics p { max-width: 460px; color: #fff; margin-top: 6px; font-size: 16px; opacity: .55; transition: opacity .3s; }
+.topics li.on p, .topics li:hover p { opacity: .95; }
+.stage { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--blue-d); border-radius: 4px; }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease); }
+.stage img.on { opacity: 1; }
+
+/* Editions */
+.eds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ed { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; transition: border-color .25s, transform .3s var(--ease); }
+.ed:hover { border-color: var(--blue); transform: translateY(-3px); }
+.ed .ph { aspect-ratio: 16/10; overflow: hidden; background: var(--mist); }
+.ed .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.ed:hover .ph img { transform: scale(1.04); }
+.ed .body { padding: 18px 20px 22px; }
+.ed .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--grey); font-weight: 600; }
+.ed .meta b { color: var(--blue); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.ed h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1.05; margin-top: 8px; color: var(--navy); }
+.ed.big { grid-column: span 2; grid-row: span 2; position: relative; min-height: 540px; color: #fff; border: 0; }
+.ed.big .ph { position: absolute; inset: 0; aspect-ratio: auto; }
+.ed.big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,40,0) 40%, rgba(5,10,40,.85)); }
+.ed.big .body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(22px, 3vw, 36px); }
+.ed.big .meta { color: rgba(255,255,255,.85); }
+.ed.big .meta b { color: #fff; background: var(--blue); padding: 5px 10px; }
+.ed.big h3 { color: #fff; font-size: clamp(46px, 5.4vw, 84px); }
+.ed.big .read { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 15px; border-bottom: 2px solid #fff; }
+.more { margin-top: 36px; text-align: center; }
+
+/* Instagram */
+.ig { background: var(--mist); overflow: hidden; overflow: clip; }
+.handle { display: inline-flex; align-items: center; gap: 12px; font-family: Anton, sans-serif; font-size: clamp(36px, 4.4vw, 60px); text-transform: uppercase; color: var(--blue); line-height: 1.1; margin-top: 8px; }
+.handle:hover { color: var(--blue-d); }
+.handle svg { width: .75em; height: .75em; }
+.rail { display: flex; gap: 14px; width: max-content; animation: tick 60s linear infinite; }
+.rail:hover { animation-play-state: paused; }
+.rail a { width: clamp(200px, 21vw, 280px); aspect-ratio: 4/5; overflow: hidden; flex: none; border-radius: 4px; }
+.rail img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.rail a:hover img { transform: scale(1.04); }
+
+/* About */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.about h2 { font-size: clamp(46px, 6vw, 88px); color: var(--blue); margin: 8px 0 24px; line-height: 1.1; }
+.about p { color: #2b3548; max-width: 520px; font-size: 18px; }
+.about p + p { margin-top: 16px; }
+.about .sig { margin-top: 26px; font-weight: 700; color: var(--blue); }
+.stack { position: relative; aspect-ratio: 1; }
+.stack img { position: absolute; object-fit: cover; border-radius: 4px; }
+.stack img:nth-child(1) { width: 72%; height: 76%; left: 0; top: 0; }
+.stack img:nth-child(2) { width: 56%; height: 58%; right: 0; bottom: 0; border: 8px solid #fff; }
+
+/* Tailgating: fold-out */
+.tg { background: var(--mist); }
+.tg summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(36px, 5vw, 64px) 0; cursor: pointer; list-style: none; }
+.tg summary::-webkit-details-marker { display: none; }
+.tg summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.tg h2 { font-size: clamp(36px, 4.8vw, 68px); color: var(--blue); margin-top: 8px; }
+.tg .plus { flex: none; position: relative; width: clamp(48px, 5vw, 64px); aspect-ratio: 1; border-radius: 6px; background: var(--blue); transition: background .2s; }
+.tg summary:hover .plus { background: var(--blue-d); }
+.tg .plus::before, .tg .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 3px; margin: -1.5px 0 0 -11px; background: #fff; transition: transform .3s var(--ease); }
+.tg .plus::after { transform: rotate(90deg); }
+.tg details[open] .plus::after { transform: rotate(0); }
+.tg .in-tg { padding-bottom: clamp(52px, 7vw, 88px); }
+.tg details[open] .in-tg { animation: up .5s var(--ease) both; }
+.tg .lead { font-size: clamp(20px, 2vw, 25px); line-height: 1.5; font-weight: 600; max-width: 820px; }
+.tg .cols { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1040px; gap: clamp(28px, 4vw, 52px) clamp(28px, 6vw, 88px); margin-top: clamp(32px, 4vw, 48px); }
+.tg h3 { font-size: 26px; line-height: 1.2; color: var(--blue); margin-bottom: 10px; }
+.tg .cols p { color: #2b3548; }
+.tg .cols img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; }
+.tg .credit { margin-top: 32px; font-size: 12px; color: var(--grey); }
+.tg .credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Final CTA */
+.final { position: relative; padding: clamp(110px, 16vw, 200px) 0; text-align: center; color: #fff; overflow: hidden; overflow: clip; background: var(--blue); }
+.final .bg { position: absolute; inset: 0; background: url(/img/final-bg.jpg) center 45% / cover; }
+.final::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,40,.25), rgba(2,6,40,.45)), radial-gradient(55% 50% at 50% 55%, rgba(2,6,40,.6), rgba(2,6,40,0) 100%); }
+.final h2, .final p { text-shadow: 0 2px 18px rgba(0,0,40,.35); }
+.final .wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.final h2 { font-size: clamp(56px, 9vw, 150px); line-height: 1; }
+.final p { margin: 22px 0 32px; font-size: 19px; max-width: 520px; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+.final .signup input { border-color: #fff; }
+.final .note { color: rgba(255,255,255,.85); }
+.final .btn { background: #fff; color: var(--blue); }
+.final .btn:hover { background: #e8ebff; }
+
+/* Footer */
+footer { background: var(--blue); color: rgba(255,255,255,.85); font-size: 14px; padding: 44px 0; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+footer img { height: 34px; width: auto; }
+footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+footer a:hover { color: #fff; }
+footer .social { display: flex; gap: 4px; margin: 0 -11px; }
+footer .social a { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; transition: opacity .2s; }
+footer .social a:hover { opacity: .7; }
+footer .social svg { width: 22px; height: 22px; display: block; }
+footer .social a + a svg { width: 20px; height: 20px; }
+
+/* Reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  .nav ul { display: none; }
+  .hero { min-height: 0; }
+  .week, .inside .grid, .about, .tg .cols { grid-template-columns: 1fr; }
+  .stage { aspect-ratio: 16/11; }
+  .eds { grid-template-columns: 1fr 1fr; }
+  .ed.big { grid-column: span 2; grid-row: auto; min-height: 440px; }
+}
+@media (max-width: 960px) {
+  .tg .cols > div:nth-of-type(n+3) { order: 2; }
+  .tg .cols .p2 { order: 1; }
+}
+@media (max-width: 620px) {
+  .nav .brand img { height: 32px; }
+  .nav .bar { gap: 12px; }
+  .eds { grid-template-columns: 1fr; }
+  .ed.big { grid-column: auto; }
+  .day { min-height: 420px; }
+  .signup { flex-direction: column; gap: 8px; }
+  .signup input { flex: none; }
+  .signup input { border-right: 2px solid var(--blue); border-radius: 6px; }
+  .final .signup input, .hero .signup input { border-color: #fff; }
+  .signup .btn { border-radius: 6px; }
+}
+@media (max-width: 374px) {
+  .nav .bar { gap: 8px; }
+  .nav .lang a { min-width: 32px; }
+  .nav .btn { padding: 11px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
+
+.page { padding: clamp(48px, 7vw, 96px) 0 clamp(72px, 10vw, 128px); min-height: 62vh; }
+.page h1 { font-size: clamp(52px, 8vw, 120px); color: var(--blue); margin: 8px 0 18px; }
+.page .intro { font-size: 19px; color: #3d4659; max-width: 560px; }
+.season { margin-top: clamp(44px, 6vw, 72px); }
+.season h2 { font-size: 30px; color: var(--navy); padding-bottom: 14px; border-bottom: 2px solid var(--blue); }
+.list { list-style: none; }
+.list a { display: grid; grid-template-columns: 92px minmax(0, 300px) minmax(0, 1fr) 24px; gap: 8px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--rule); transition: color .2s; }
+.list time { font-size: 14px; font-weight: 600; color: var(--grey); }
+.list b { font: 400 25px/1.15 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--navy); transition: color .2s; }
+.list span { color: var(--grey); font-size: 16px; line-height: 1.4; }
+.list svg { width: 20px; height: 20px; color: var(--blue); transition: transform .25s var(--ease); }
+.list a:hover b { color: var(--blue); }
+.list a:hover svg { transform: translateX(4px); }
+.cta { margin-top: clamp(44px, 6vw, 72px); }
+.in { text-align: center; display: grid; place-items: center; }
+.in .ok { width: 84px; height: 84px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; margin-bottom: 26px; animation: pop .55s cubic-bezier(.2,.9,.25,1.25) both; }
+.in .ok svg { width: 40px; height: 40px; stroke-dasharray: 30; animation: tickin .4s .35s ease-out both; }
+.in .intro { margin: 0 auto; }
+.in .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 34px 0 40px; }
+.in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+@keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+.read { max-width: 720px; margin: 0 auto; }
+.read .back { font-weight: 600; font-size: 15px; color: var(--blue); }
+.read .back:hover { text-decoration: underline; }
+.read header { margin: 34px 0 clamp(28px, 4vw, 44px); }
+.read h1 { font-size: clamp(50px, 8vw, 96px); margin: 8px 0 12px; }
+.read .when { color: var(--grey); font-size: 15px; font-weight: 600; margin-top: 14px; }
+.text { font-size: 18px; line-height: 1.65; color: #232c3d; overflow-wrap: anywhere; }
+.text > * + * { margin-top: 20px; }
+.text h2 { font: 400 clamp(34px, 5vw, 48px)/1.1 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--blue); margin-top: 8px; overflow-wrap: break-word; }
+.text h5 { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
+.text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
+.text strong { color: var(--navy); }
+.text ul, .text ol { padding-left: 22px; }
+.text li + li { margin-top: 12px; }
+.text li > ul { margin-top: 12px; }
+.text li::marker { color: var(--blue); }
+.text a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.text a:not(.btn):hover { text-decoration-thickness: 2px; }
+.text figure { margin-top: 28px; }
+.text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
+.text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
+.text .c { text-align: center; }
+.text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+.join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
+.join h2 { font-size: clamp(34px, 5vw, 50px); }
+.join p { margin: 8px 0 22px; }
+.near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
+.near a:hover { text-decoration: underline; }
+.near .new { margin-left: auto; text-align: right; }
+@media (max-width: 760px) {
+  .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
+  .list time, .list b, .list span { grid-column: 1; }
+  .list svg { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (prefers-reduced-motion: reduce) { .in .ok, .in .ok svg { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="The Tailgate Startseite"><img src="/img/logo-royal.png" alt="The Tailgate"></a>
+    <ul>
+      <li><a href="/#woche">Das Briefing</a></li>
+      <li><a href="/#ausgaben">Ausgaben</a></li>
+      <li><a href="/#about">Über uns</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Sprache"><a href="/ausgaben/week-5-preview/" lang="de" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a><a href="/en/issues/" lang="en" hreflang="en" aria-label="English">EN</a></div>
+    <a class="btn" href="/#abo">Gratis anmelden</a>
+  </div>
+</header>
+
+<main class="page"><div class="wrap">
+<article class="read">
+<a class="back" href="/ausgaben/">← Alle Ausgaben</a>
+<header>
+<span class="label">Preview</span>
+<h1 class="h">Week 5 Preview</h1>
+
+<p class="when"><time datetime="2025-09-26">26. September 2025</time> · 3 Min. Lesezeit</p>
+</header>
+<div class="text">
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/e7c729dd-8cf7-4edc-a642-bdc9336b43f7/Unbenannt-84.png?t=1758797169" alt="" width="1200" height="675" loading="lazy"><figcaption>Week 5 Here We Go</figcaption></figure>
+<p>Good Morning &amp; cool, dass du dabei bist! Willkommen zu: <strong>The Tailgate</strong> – dein Go-To Newsletter für College Football. </p>
+<p>Wir melden uns jeden Freitag und Montag, während wir auf den besten Tag der Woche warten – Any Given Saturday – Let's Tailgate!</p>
+<p>Falls du dachtest, du bist schon zu alt um College Football zu spielen – bist du nicht.</p>
+<p>Dieser <a href="https://talksport.com/nfl/3570598/college-football-oldest-freshman-tom-cillo-story-lycoming/" target="_blank" rel="noopener">58-Jährige Gewichtheber</a> – ja richtig gelesen –  spielt diese Saison für die Lycoming Warriors College Football.</p>
+<p>Wir sagen: Chase your dreams – aber bitte nicht den Freshman-Quarterback, der könnte dein Enkel sein.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/948803ae-7769-4812-b476-2d780c954bd2/giphy-82.gif?t=1758797940" alt="" loading="lazy"></figure>
+<h5>Top Story</h5>
+<h2>Game of the Week</h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/96ca4c46-a02a-41ec-b70d-dcb40a8cc369/Unbenannt-85.png?t=1758798168" alt="" width="1200" height="675" loading="lazy"><figcaption>White Out Game</figcaption></figure>
+<p><strong>#6 Oregon @ #3 Penn State</strong></p>
+<p>Die Neuauflage des <strong>Big Ten Championship Games</strong> der letzten Saison (Oregon gewann <a href="https://youtu.be/UI8nMnbW6rA?si=O73ORB6l25YafIuh" target="_blank" rel="noopener">45:37</a>). </p>
+<p>Nachts und in <strong>White-Out-Atmosphäre!</strong> Eine der schwierigsten Umgebungen im College Football.</p>
+<p>Man versteht vor lauter <a href="https://youtube.com/shorts/KGiTiOLpj2g?si=utrdNqSHEX-8KEN_" target="_blank" rel="noopener">“WE ARE PENN STATE”</a> Rufen sein eigenes Wort nicht mehr (Wir sprechen aus Erfahrung lol).</p>
+<p>🟢 <strong>Was für Oregon spricht:</strong></p>
+<ul><li>Die Ducks haben ihre Gegner in dieser Saison völlig dominiert. Quarterback Dante Moore hat in den ersten vier Spielen <strong>962 Yards und 11 Touchdowns</strong> geworfen. </li><li>Oregon hat zahlreiche Offensivwaffen, darunter <strong>zwei der besten Runningbacks</strong> – Nick Singleton und Kaytron Allen. Das Laufspiel wird wichtig sein, da die Ducks auf einen starken <strong>Pass Rush</strong> von Penn State treffen, der in dieser Saison bereits <strong>neun Sacks</strong> erzielt hat.</li><li>Dante Moore ist der <strong>talentierteste Oregon Quarterback</strong>, den Head Coach Dan Lanning je hatte. Und ja – das bedeutet, dass er talentierter ist als <strong>Bo Nix und Dillon Gabriel</strong>.</li></ul>
+<p>🔵 <strong>Was für Penn State spricht:</strong></p>
+<ul><li>Die Rahmenbedingungen sind ideal für Penn State. Aber die Nittany Lions haben von den letzten 24 Spielen gegen <strong>Gegner aus den Top 10</strong> nur vier gewonnen.</li><li><strong>Quarterback Drew Allar</strong> muss besser spielen – und die Defense wird mit der Offense von Oregon alle Hände voll zu tun haben – aber der <strong>Heimvorteil</strong> könnte entscheidend sein.</li><li>Penn State veranstaltet das jährliches <strong>White-Out-Spiel</strong> in der Primetime. College-Football Fans wissen wie <strong>verrückt die Atmosphäre</strong> im ausverkauften Beaver Stadium (über 106.000 Plätze) bei solchen Spielen ist. </li></ul>
+<p>Wer gewinnt das Top Spiel im Happy Valley? Lass es uns wissen —&gt; <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
+<h5>The Essentials</h5>
+<h2><strong>Teuerste Tickets💰</strong></h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/2bce02c3-445d-474d-9f4d-633d4eec35ea/Unbenannt-90.png?t=1758801040" alt="" width="1200" height="675" loading="lazy"></figure>
+<p><strong>$414: Alabama vs. Georgia</strong></p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/470d7bda-18ec-4167-826a-4bac9ee3389f/Unbenannt-91.png?t=1758801432" alt="" width="1200" height="675" loading="lazy"></figure>
+<p><strong>$398: Oregon vs. Penn State</strong></p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/5cea0ea7-faac-4838-bfee-389393301bd5/Unbenannt-92.png?t=1758801536" alt="" width="1200" height="675" loading="lazy"></figure>
+<p><strong>$211: LSU vs. Ole Miss</strong></p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/2b9b4819-de9a-4254-ab4d-35e752588f5b/Unbenannt-93.png?t=1758801602" alt="" width="1200" height="675" loading="lazy"></figure>
+<p><strong>$123: Ohio State vs. Washington</strong></p>
+<a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
+<h2><strong>Best bezahlte Wide Receiver</strong></h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/e433d489-9c95-4a09-8ac2-0bd5e7cdd2c9/Unbenannt-94.png?t=1758802625" alt="" width="1200" height="675" loading="lazy"><figcaption>Halbes Gehalt für eine Chain?</figcaption></figure>
+<p>💸 Der Markt für <strong>Wide Receiver</strong> im College Football ist explodiert. Die Stars von heute sichern sich Deals, die mit den Gehältern von <strong>NFL-Rookies</strong> konkurrieren können.</p>
+<ol><li><strong>$4.2 Mio. Jeremiah Smith </strong>(Ohio State): Nach einer herausragenden ersten Saison wurde Smith schnell einer der wertvollsten Spieler. Er ist <strong>Co-Cover-Athlet</strong> für EA College Football 26 und hat Verträge mit American Eagle, Lululemon, Red Bull und Nintendo abgeschlossen.</li><li><strong>$2.7 Mio. Ryan Williams </strong>(Alabama): Der andere Co-Cover-Starathlet des College Football 26 Spiels war 2024 als 17-jähriger Rookie einer der besten Receiver und erzielte <strong>865 Receiving Yards und acht Touchdowns</strong>. Williams hat mehrere Werbeverträgen vorzuweisen – mit Uber Eats, Hollister und Sally Hansen.</li><li><strong>$1.8 Mio. Carnell Tate </strong>(Ohio State): Tate war ein wichtiger Teil der <strong>Championship von Ohio State</strong> im letzten Jahr. Allerdings ist er weit von Smiths Leistung und Gehalt entfernt. Tate hat 2025 bisher sieben Pässe für 118 Yards und zwei Touchdowns gefangen.</li></ol>
+<p><strong>Dir gefällt was du liest? Be a friend &amp; tell a friend:)</strong></p>
+<a href="/" class="btn">Teile diesen Link mit deinen Freunden</a><h5>Add On</h5>
+<h2><strong>Weitere Top Games </strong></h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/de755e8c-ef03-4488-9b26-ffc1eeebd8db/Unbenannt-88.png?t=1758802974" alt="" width="1200" height="675" loading="lazy"><figcaption>Sa 21:30 Uhr</figcaption></figure>
+<p><strong>#4 LSU vs. #13 Ole Miss </strong></p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/534342a8-996c-4805-8b53-1edf3b282070/Unbenannt-86.png?t=1758803033" alt="" width="1200" height="675" loading="lazy"><figcaption>So 01:30 Uhr</figcaption></figure>
+<p><strong>#17 Alabama vs. #5 Georgia</strong></p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/ba0628cd-c235-4545-a3cc-aa84ce75d7fb/Unbenannt-95.png?t=1758803226" alt="" width="1200" height="675" loading="lazy"><figcaption>Sa 18:00 Uhr</figcaption></figure>
+<p><strong>#21 USC vs. #23 Illinois</strong></p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/19ec8bc1-dd1f-4a99-9a6f-86ade5f3699a/Unbenannt-96.png?t=1758803357" alt="" width="1200" height="675" loading="lazy"><figcaption>Sa 21:30 Uhr</figcaption></figure>
+<p><strong>Auburn vs. #9 Texas A&amp;M</strong></p>
+<h5>A Final Note</h5>
+<h3><strong>Danke, dass du dabei bist!</strong></h3>
+<ul><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir – und du kannst Teil davon sein. Diese Saison wird special!</li><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li></ul>
+<p class="c">Stay Crispy &amp; See you on Monday,</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+</div>
+<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
+<nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-4-recap/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-5-recap/">Neuere Ausgabe →</a></nav>
+</article>
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <img src="/img/logo.png" alt="The Tailgate">
+    <nav>
+      <a href="/ausgaben/">Alle Ausgaben</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.instagram.com/thetailgateee/" target="_blank" rel="noopener" aria-label="The Tailgate auf Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@thetailgateee" target="_blank" rel="noopener" aria-label="The Tailgate auf TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    </div>
+    <div>© 2026 The Tailgate</div>
+  </div>
+</footer>
+</body>
+</html>

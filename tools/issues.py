@@ -34,7 +34,8 @@ def load():
         sub = re.sub(r"[^\w.!?)]+$", "", sub)
         if sub.startswith(GENERIC) or sub == title:
             sub = ""
-        out.append({"url": i["url"], "slug": slug, "title": title, "sub": sub, "date": date.fromisoformat(i["date"])})
+        kind = next((w for w in ("Preview", "Recap") if w in title), "Special")
+        out.append({"slug": slug, "kind": kind, "title": title, "sub": sub, "date": date.fromisoformat(i["date"])})
     photos, n = [], 0  # oldest first, so a photo stays with its issue and never repeats among six neighbours
     for i in reversed(out):
         photo = PHOTO.get(i["slug"])
@@ -45,14 +46,18 @@ def load():
     return out
 
 
+def long(d, lang):
+    return f"{d.day}. {L_DE[d.month - 1]} {d.year}" if lang == "de" else f"{L_EN[d.month - 1]} {d.day}, {d.year}"
+
+
 def cards(lang, base=""):
     out = []
     for k, i in enumerate(load()[:6]):
         d, title, img = i["date"], html.escape(i["title"]), f'<div class="ph"><img src="{base}img/{i["photo"]}.jpg" alt="" loading="lazy"></div>'
         if k == 0:
-            day = f"{d.day}. {L_DE[d.month - 1]} {d.year}" if lang == "de" else f"{L_EN[d.month - 1]} {d.day}, {d.year}"
+            day = long(d, lang)
             new, read = ("Neu", "Jetzt lesen") if lang == "de" else ("New", "Read now")
-            out.append(f'''      <a class="ed big rv" href="{i["url"]}">
+            out.append(f'''      <a class="ed big rv" href="{base}ausgaben/{i["slug"]}/">
         {img}
         <div class="body">
           <div class="meta"><b>{new}</b><span>{day}</span></div>
@@ -61,8 +66,8 @@ def cards(lang, base=""):
         </div>
       </a>''')
         else:
-            kind = next((w for w in ("Preview", "Recap") if w in i["title"]), "Special")
-            out.append(f'''      <a class="ed rv" href="{i["url"]}">
+            kind = i["kind"]
+            out.append(f'''      <a class="ed rv" href="{base}ausgaben/{i["slug"]}/">
         {img}
         <div class="body"><div class="meta"><b>{kind}</b><span>{short(d, lang)}</span></div><h3>{title}</h3></div>
       </a>''')

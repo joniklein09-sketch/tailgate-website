@@ -1,5 +1,5 @@
 """Builds everything that is generated: the latest issues on the home page, /en/,
-the archive and the "you're in" pages.
+the archive, a page for every issue and the "you're in" pages.
 
 python3 tools/fetch_issues.py   loads new issues from beehiiv
 python3 tools/build_pages.py    rebuilds the pages
@@ -7,10 +7,10 @@ python3 tools/build_pages.py    rebuilds the pages
 GitHub runs both every two hours (.github/workflows/issues.yml).
 Style, header and footer come from the home pages, so they always match.
 """
-import html, re, subprocess, sys
+import html, re, shutil, subprocess, sys
 from pathlib import Path
 
-from issues import cards, load, short
+from issues import cards, load, long, short
 
 SITE = Path(__file__).resolve().parent.parent
 home = (SITE / "index.html").read_text(encoding="utf-8")
@@ -43,6 +43,36 @@ CSS = """
 .in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 @keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+.read { max-width: 720px; margin: 0 auto; }
+.read .back { font-weight: 600; font-size: 15px; color: var(--blue); }
+.read .back:hover { text-decoration: underline; }
+.read header { margin: 34px 0 clamp(28px, 4vw, 44px); }
+.read h1 { font-size: clamp(50px, 8vw, 96px); margin: 8px 0 12px; }
+.read .when { color: var(--grey); font-size: 15px; font-weight: 600; margin-top: 14px; }
+.text { font-size: 18px; line-height: 1.65; color: #232c3d; overflow-wrap: anywhere; }
+.text > * + * { margin-top: 20px; }
+.text h2 { font: 400 clamp(34px, 5vw, 48px)/1.1 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--blue); margin-top: 8px; overflow-wrap: break-word; }
+.text h5 { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
+.text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
+.text strong { color: var(--navy); }
+.text ul, .text ol { padding-left: 22px; }
+.text li + li { margin-top: 12px; }
+.text li > ul { margin-top: 12px; }
+.text li::marker { color: var(--blue); }
+.text a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.text a:not(.btn):hover { text-decoration-thickness: 2px; }
+.text figure { margin-top: 28px; }
+.text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
+.text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
+.text .c { text-align: center; }
+.text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+.join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
+.join h2 { font-size: clamp(34px, 5vw, 50px); }
+.join p { margin: 8px 0 22px; }
+.near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
+.near a:hover { text-decoration: underline; }
+.near .new { margin-left: auto; text-align: right; }
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -61,7 +91,7 @@ def one(pattern, text):
     return m[0]
 
 
-def page(lang, title, desc, main, de_url, en_url, noindex=False, head=""):
+def page(lang, title, desc, main, de_url, en_url, noindex=False, head="", alt=True, own=""):
     home = "/" if lang == "de" else "/en/"
     src = (SITE / ("index.html" if lang == "de" else "en/index.html")).read_text(encoding="utf-8")
     src = re.sub(r'(src="|href="|url\()(?:\.\./)?(img|fonts)/', r"\1/\2/", src)
@@ -76,9 +106,9 @@ def page(lang, title, desc, main, de_url, en_url, noindex=False, head=""):
     header = re.sub(r'<div class="lang".*?</div>', switch, header, flags=re.S)
     footer = re.sub(r'href="(?:\.\./)?(impressum|datenschutz)\.html"', r'href="/\1.html"', footer)
     footer = footer.replace('href="ausgaben/"', 'href="/ausgaben/"').replace('href="issues/"', 'href="/en/issues/"')
-    own = (de_url if lang == "de" else en_url).split("#")[0]
+    own = own or (de_url if lang == "de" else en_url).split("#")[0]
     tags = '<meta name="robots" content="noindex">' if noindex else (
-        f'<link rel="canonical" href="https://thetailgate.de{own}">\n<link rel="alternate" hreflang="de" href="https://thetailgate.de{de_url}">\n'
+        f'<link rel="canonical" href="https://thetailgate.de{own}">') + ("" if noindex or not alt else f'\n<link rel="alternate" hreflang="de" href="https://thetailgate.de{de_url}">\n'
         f'<link rel="alternate" hreflang="en" href="https://thetailgate.de{en_url}">')
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -125,7 +155,7 @@ def archive(lang):
     for year, rows in seasons.items():
         out.append(f'<section class="season"><h2 class="h">{"Saison" if lang == "de" else "Season"} {year}</h2>\n<ul class="list">')
         for i in rows:
-            out.append(f'<li><a href="{i["url"]}"><time datetime="{i["date"]}">{short(i["date"], lang)}</time><b>{html.escape(i["title"])}</b><span{"" if lang == "de" else " lang=de"}>{html.escape(i["sub"])}</span>{ARROW}</a></li>')
+            out.append(f'<li><a href="/ausgaben/{i["slug"]}/"><time datetime="{i["date"]}">{short(i["date"], lang)}</time><b>{html.escape(i["title"])}</b><span{"" if lang == "de" else " lang=de"}>{html.escape(i["sub"])}</span>{ARROW}</a></li>')
         out.append("</ul></section>")
     return "\n".join(out)
 
@@ -141,6 +171,33 @@ write("en/issues", page("en", "All issues | The Tailgate", "Every issue of The T
 <p class="intro">Every recap, every preview, all the drama. Pick one and start reading. All issues are in German.</p>
 {archive("en")}
 <div class="cta"><a class="btn" href="/en/#abo">Sign up free</a></div>""", *A))
+
+rows = load()
+for k, i in enumerate(rows):
+    text = (SITE / "tools/issues" / (i["slug"] + ".html")).read_text(encoding="utf-8")
+    title, sub, d = html.escape(i["title"]), html.escape(i["sub"]), i["date"]
+    minutes = max(1, round(len(re.sub(r"<[^>]+>", " ", text).split()) / 200))
+    near = "".join(f'<a{cls} href="/ausgaben/{n["slug"]}/">{label}</a>' for n, label, cls in (
+        (rows[k + 1] if k + 1 < len(rows) else None, "← Ältere Ausgabe", ""), (rows[k - 1] if k else None, "Neuere Ausgabe →", ' class="new"')) if n)
+    own = f'/ausgaben/{i["slug"]}/'
+    head = (f'<meta property="og:title" content="{title} | The Tailgate">\n<meta property="og:description" content="{sub or "College Football auf Deutsch"}">\n'
+            f'<meta property="og:image" content="https://thetailgate.de/img/{i["photo"]}.jpg">\n<meta property="og:url" content="https://thetailgate.de{own}">\n')
+    write(f'ausgaben/{i["slug"]}', page("de", f"{title} vom {long(d, 'de')} | The Tailgate", sub or f"{title}: College Football auf Deutsch.", f"""<article class="read">
+<a class="back" href="/ausgaben/">← Alle Ausgaben</a>
+<header>
+<span class="label">{i["kind"]}</span>
+<h1 class="h">{title}</h1>
+{f'<p class="intro">{sub}</p>' if sub else ""}
+<p class="when"><time datetime="{d}">{long(d, "de")}</time> · {minutes} Min. Lesezeit</p>
+</header>
+<div class="text">
+{text}</div>
+<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
+<nav class="near" aria-label="Weitere Ausgaben">{near}</nav>
+</article>""", own, "/en/issues/", head=head, alt=False))
+for folder in (SITE / "ausgaben").iterdir():
+    if folder.is_dir() and folder.name not in {i["slug"] for i in rows}:
+        shutil.rmtree(folder)
 
 W = ("/willkommen/#de", "/en/welcome/")
 # beehiiv sends everyone to the German page. Browsers without German go on to the English one, unless DE was clicked.

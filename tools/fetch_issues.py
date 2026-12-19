@@ -1,12 +1,21 @@
-"""Updates issues.json (newest first) from the public beehiiv sitemap.
+"""Updates issues.json (newest first) and issues/<name>.html (the texts) from beehiiv's public pages.
 
 Known issues are kept; only new ones and the latest few (title fixes) are loaded.
 """
 import html, json, re, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from clean import clean
 
 BASE = "https://thetailgate.beehiiv.com"
 FILE = Path(__file__).with_name("issues.json")
+TEXTS = Path(__file__).with_name("issues")
+TEXTS.mkdir(exist_ok=True)
+
+
+def text_file(url):
+    return TEXTS / (url.rsplit("/", 1)[1] + ".html")
 
 
 def get(url):
@@ -30,7 +39,12 @@ def issue(url):
     date = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', page)
     found = {"url": url, "title": meta(page, "og:title"), "sub": meta(page, "og:description"), "date": date.group(1) if date else ""}
     if not (found["title"] and found["date"]):
-        sys.exit("Title or date missing: " + url)
+        raise SystemExit("Title or date missing: " + url)
+    old = text_file(url).read_text(encoding="utf-8") if text_file(url).exists() else ""
+    text = clean(page, found["title"], old)
+    if len(re.sub(r"<[^>]+>", "", text)) < 300:
+        raise SystemExit("Hardly any text found: " + url)
+    text_file(url).write_text(text, encoding="utf-8")
     return found
 
 
@@ -40,7 +54,12 @@ urls = list(dict.fromkeys(re.findall(r"<loc>(%s/p/[\w-]+)</loc>" % re.escape(BAS
 if len(urls) < len(old) - 3:
     sys.exit(f"Sitemap lists only {len(urls)} issues, expected about {len(old)}. Nothing changed.")
 reload = {i["url"] for i in old[:4]}
-issues = [known[u] if u in known and u not in reload else issue(u) for u in urls]
+load = [u for u in urls if u not in known or u in reload or not text_file(u).exists()]
+with ThreadPoolExecutor(6) as pool:
+    fresh = dict(zip(load, pool.map(issue, load)))
+issues = [fresh.get(u) or known[u] for u in urls]
+for gone in set(TEXTS.glob("*.html")) - {text_file(u) for u in urls}:
+    gone.unlink()
 issues.sort(key=lambda i: (i["date"], i["url"]), reverse=True)
 FILE.write_text(json.dumps(issues, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(issues), "issues, new:", [i["title"] for i in issues if i["url"] not in known] or "none")

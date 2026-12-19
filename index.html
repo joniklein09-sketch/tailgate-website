@@ -214,6 +214,9 @@ a { color: inherit; text-decoration: none; }
 .tg .cols { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1040px; gap: clamp(28px, 4vw, 52px) clamp(28px, 6vw, 88px); margin-top: clamp(32px, 4vw, 48px); }
 .tg h3 { font-size: 26px; line-height: 1.2; color: var(--blue); margin-bottom: 10px; }
 .tg .cols p { color: #2b3548; }
+.tg .cols img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; }
+.tg .credit { margin-top: 32px; font-size: 12px; color: var(--grey); }
+.tg .credit a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* Final CTA */
 .final { position: relative; padding: clamp(110px, 16vw, 200px) 0; text-align: center; color: #fff; overflow: hidden; overflow: clip; background: var(--blue); }
@@ -252,6 +255,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
   .eds { grid-template-columns: 1fr 1fr; }
   .ed.big { grid-column: span 2; grid-row: auto; min-height: 440px; }
 }
+@media (max-width: 960px) {
+  .tg .cols > div:nth-of-type(n+3) { order: 2; }
+  .tg .cols .p2 { order: 1; }
+}
 @media (max-width: 620px) {
   .nav .brand img { height: 32px; }
   .nav .bar { gap: 12px; }
@@ -283,7 +290,6 @@ footer .social a + a svg { width: 20px; height: 20px; }
     <ul>
       <li><a href="#woche">Das Briefing</a></li>
       <li><a href="#ausgaben">Ausgaben</a></li>
-      <li><a href="#instagram">Instagram</a></li>
       <li><a href="#about">Über uns</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Sprache"><a href="./" lang="de" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></div>
@@ -373,7 +379,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
     </div>
     <div class="eds">
 <!-- latest issues: written by tools/build_pages.py -->
-      <a class="ed big rv" href="https://thetailgate.beehiiv.com/p/week-16-preview">
+      <a class="ed big rv" href="ausgaben/week-16-preview/">
         <div class="ph"><img src="img/trophy.jpg" alt="" loading="lazy"></div>
         <div class="body">
           <div class="meta"><b>Neu</b><span>18. Dezember 2026</span></div>
@@ -381,23 +387,23 @@ footer .social a + a svg { width: 20px; height: 20px; }
           <span class="read">Jetzt lesen</span>
         </div>
       </a>
-      <a class="ed rv" href="https://thetailgate.beehiiv.com/p/week-15-preview">
+      <a class="ed rv" href="ausgaben/week-15-preview/">
         <div class="ph"><img src="img/texas.jpg" alt="" loading="lazy"></div>
         <div class="body"><div class="meta"><b>Preview</b><span>11. Dez.</span></div><h3>Week 15 Preview</h3></div>
       </a>
-      <a class="ed rv" href="https://thetailgate.beehiiv.com/p/week-14-recap-a0b1">
+      <a class="ed rv" href="ausgaben/week-14-recap-a0b1/">
         <div class="ph"><img src="img/sectrophy.jpg" alt="" loading="lazy"></div>
         <div class="body"><div class="meta"><b>Recap</b><span>8. Dez.</span></div><h3>Week 14 Recap</h3></div>
       </a>
-      <a class="ed rv" href="https://thetailgate.beehiiv.com/p/week-14-preview-8e42">
+      <a class="ed rv" href="ausgaben/week-14-preview-8e42/">
         <div class="ph"><img src="img/miami.jpg" alt="" loading="lazy"></div>
         <div class="body"><div class="meta"><b>Preview</b><span>4. Dez.</span></div><h3>Week 14 Preview</h3></div>
       </a>
-      <a class="ed rv" href="https://thetailgate.beehiiv.com/p/week-13-recap-92a5">
+      <a class="ed rv" href="ausgaben/week-13-recap-92a5/">
         <div class="ph"><img src="img/ole.jpg" alt="" loading="lazy"></div>
         <div class="body"><div class="meta"><b>Recap</b><span>30. Nov.</span></div><h3>Week 13 Recap</h3></div>
       </a>
-      <a class="ed rv" href="https://thetailgate.beehiiv.com/p/week-13-preview-0154">
+      <a class="ed rv" href="ausgaben/week-13-preview-0154/">
         <div class="ph"><img src="img/bama.jpg" alt="" loading="lazy"></div>
         <div class="body"><div class="meta"><b>Preview</b><span>27. Nov.</span></div><h3>Week 13 Preview</h3></div>
       </a>
@@ -469,6 +475,8 @@ footer .social a + a svg { width: 20px; height: 20px; }
       <div class="in-tg">
         <p class="lead">Die Party vor dem Spiel. Der Name kommt von der Heckklappe am Pickup: Klappe runter, Grill an, und Stunden vor dem Kickoff läuft auf dem Parkplatz vor dem Stadion schon die größte Party.</p>
         <div class="cols">
+          <img class="p1" src="img/tailgate-grill.jpg" width="1200" height="799" alt="Ein Mann am Smoker, dahinter sitzen Fans in Campingstühlen" loading="lazy">
+          <img class="p2" src="img/tailgate-frat.jpg" width="1200" height="800" alt="Studenten feiern vor dem Spiel, einige stehen auf dem Dach eines Trucks" loading="lazy">
           <div>
             <h3 class="h">Das Gefühl</h3>
             <p>Es riecht nach BBQ, irgendwo spielt die Marching Band, und ständig fliegt ein Football an dir vorbei. Wildfremde drücken dir einen Burger in die Hand, und nach fünf Minuten gehörst du dazu.</p>
@@ -486,6 +494,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
             <p>Weil es beim Tailgate um mehr geht als um das Spiel. Man kommt zusammen, redet über Football und freut sich auf das, was kommt. Genau so soll sich unser Briefing anfühlen.</p>
           </div>
         </div>
+        <p class="credit">Fotos: <a href="https://commons.wikimedia.org/wiki/File:13399-Homecoming_Tailgate_and_Game_4525_(10872553585).jpg" target="_blank" rel="noopener">Texas A&amp;M University-Commerce</a>, <a href="https://commons.wikimedia.org/wiki/File:2003_Harvard-Yale_game.JPG_(178440029).jpg" target="_blank" rel="noopener">Andrew Fong</a> (zugeschnitten), beide <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></p>
       </div>
     </details>
   </div>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Week 7 Recap | The Tailgate">
+<meta property="og:description" content="Drama over Drama">
+<meta property="og:image" content="https://thetailgate.de/img/osu.jpg">
+<meta property="og:url" content="https://thetailgate.de/ausgaben/week-7-recap/">
+<title>Week 7 Recap vom 13. Oktober 2025 | The Tailgate</title>
+<meta name="description" content="Drama over Drama">
+<link rel="canonical" href="https://thetailgate.de/ausgaben/week-7-recap/">
+<meta name="theme-color" content="#0008ff">
+<link rel="icon" type="image/png" href="/img/favicon-blau.png">
+<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Anton; src: url(/fonts/anton-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --blue: #0008ff;
+  --blue-d: #0006cc;
+  --navy: #0c1424;
+  --paper: #ffffff;
+  --mist: #f2f4f8;
+  --ink: #0c1424;
+  --grey: #5a6478;
+  --rule: #dfe3ea;
+  --pad: clamp(20px, 5vw, 64px);
+  --ease: cubic-bezier(.2,.7,.1,1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; position: relative; width: 100%; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+/* Anton headlines: tight, but loose enough that Ä/Ö/Ü dots never touch the line above */
+.h { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.04; letter-spacing: 0; }
+.label { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+
+/* ---------- Buttons + form ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; padding: 14px 22px; border-radius: 6px; border: 0; cursor: pointer; white-space: nowrap; transition: background .2s; }
+.btn:hover { background: var(--blue-d); }
+.btn.line { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
+.btn.line:hover { background: var(--blue); color: #fff; }
+.btn.white { background: #fff; color: var(--blue); }
+.btn.white:hover { background: var(--mist); }
+.signup { display: flex; width: min(500px, 100%); }
+.signup input { flex: 1; min-width: 0; font: 500 16px Inter, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--blue); border-right: 0; border-radius: 6px 0 0 6px; padding: 0 16px; height: 54px; outline: 0; }
+.signup input:focus { border-color: var(--blue-d); }
+.signup .btn { border-radius: 0 6px 6px 0; height: 54px; }
+.note { font-size: 13px; color: var(--grey); margin-top: 10px; }
+
+/* ---------- Nav ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--rule); }
+.nav .bar { display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); height: 72px; padding: 0 clamp(16px, 2.5vw, 36px); }
+.nav .lang { margin-left: auto; display: flex; font-weight: 600; font-size: 14px; color: var(--grey); }
+.nav .lang a { display: grid; place-items: center; min-width: 36px; height: 44px; }
+.nav .lang a + a { position: relative; }
+.nav .lang a + a::before { content: ""; position: absolute; left: 0; top: 15px; height: 14px; width: 1px; background: var(--rule); }
+.nav .lang a:hover, .nav .lang a[aria-current] { color: var(--blue); }
+.nav .lang a[aria-current] { font-weight: 800; }
+.nav .brand { flex: none; }
+.nav .brand img { height: 40px; width: auto; max-width: none; }
+.nav ul { display: flex; gap: 32px; list-style: none; font-weight: 600; font-size: 15px; color: var(--navy); }
+.nav ul a:hover { color: var(--blue); }
+.nav .btn { padding: 11px 18px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; overflow: clip; color: var(--ink); text-align: center; isolation: isolate; background: #fff;
+  min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: space-between; }
+.hero-text { display: flex; flex-direction: column; align-items: center; padding: clamp(56px, 10vh, 112px) var(--pad) clamp(40px, 6vh, 64px); }
+.hero .logo { width: clamp(220px, 23vw, 360px); height: auto; margin: 0; }
+.hero h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.14; letter-spacing: .012em; margin-bottom: 14px; color: var(--ink); }
+.hero h1 span { color: var(--blue); white-space: nowrap; }
+.hero p { font-size: 17px; color: #3d4659; max-width: 520px; margin-bottom: 30px; }
+.hero .note { color: var(--grey); }
+.strip { padding-bottom: clamp(36px, 6vh, 64px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.strip .row { display: flex; gap: 12px; width: max-content; animation: tick 80s linear infinite; }
+.strip img { width: clamp(140px, 14vw, 210px); aspect-ratio: 4/5; object-fit: cover; border-radius: 3px; flex: none; }
+
+
+.bh-form { width: 100%; max-width: 368px; min-height: 48px; margin: 0 auto; }
+/* Phones: keep the beehiiv form at its full 368px and scale it down, so the button stays on one line */
+@media (max-width: 407px) { .bh-form { width: 368px; max-width: none; flex: none; margin: 0 calc((100% - 368px) / 2); scale: .95; } }
+@media (max-width: 389px) { .bh-form { scale: .91; } }
+@media (max-width: 374px) { .bh-form { scale: .87; } }
+@media (max-width: 359px) { .bh-form { scale: .76; } }
+
+/* Hero motion */
+.hero .spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(0,8,255,.07), rgba(0,8,255,0) 70%); }
+.hero:hover .spot { opacity: 1; }
+.hero canvas.trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero-text, .strip { position: relative; z-index: 1; }
+
+/* Intro */
+.hero .shine { position: relative; display: block; margin-bottom: 34px; line-height: 0; overflow: hidden; -webkit-mask: url(/img/logo-royal.png) center / contain no-repeat; mask: url(/img/logo-royal.png) center / contain no-repeat; }
+.hero .logo { animation: logoIn 1s cubic-bezier(.2,.9,.25,1.12) both; }
+@keyframes logoIn { 0% { opacity: 0; transform: translateY(-24px) scale(.86); filter: blur(8px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
+.hero .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.85) 50%, transparent 65%); transform: translateX(-120%); animation: shine 1.2s .9s ease-out both; }
+@keyframes shine { to { transform: translateX(120%); } }
+.hero h1, .hero p, .hero .bh-form, .hero .note { animation: up .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 { animation-delay: .4s; } .hero p { animation-delay: .55s; } .hero .bh-form { animation-delay: .68s; } .hero .note { animation-delay: .78s; }
+.hero .strip { animation: up 1s .85s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero * { animation: none !important; } .hero canvas.trail { display: none; } }
+
+/* ---------- Ticker ---------- */
+.ticker { background: var(--blue); color: #fff; overflow: hidden; overflow: clip; }
+.ticker .track { display: flex; width: max-content; animation: tick 45s linear infinite reverse; }
+.ticker span { font-family: Anton, sans-serif; text-transform: uppercase; font-size: 21px; padding: 15px 0; white-space: nowrap; }
+.ticker span::after { content: "/"; color: rgba(255,255,255,.45); margin: 0 26px; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- Sections ---------- */
+.sec { padding: clamp(72px, 10vw, 128px) 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 44px; flex-wrap: wrap; }
+.head h2 { font-size: clamp(46px, 6vw, 88px); color: var(--blue); margin-top: 8px; }
+.head p { max-width: 400px; color: var(--grey); }
+
+/* Week */
+.week { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.day { position: relative; min-height: 500px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(26px, 3vw, 40px); color: #fff; isolation: isolate; border-radius: 4px; }
+.day img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1s var(--ease); }
+.day:hover img { transform: scale(1.04); }
+.day::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,10,40,0) 35%, rgba(5,10,40,.85) 90%); }
+.day .chip { align-self: flex-start; background: var(--blue); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px; margin-bottom: 14px; }
+.day .d { font-family: Anton, sans-serif; text-transform: uppercase; font-size: clamp(76px, 9vw, 136px); line-height: .9; }
+.day p { max-width: 420px; margin-top: 14px; color: rgba(255,255,255,.9); }
+
+/* Inside (blue block) */
+.inside { background: var(--blue); color: #fff; }
+.inside .label { color: rgba(255,255,255,.75); }
+.inside .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.inside h2 { font-size: clamp(46px, 6vw, 88px); margin: 8px 0 30px; }
+.topics { list-style: none; border-top: 1px solid rgba(255,255,255,.3); }
+.topics li { border-bottom: 1px solid rgba(255,255,255,.3); padding: 18px 0 18px 22px; position: relative; cursor: pointer; }
+.topics li::before { content: ""; position: absolute; left: 0; top: 26px; bottom: 26px; width: 4px; background: #fff; transform: scaleY(0); transition: transform .35s var(--ease); }
+.topics li.on::before { transform: scaleY(1); }
+.topics h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.08; opacity: .55; transition: opacity .3s; }
+.topics li.on h3, .topics li:hover h3 { opacity: 1; }
+.topics p { max-width: 460px; color: #fff; margin-top: 6px; font-size: 16px; opacity: .55; transition: opacity .3s; }
+.topics li.on p, .topics li:hover p { opacity: .95; }
+.stage { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--blue-d); border-radius: 4px; }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease); }
+.stage img.on { opacity: 1; }
+
+/* Editions */
+.eds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ed { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; transition: border-color .25s, transform .3s var(--ease); }
+.ed:hover { border-color: var(--blue); transform: translateY(-3px); }
+.ed .ph { aspect-ratio: 16/10; overflow: hidden; background: var(--mist); }
+.ed .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.ed:hover .ph img { transform: scale(1.04); }
+.ed .body { padding: 18px 20px 22px; }
+.ed .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--grey); font-weight: 600; }
+.ed .meta b { color: var(--blue); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.ed h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1.05; margin-top: 8px; color: var(--navy); }
+.ed.big { grid-column: span 2; grid-row: span 2; position: relative; min-height: 540px; color: #fff; border: 0; }
+.ed.big .ph { position: absolute; inset: 0; aspect-ratio: auto; }
+.ed.big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,40,0) 40%, rgba(5,10,40,.85)); }
+.ed.big .body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(22px, 3vw, 36px); }
+.ed.big .meta { color: rgba(255,255,255,.85); }
+.ed.big .meta b { color: #fff; background: var(--blue); padding: 5px 10px; }
+.ed.big h3 { color: #fff; font-size: clamp(46px, 5.4vw, 84px); }
+.ed.big .read { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 15px; border-bottom: 2px solid #fff; }
+.more { margin-top: 36px; text-align: center; }
+
+/* Instagram */
+.ig { background: var(--mist); overflow: hidden; overflow: clip; }
+.handle { display: inline-flex; align-items: center; gap: 12px; font-family: Anton, sans-serif; font-size: clamp(36px, 4.4vw, 60px); text-transform: uppercase; color: var(--blue); line-height: 1.1; margin-top: 8px; }
+.handle:hover { color: var(--blue-d); }
+.handle svg { width: .75em; height: .75em; }
+.rail { display: flex; gap: 14px; width: max-content; animation: tick 60s linear infinite; }
+.rail:hover { animation-play-state: paused; }
+.rail a { width: clamp(200px, 21vw, 280px); aspect-ratio: 4/5; overflow: hidden; flex: none; border-radius: 4px; }
+.rail img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.rail a:hover img { transform: scale(1.04); }
+
+/* About */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.about h2 { font-size: clamp(46px, 6vw, 88px); color: var(--blue); margin: 8px 0 24px; line-height: 1.1; }
+.about p { color: #2b3548; max-width: 520px; font-size: 18px; }
+.about p + p { margin-top: 16px; }
+.about .sig { margin-top: 26px; font-weight: 700; color: var(--blue); }
+.stack { position: relative; aspect-ratio: 1; }
+.stack img { position: absolute; object-fit: cover; border-radius: 4px; }
+.stack img:nth-child(1) { width: 72%; height: 76%; left: 0; top: 0; }
+.stack img:nth-child(2) { width: 56%; height: 58%; right: 0; bottom: 0; border: 8px solid #fff; }
+
+/* Tailgating: fold-out */
+.tg { background: var(--mist); }
+.tg summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(36px, 5vw, 64px) 0; cursor: pointer; list-style: none; }
+.tg summary::-webkit-details-marker { display: none; }
+.tg summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.tg h2 { font-size: clamp(36px, 4.8vw, 68px); color: var(--blue); margin-top: 8px; }
+.tg .plus { flex: none; position: relative; width: clamp(48px, 5vw, 64px); aspect-ratio: 1; border-radius: 6px; background: var(--blue); transition: background .2s; }
+.tg summary:hover .plus { background: var(--blue-d); }
+.tg .plus::before, .tg .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 3px; margin: -1.5px 0 0 -11px; background: #fff; transition: transform .3s var(--ease); }
+.tg .plus::after { transform: rotate(90deg); }
+.tg details[open] .plus::after { transform: rotate(0); }
+.tg .in-tg { padding-bottom: clamp(52px, 7vw, 88px); }
+.tg details[open] .in-tg { animation: up .5s var(--ease) both; }
+.tg .lead { font-size: clamp(20px, 2vw, 25px); line-height: 1.5; font-weight: 600; max-width: 820px; }
+.tg .cols { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1040px; gap: clamp(28px, 4vw, 52px) clamp(28px, 6vw, 88px); margin-top: clamp(32px, 4vw, 48px); }
+.tg h3 { font-size: 26px; line-height: 1.2; color: var(--blue); margin-bottom: 10px; }
+.tg .cols p { color: #2b3548; }
+.tg .cols img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; }
+.tg .credit { margin-top: 32px; font-size: 12px; color: var(--grey); }
+.tg .credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Final CTA */
+.final { position: relative; padding: clamp(110px, 16vw, 200px) 0; text-align: center; color: #fff; overflow: hidden; overflow: clip; background: var(--blue); }
+.final .bg { position: absolute; inset: 0; background: url(/img/final-bg.jpg) center 45% / cover; }
+.final::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,40,.25), rgba(2,6,40,.45)), radial-gradient(55% 50% at 50% 55%, rgba(2,6,40,.6), rgba(2,6,40,0) 100%); }
+.final h2, .final p { text-shadow: 0 2px 18px rgba(0,0,40,.35); }
+.final .wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.final h2 { font-size: clamp(56px, 9vw, 150px); line-height: 1; }
+.final p { margin: 22px 0 32px; font-size: 19px; max-width: 520px; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+.final .signup input { border-color: #fff; }
+.final .note { color: rgba(255,255,255,.85); }
+.final .btn { background: #fff; color: var(--blue); }
+.final .btn:hover { background: #e8ebff; }
+
+/* Footer */
+footer { background: var(--blue); color: rgba(255,255,255,.85); font-size: 14px; padding: 44px 0; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+footer img { height: 34px; width: auto; }
+footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+footer a:hover { color: #fff; }
+footer .social { display: flex; gap: 4px; margin: 0 -11px; }
+footer .social a { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; transition: opacity .2s; }
+footer .social a:hover { opacity: .7; }
+footer .social svg { width: 22px; height: 22px; display: block; }
+footer .social a + a svg { width: 20px; height: 20px; }
+
+/* Reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  .nav ul { display: none; }
+  .hero { min-height: 0; }
+  .week, .inside .grid, .about, .tg .cols { grid-template-columns: 1fr; }
+  .stage { aspect-ratio: 16/11; }
+  .eds { grid-template-columns: 1fr 1fr; }
+  .ed.big { grid-column: span 2; grid-row: auto; min-height: 440px; }
+}
+@media (max-width: 960px) {
+  .tg .cols > div:nth-of-type(n+3) { order: 2; }
+  .tg .cols .p2 { order: 1; }
+}
+@media (max-width: 620px) {
+  .nav .brand img { height: 32px; }
+  .nav .bar { gap: 12px; }
+  .eds { grid-template-columns: 1fr; }
+  .ed.big { grid-column: auto; }
+  .day { min-height: 420px; }
+  .signup { flex-direction: column; gap: 8px; }
+  .signup input { flex: none; }
+  .signup input { border-right: 2px solid var(--blue); border-radius: 6px; }
+  .final .signup input, .hero .signup input { border-color: #fff; }
+  .signup .btn { border-radius: 6px; }
+}
+@media (max-width: 374px) {
+  .nav .bar { gap: 8px; }
+  .nav .lang a { min-width: 32px; }
+  .nav .btn { padding: 11px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
+
+.page { padding: clamp(48px, 7vw, 96px) 0 clamp(72px, 10vw, 128px); min-height: 62vh; }
+.page h1 { font-size: clamp(52px, 8vw, 120px); color: var(--blue); margin: 8px 0 18px; }
+.page .intro { font-size: 19px; color: #3d4659; max-width: 560px; }
+.season { margin-top: clamp(44px, 6vw, 72px); }
+.season h2 { font-size: 30px; color: var(--navy); padding-bottom: 14px; border-bottom: 2px solid var(--blue); }
+.list { list-style: none; }
+.list a { display: grid; grid-template-columns: 92px minmax(0, 300px) minmax(0, 1fr) 24px; gap: 8px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--rule); transition: color .2s; }
+.list time { font-size: 14px; font-weight: 600; color: var(--grey); }
+.list b { font: 400 25px/1.15 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--navy); transition: color .2s; }
+.list span { color: var(--grey); font-size: 16px; line-height: 1.4; }
+.list svg { width: 20px; height: 20px; color: var(--blue); transition: transform .25s var(--ease); }
+.list a:hover b { color: var(--blue); }
+.list a:hover svg { transform: translateX(4px); }
+.cta { margin-top: clamp(44px, 6vw, 72px); }
+.in { text-align: center; display: grid; place-items: center; }
+.in .ok { width: 84px; height: 84px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; margin-bottom: 26px; animation: pop .55s cubic-bezier(.2,.9,.25,1.25) both; }
+.in .ok svg { width: 40px; height: 40px; stroke-dasharray: 30; animation: tickin .4s .35s ease-out both; }
+.in .intro { margin: 0 auto; }
+.in .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 34px 0 40px; }
+.in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+@keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+.read { max-width: 720px; margin: 0 auto; }
+.read .back { font-weight: 600; font-size: 15px; color: var(--blue); }
+.read .back:hover { text-decoration: underline; }
+.read header { margin: 34px 0 clamp(28px, 4vw, 44px); }
+.read h1 { font-size: clamp(50px, 8vw, 96px); margin: 8px 0 12px; }
+.read .when { color: var(--grey); font-size: 15px; font-weight: 600; margin-top: 14px; }
+.text { font-size: 18px; line-height: 1.65; color: #232c3d; overflow-wrap: anywhere; }
+.text > * + * { margin-top: 20px; }
+.text h2 { font: 400 clamp(34px, 5vw, 48px)/1.1 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--blue); margin-top: 8px; overflow-wrap: break-word; }
+.text h5 { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
+.text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
+.text strong { color: var(--navy); }
+.text ul, .text ol { padding-left: 22px; }
+.text li + li { margin-top: 12px; }
+.text li > ul { margin-top: 12px; }
+.text li::marker { color: var(--blue); }
+.text a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.text a:not(.btn):hover { text-decoration-thickness: 2px; }
+.text figure { margin-top: 28px; }
+.text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
+.text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
+.text .c { text-align: center; }
+.text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+.join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
+.join h2 { font-size: clamp(34px, 5vw, 50px); }
+.join p { margin: 8px 0 22px; }
+.near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
+.near a:hover { text-decoration: underline; }
+.near .new { margin-left: auto; text-align: right; }
+@media (max-width: 760px) {
+  .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
+  .list time, .list b, .list span { grid-column: 1; }
+  .list svg { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (prefers-reduced-motion: reduce) { .in .ok, .in .ok svg { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="The Tailgate Startseite"><img src="/img/logo-royal.png" alt="The Tailgate"></a>
+    <ul>
+      <li><a href="/#woche">Das Briefing</a></li>
+      <li><a href="/#ausgaben">Ausgaben</a></li>
+      <li><a href="/#about">Über uns</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Sprache"><a href="/ausgaben/week-7-recap/" lang="de" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a><a href="/en/issues/" lang="en" hreflang="en" aria-label="English">EN</a></div>
+    <a class="btn" href="/#abo">Gratis anmelden</a>
+  </div>
+</header>
+
+<main class="page"><div class="wrap">
+<article class="read">
+<a class="back" href="/ausgaben/">← Alle Ausgaben</a>
+<header>
+<span class="label">Recap</span>
+<h1 class="h">Week 7 Recap</h1>
+<p class="intro">Drama over Drama</p>
+<p class="when"><time datetime="2025-10-13">13. Oktober 2025</time> · 5 Min. Lesezeit</p>
+</header>
+<div class="text">
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/719cc969-c1d1-41f9-bb37-da8af3c77c43/Unbenannt-129.png?t=1760310750" alt="" width="1200" height="675" loading="lazy"><figcaption>Week 7 Recap Here We Go</figcaption></figure>
+<p>Good Morning &amp; cool, dass du dabei bist! Willkommen zu: <strong>The Tailgate</strong> – dein Go-To Newsletter für College Football. </p>
+<p>Wir melden uns jeden Freitag und Montag, während wir auf den besten Tag der Woche warten – Any Given Saturday – <strong>Let's Tailgate!</strong></p>
+<p><strong>Happy Monday!</strong> Falls euch der Start in die Woche etwas schwer fällt, dann denkt einfach an Florida State. </p>
+<p>Von unbesiegt in 2023 zu einem 2-10 Rekord in 2024 und wieder on Fire – halt Stop – wieder auf dem besten Weg zu einer <strong>Losing Saison</strong> in 2025. </p>
+<p>(Vielleicht liegt es auch am Seminoles <a href="https://youtube.com/shorts/iDzFIdh9U1M?si=KJKt3OQwE4dHcFha" target="_blank" rel="noopener">War Chant</a>, der sich die ersten 5 Mal zwar cool anhört, aber dann auch nur leicht nervtötend ist 😶‍🌫️).</p>
+<p><strong>Let’s Dive in!</strong></p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/91828e5a-adea-4e2c-9ffc-9e2c92a2789a/giphy-94.gif?t=1760305633" alt="" width="480" height="270" loading="lazy"></figure>
+<h3><strong>Coaches Buyout</strong></h3>
+<p>College Football Coaches bekommen absurd hohe Abfindungen, wenn sie gefeuert werden. Penn State Head Coach James Franklin wurde nach zwei unverzeihlichen Niederlage gegen Northwestern und UCLA nun entlassen. Wenn ihr denkt seine Ablöse von rund $50 Mio. ist hoch – nicht wirklich. Hier sind die Top-5 möglichen Buyouts 👇🏼</p>
+<p>1. Kirby Smart, Georgia ($118 Mio.)</p>
+<p>2. Lincoln Riley, USC ($90 Mio.)</p>
+<p>3. Kalen DeBoer, Alabama ($70 Mio.)</p>
+<p>4. Steve Sarkisian, Texas ($64 Mio.)</p>
+<p>5. Mike Norvell, Florida State ($63 Mio.)</p>
+<h5>Top Story</h5>
+<h2>Indiana ist For Real</h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/1fccafb0-56be-4966-9077-9a39107dc85f/Unbenannt-128.png?t=1760305875" alt="" width="1200" height="675" loading="lazy"><figcaption>Ho Ho Hooooosiers</figcaption></figure>
+<p><strong>#7 Indiana gewinnt mit 30:20 gegen #3 Oregon <a href="https://youtu.be/ebUO3Z_w6Ns?si=2VhuCNlq-KiBF-Q3" target="_blank" rel="noopener">(Highlights)</a></strong></p>
+<p>Dieses Mal wird keiner mehr fragen: Hat Indiana überhaupt <strong>gegen ein gutes Team</strong> gespielt? Diese Saison sehen die Hoosiers wirklich so aus, als ob sie es ganz weit schaffen könnten. </p>
+<p>Ihr müsst wissen – Indiana ist historisch gesehen eines der <strong>schlechtesten Power-4 Teams</strong>. </p>
+<p>Die Hoosiers waren am Samstag <strong>einfach besser</strong> als die Oregon Ducks. Coach Curt Cignetti hat eine Gesamtbilanz von 136-37 und ist 17-2 bei Indiana (wie er selbst gerne sagt – <a href="https://www.instagram.com/reel/C1NGXYxOGJ2/?utm_source=ig_web_copy_link" target="_blank" rel="noopener">google mich einfach, ich gewinne</a>)</p>
+<p>Letztes Jahr war Indiana die Nummer 10 in den Playoffs, aber Notre Dame schlug sie in der ersten Runde mühelos. <strong>Dieses Jahr ist anders</strong> 👇🏼</p>
+<p>QB Fernando Mendoza warf zwar einen <strong>schlechten Pick Six</strong>, aber trieb Indiana mit insgesamt <strong>246 Yards</strong> voran und übertrumpfte Oregon-QB Dante Moore im potenziellen Heisman-Showdown – anschließend betonte er “Wir sind keine One-Hit-Wonder“.</p>
+<p>Die Defense heizte Moore ziemlich ein und sackte ihn <strong>sechs Mal + <a href="https://twitter.com/i/status/1977143696660525545" target="_blank" rel="noopener">2 Interceptions</a></strong> im ausverkauften Autzen-Stadium.</p>
+<p>Die Playoffs 2024 zu erreichen, coole Sache. Mehrere <strong>Playoff-Spiele zu gewinnen?</strong> Ist eine andere – aber genau das klingt für die Hoosiers realistisch in 2025.</p>
+<p>Die <strong>schwierigsten Spiele</strong>, die noch auf dem Spielplan von Indiana stehen, sind vielleicht die Auswärtsspiele bei Maryland (4:2) und Penn State, wobei ... ach ne, letzteres doch nicht 🤫.</p>
+<p>Die <strong>Big Ten Championship</strong> findet in Indianapolis statt – und die Hoosiers würden gegen Ohio State theoretisch einen <strong>Heimvorteil</strong> genießen. Let’s See How It Turns Out.</p>
+<p>Wie hoch geht es für Indiana diese Saison noch? Lasst es uns wissen —&gt; <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
+<h5>The Essentials</h5>
+<h2><strong>Upsets der Woche</strong></h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/0aad2d6b-0211-4ea2-919e-cfd7c42a5479/Unbenannt-130.png?t=1760309656" alt="" width="1200" height="675" loading="lazy"></figure>
+<p>🔴<strong>USC</strong> hat <strong>#15 Michigan</strong> mit 31-13 besiegt – und das war kein Zufall. Freshman-Walk-On <strong>King Miller</strong> lief für 158 Yards und ein TD, während QB <strong>Jayden Maiava</strong> 265 Yards und 2 TDs warf. Offensiv wie defensiv kontrollierten die Trojans das Spiel, Michigan wirkte chancenlos.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/e4839ff6-7378-498e-a376-a552c7e6e8f0/Unbenannt-131.png?t=1760309719" alt="" width="1200" height="675" loading="lazy"></figure>
+<p>🥶<strong>Penn State</strong> geht unter. <strong>Northwestern</strong> gewinnt 22-21 gegen Penn State im Beaver Stadium. Late Game Drama inklusive: Penn State-QB <strong>Drew Allar</strong> verletzte sich im letzten Viertel und hat vermutlich sein letztes College Spiel bestritten– und PSU verlor damit nicht nur das Spiel, sondern eine Saison.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/20d3e003-0920-4300-9f28-dda47c898717/Unbenannt-132.png?t=1760309771" alt="" width="1200" height="675" loading="lazy"></figure>
+<p>🐆 <strong>Pittsburgh</strong> schlug <strong>#25 Florida State</strong> mit 34-31. FSU erlaubte dem Freshman-QB <strong>Mason Heintschel</strong> 321 Yards und 2 Touchdowns. Die Defensive der Seminoles war überfordert – und damit ist FSU seit über einem Jahr ohne ACC-Sieg.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/3dc1cef2-63f9-4634-864b-290678059ce8/Unbenannt-133.png?t=1760309821" alt="" width="1200" height="675" loading="lazy"></figure>
+<p>🦬<strong> Colorado</strong> hat <strong>#22 Iowa State</strong> mit 24-17 überrascht. QB <strong>Kaidon Salter</strong> warf 2 TDs, inklusive einem 70-Yard-Pass zu Omarion Miller. In der Schlussphase lieferte Colorado eine Interception in der Redzone und stoppt Iowa State bei 4th &amp; 1 – der Sack zum Sieg.</p>
+<a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
+<h2><strong>Top-25 Rankings Update</strong></h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4159dd16-1b04-45a2-bf28-fbeb1f7616f6/Unbenannt-137.png?t=1760312913" alt="" width="1200" height="675" loading="lazy"><figcaption>Sind die Rankings Legit?</figcaption></figure>
+<h3>🔝 Wer oben steht</h3>
+<ul><li><strong>Ohio State</strong> bleibt souverän auf <strong>#1</strong> – business as usual.</li><li><strong>Miami</strong> hält <strong>#2</strong> (Bye, alles gut). </li><li><strong>Indiana</strong> klettert historisch von <strong>#7 </strong>auf<strong> #3</strong> – höchste Platzierung ever nach dem Sieg in Eugene. </li><li><strong>Texas A&amp;M #4</strong>, <strong>Ole Miss #5</strong> – Plätze getauscht. </li><li><strong>Alabama</strong> von <strong>#8 </strong>auf<strong> #6</strong>, </li><li><strong>Texas Tech</strong> von <strong>#9 </strong>auf<strong> #7</strong> – stabiler Aufwind. </li></ul>
+<h3>📉 Wer gefallen ist</h3>
+<ul><li>Größte Dips der Woche: <strong>Oregon </strong>von<strong> #3 </strong>auf<strong> #8</strong> und <strong>Oklahoma </strong>von<strong> #6 </strong>auf<strong> #14</strong>. </li><li><strong>Missouri</strong> rutscht leicht von <strong>#14 </strong>auf<strong> #16</strong>. </li></ul>
+<h3>🆕 Neu drin / rausgefallen</h3>
+<ul><li><strong>Neu drin:</strong> USC (#20), Texas (#21), Utah (#23), Cincinnati (#24), Nebraska (#25). </li><li><strong>Rausgefallen:</strong> Michigan (#15), Illinois (#17), Arizona State (#21), Iowa State (#22), Florida State (#25).</li></ul>
+<h3>🧐 Was auffällt</h3>
+<ul><li><strong>Indiana</strong> ist kein Meme mehr – die Hoosiers stehen real auf <strong>#3</strong> und kassieren sogar First-Place Votes. </li><li><strong>SEC</strong>-Chaos mit Tiefenwirkung: A&amp;M hoch, Bama zurück im Titelgespräch, Vandy weiter drin – während große Namen rauspurzeln. </li><li><strong>USC &amp; Texas</strong> sind wieder da – und das Playoff-Bild fühlt sich komplett unpredictable an.</li></ul>
+<p><strong>Dir gefällt was du liest? Be a friend &amp; tell a friend:)</strong></p>
+<a href="/" class="btn">Teile diesen Link mit deinen Freunden</a><h5>Add On</h5>
+<h2><strong>Any Given Saturday</strong></h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/df95e8d0-f99f-473b-805b-bb5fdab3241e/Unbenannt-129.png?t=1760309298" alt="" width="1200" height="675" loading="lazy"></figure>
+<p>🤠 Unranked <strong>Texas</strong> dominierte <strong>#6 Oklahoma</strong> mit 23-6 und gewinnt die Red River Rivalry. <strong>Arch Manning</strong> kontrolliert mit 21/27 Pässen und einem TD, und Ryan Niblett krönt’s mit einem 75-Yard Punt-Return gegen Ende. John Mateer warf 3 Int.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/ee8cf669-e373-410b-8ad0-6a4f7010dcfb/Unbenannt-134.png?t=1760311683" alt="" width="1200" height="675" loading="lazy"></figure>
+<p>🐘<strong> #8 Alabama</strong> überstand den #14-Tigers-Sturm in <strong>Missouri</strong> und gewinnt 27-24. <strong>Ty Simpson</strong> wirft drei TDs, darunter der Game-Winner bei einem vierten Versuch.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/cf6726ee-5bd7-46ec-8536-465fbb7e94a4/Unbenannt-135.png?t=1760311739" alt="" width="1200" height="675" loading="lazy"></figure>
+<p>⚡️ <strong>#5 Texas A&amp;M</strong> gewann mit <strong>34-17</strong> gegen Florida. Die <strong>Aggies</strong> starteten stark und erzielten Touchdowns in ihren ersten drei Ballbesitzen.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/2b974ba6-ad55-46d7-9865-8e47344cd851/Unbenannt-136.png?t=1760311798" alt="" width="1200" height="675" loading="lazy"></figure>
+<p>🟧 <strong>#12 Tennessee</strong> gewann mit 34-31 gegen Aranksas. Running Back <strong>DeSean Bishop</strong> lief für 146 Yards und einen Touchdown, seine Karrierebestleistung. Arkansas versuchte im Schlussviertel eine Aufholjagd, konnte den Rückstand aber nicht mehr aufholen.</p>
+<h5>A Final Note</h5>
+<h3><strong>Danke, dass du dabei bist!</strong></h3>
+<ul><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir – und du kannst Teil davon sein. Diese Saison wird special!</li><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Noch 9 Samstage. Wir sehen uns am Freitag vor Woche 8✌️</li></ul>
+<p class="c">Stay Crispy &amp; See you on Friday,</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+</div>
+<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
+<nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-7-preview/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-8-preview/">Neuere Ausgabe →</a></nav>
+</article>
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <img src="/img/logo.png" alt="The Tailgate">
+    <nav>
+      <a href="/ausgaben/">Alle Ausgaben</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.instagram.com/thetailgateee/" target="_blank" rel="noopener" aria-label="The Tailgate auf Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@thetailgateee" target="_blank" rel="noopener" aria-label="The Tailgate auf TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    </div>
+    <div>© 2026 The Tailgate</div>
+  </div>
+</footer>
+</body>
+</html>

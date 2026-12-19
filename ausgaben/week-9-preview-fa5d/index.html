@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Week 9 Preview | The Tailgate">
+<meta property="og:description" content="Die Cocktail Party zieht um &amp; Trick or Treat in L.A.">
+<meta property="og:image" content="https://thetailgate.de/img/ole.jpg">
+<meta property="og:url" content="https://thetailgate.de/ausgaben/week-9-preview-fa5d/">
+<title>Week 9 Preview vom 30. Oktober 2026 | The Tailgate</title>
+<meta name="description" content="Die Cocktail Party zieht um &amp; Trick or Treat in L.A.">
+<link rel="canonical" href="https://thetailgate.de/ausgaben/week-9-preview-fa5d/">
+<meta name="theme-color" content="#0008ff">
+<link rel="icon" type="image/png" href="/img/favicon-blau.png">
+<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Anton; src: url(/fonts/anton-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --blue: #0008ff;
+  --blue-d: #0006cc;
+  --navy: #0c1424;
+  --paper: #ffffff;
+  --mist: #f2f4f8;
+  --ink: #0c1424;
+  --grey: #5a6478;
+  --rule: #dfe3ea;
+  --pad: clamp(20px, 5vw, 64px);
+  --ease: cubic-bezier(.2,.7,.1,1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; position: relative; width: 100%; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+/* Anton headlines: tight, but loose enough that Ä/Ö/Ü dots never touch the line above */
+.h { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.04; letter-spacing: 0; }
+.label { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+
+/* ---------- Buttons + form ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; padding: 14px 22px; border-radius: 6px; border: 0; cursor: pointer; white-space: nowrap; transition: background .2s; }
+.btn:hover { background: var(--blue-d); }
+.btn.line { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
+.btn.line:hover { background: var(--blue); color: #fff; }
+.btn.white { background: #fff; color: var(--blue); }
+.btn.white:hover { background: var(--mist); }
+.signup { display: flex; width: min(500px, 100%); }
+.signup input { flex: 1; min-width: 0; font: 500 16px Inter, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--blue); border-right: 0; border-radius: 6px 0 0 6px; padding: 0 16px; height: 54px; outline: 0; }
+.signup input:focus { border-color: var(--blue-d); }
+.signup .btn { border-radius: 0 6px 6px 0; height: 54px; }
+.note { font-size: 13px; color: var(--grey); margin-top: 10px; }
+
+/* ---------- Nav ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--rule); }
+.nav .bar { display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); height: 72px; padding: 0 clamp(16px, 2.5vw, 36px); }
+.nav .lang { margin-left: auto; display: flex; font-weight: 600; font-size: 14px; color: var(--grey); }
+.nav .lang a { display: grid; place-items: center; min-width: 36px; height: 44px; }
+.nav .lang a + a { position: relative; }
+.nav .lang a + a::before { content: ""; position: absolute; left: 0; top: 15px; height: 14px; width: 1px; background: var(--rule); }
+.nav .lang a:hover, .nav .lang a[aria-current] { color: var(--blue); }
+.nav .lang a[aria-current] { font-weight: 800; }
+.nav .brand { flex: none; }
+.nav .brand img { height: 40px; width: auto; max-width: none; }
+.nav ul { display: flex; gap: 32px; list-style: none; font-weight: 600; font-size: 15px; color: var(--navy); }
+.nav ul a:hover { color: var(--blue); }
+.nav .btn { padding: 11px 18px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; overflow: clip; color: var(--ink); text-align: center; isolation: isolate; background: #fff;
+  min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: space-between; }
+.hero-text { display: flex; flex-direction: column; align-items: center; padding: clamp(56px, 10vh, 112px) var(--pad) clamp(40px, 6vh, 64px); }
+.hero .logo { width: clamp(220px, 23vw, 360px); height: auto; margin: 0; }
+.hero h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.14; letter-spacing: .012em; margin-bottom: 14px; color: var(--ink); }
+.hero h1 span { color: var(--blue); white-space: nowrap; }
+.hero p { font-size: 17px; color: #3d4659; max-width: 520px; margin-bottom: 30px; }
+.hero .note { color: var(--grey); }
+.strip { padding-bottom: clamp(36px, 6vh, 64px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.strip .row { display: flex; gap: 12px; width: max-content; animation: tick 80s linear infinite; }
+.strip img { width: clamp(140px, 14vw, 210px); aspect-ratio: 4/5; object-fit: cover; border-radius: 3px; flex: none; }
+
+
+.bh-form { width: 100%; max-width: 368px; min-height: 48px; margin: 0 auto; }
+/* Phones: keep the beehiiv form at its full 368px and scale it down, so the button stays on one line */
+@media (max-width: 407px) { .bh-form { width: 368px; max-width: none; flex: none; margin: 0 calc((100% - 368px) / 2); scale: .95; } }
+@media (max-width: 389px) { .bh-form { scale: .91; } }
+@media (max-width: 374px) { .bh-form { scale: .87; } }
+@media (max-width: 359px) { .bh-form { scale: .76; } }
+
+/* Hero motion */
+.hero .spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(0,8,255,.07), rgba(0,8,255,0) 70%); }
+.hero:hover .spot { opacity: 1; }
+.hero canvas.trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero-text, .strip { position: relative; z-index: 1; }
+
+/* Intro */
+.hero .shine { position: relative; display: block; margin-bottom: 34px; line-height: 0; overflow: hidden; -webkit-mask: url(/img/logo-royal.png) center / contain no-repeat; mask: url(/img/logo-royal.png) center / contain no-repeat; }
+.hero .logo { animation: logoIn 1s cubic-bezier(.2,.9,.25,1.12) both; }
+@keyframes logoIn { 0% { opacity: 0; transform: translateY(-24px) scale(.86); filter: blur(8px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
+.hero .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.85) 50%, transparent 65%); transform: translateX(-120%); animation: shine 1.2s .9s ease-out both; }
+@keyframes shine { to { transform: translateX(120%); } }
+.hero h1, .hero p, .hero .bh-form, .hero .note { animation: up .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 { animation-delay: .4s; } .hero p { animation-delay: .55s; } .hero .bh-form { animation-delay: .68s; } .hero .note { animation-delay: .78s; }
+.hero .strip { animation: up 1s .85s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero * { animation: none !important; } .hero canvas.trail { display: none; } }
+
+/* ---------- Ticker ---------- */
+.ticker { background: var(--blue); color: #fff; overflow: hidden; overflow: clip; }
+.ticker .track { display: flex; width: max-content; animation: tick 45s linear infinite reverse; }
+.ticker span { font-family: Anton, sans-serif; text-transform: uppercase; font-size: 21px; padding: 15px 0; white-space: nowrap; }
+.ticker span::after { content: "/"; color: rgba(255,255,255,.45); margin: 0 26px; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- Sections ---------- */
+.sec { padding: clamp(72px, 10vw, 128px) 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 44px; flex-wrap: wrap; }
+.head h2 { font-size: clamp(46px, 6vw, 88px); color: var(--blue); margin-top: 8px; }
+.head p { max-width: 400px; color: var(--grey); }
+
+/* Week */
+.week { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.day { position: relative; min-height: 500px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(26px, 3vw, 40px); color: #fff; isolation: isolate; border-radius: 4px; }
+.day img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1s var(--ease); }
+.day:hover img { transform: scale(1.04); }
+.day::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,10,40,0) 35%, rgba(5,10,40,.85) 90%); }
+.day .chip { align-self: flex-start; background: var(--blue); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px; margin-bottom: 14px; }
+.day .d { font-family: Anton, sans-serif; text-transform: uppercase; font-size: clamp(76px, 9vw, 136px); line-height: .9; }
+.day p { max-width: 420px; margin-top: 14px; color: rgba(255,255,255,.9); }
+
+/* Inside (blue block) */
+.inside { background: var(--blue); color: #fff; }
+.inside .label { color: rgba(255,255,255,.75); }
+.inside .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.inside h2 { font-size: clamp(46px, 6vw, 88px); margin: 8px 0 30px; }
+.topics { list-style: none; border-top: 1px solid rgba(255,255,255,.3); }
+.topics li { border-bottom: 1px solid rgba(255,255,255,.3); padding: 18px 0 18px 22px; position: relative; cursor: pointer; }
+.topics li::before { content: ""; position: absolute; left: 0; top: 26px; bottom: 26px; width: 4px; background: #fff; transform: scaleY(0); transition: transform .35s var(--ease); }
+.topics li.on::before { transform: scaleY(1); }
+.topics h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.08; opacity: .55; transition: opacity .3s; }
+.topics li.on h3, .topics li:hover h3 { opacity: 1; }
+.topics p { max-width: 460px; color: #fff; margin-top: 6px; font-size: 16px; opacity: .55; transition: opacity .3s; }
+.topics li.on p, .topics li:hover p { opacity: .95; }
+.stage { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--blue-d); border-radius: 4px; }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease); }
+.stage img.on { opacity: 1; }
+
+/* Editions */
+.eds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ed { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; transition: border-color .25s, transform .3s var(--ease); }
+.ed:hover { border-color: var(--blue); transform: translateY(-3px); }
+.ed .ph { aspect-ratio: 16/10; overflow: hidden; background: var(--mist); }
+.ed .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.ed:hover .ph img { transform: scale(1.04); }
+.ed .body { padding: 18px 20px 22px; }
+.ed .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--grey); font-weight: 600; }
+.ed .meta b { color: var(--blue); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.ed h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1.05; margin-top: 8px; color: var(--navy); }
+.ed.big { grid-column: span 2; grid-row: span 2; position: relative; min-height: 540px; color: #fff; border: 0; }
+.ed.big .ph { position: absolute; inset: 0; aspect-ratio: auto; }
+.ed.big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,40,0) 40%, rgba(5,10,40,.85)); }
+.ed.big .body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(22px, 3vw, 36px); }
+.ed.big .meta { color: rgba(255,255,255,.85); }
+.ed.big .meta b { color: #fff; background: var(--blue); padding: 5px 10px; }
+.ed.big h3 { color: #fff; font-size: clamp(46px, 5.4vw, 84px); }
+.ed.big .read { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 15px; border-bottom: 2px solid #fff; }
+.more { margin-top: 36px; text-align: center; }
+
+/* Instagram */
+.ig { background: var(--mist); overflow: hidden; overflow: clip; }
+.handle { display: inline-flex; align-items: center; gap: 12px; font-family: Anton, sans-serif; font-size: clamp(36px, 4.4vw, 60px); text-transform: uppercase; color: var(--blue); line-height: 1.1; margin-top: 8px; }
+.handle:hover { color: var(--blue-d); }
+.handle svg { width: .75em; height: .75em; }
+.rail { display: flex; gap: 14px; width: max-content; animation: tick 60s linear infinite; }
+.rail:hover { animation-play-state: paused; }
+.rail a { width: clamp(200px, 21vw, 280px); aspect-ratio: 4/5; overflow: hidden; flex: none; border-radius: 4px; }
+.rail img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.rail a:hover img { transform: scale(1.04); }
+
+/* About */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.about h2 { font-size: clamp(46px, 6vw, 88px); color: var(--blue); margin: 8px 0 24px; line-height: 1.1; }
+.about p { color: #2b3548; max-width: 520px; font-size: 18px; }
+.about p + p { margin-top: 16px; }
+.about .sig { margin-top: 26px; font-weight: 700; color: var(--blue); }
+.stack { position: relative; aspect-ratio: 1; }
+.stack img { position: absolute; object-fit: cover; border-radius: 4px; }
+.stack img:nth-child(1) { width: 72%; height: 76%; left: 0; top: 0; }
+.stack img:nth-child(2) { width: 56%; height: 58%; right: 0; bottom: 0; border: 8px solid #fff; }
+
+/* Tailgating: fold-out */
+.tg { background: var(--mist); }
+.tg summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(36px, 5vw, 64px) 0; cursor: pointer; list-style: none; }
+.tg summary::-webkit-details-marker { display: none; }
+.tg summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.tg h2 { font-size: clamp(36px, 4.8vw, 68px); color: var(--blue); margin-top: 8px; }
+.tg .plus { flex: none; position: relative; width: clamp(48px, 5vw, 64px); aspect-ratio: 1; border-radius: 6px; background: var(--blue); transition: background .2s; }
+.tg summary:hover .plus { background: var(--blue-d); }
+.tg .plus::before, .tg .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 3px; margin: -1.5px 0 0 -11px; background: #fff; transition: transform .3s var(--ease); }
+.tg .plus::after { transform: rotate(90deg); }
+.tg details[open] .plus::after { transform: rotate(0); }
+.tg .in-tg { padding-bottom: clamp(52px, 7vw, 88px); }
+.tg details[open] .in-tg { animation: up .5s var(--ease) both; }
+.tg .lead { font-size: clamp(20px, 2vw, 25px); line-height: 1.5; font-weight: 600; max-width: 820px; }
+.tg .cols { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1040px; gap: clamp(28px, 4vw, 52px) clamp(28px, 6vw, 88px); margin-top: clamp(32px, 4vw, 48px); }
+.tg h3 { font-size: 26px; line-height: 1.2; color: var(--blue); margin-bottom: 10px; }
+.tg .cols p { color: #2b3548; }
+.tg .cols img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; }
+.tg .credit { margin-top: 32px; font-size: 12px; color: var(--grey); }
+.tg .credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Final CTA */
+.final { position: relative; padding: clamp(110px, 16vw, 200px) 0; text-align: center; color: #fff; overflow: hidden; overflow: clip; background: var(--blue); }
+.final .bg { position: absolute; inset: 0; background: url(/img/final-bg.jpg) center 45% / cover; }
+.final::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,40,.25), rgba(2,6,40,.45)), radial-gradient(55% 50% at 50% 55%, rgba(2,6,40,.6), rgba(2,6,40,0) 100%); }
+.final h2, .final p { text-shadow: 0 2px 18px rgba(0,0,40,.35); }
+.final .wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.final h2 { font-size: clamp(56px, 9vw, 150px); line-height: 1; }
+.final p { margin: 22px 0 32px; font-size: 19px; max-width: 520px; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+.final .signup input { border-color: #fff; }
+.final .note { color: rgba(255,255,255,.85); }
+.final .btn { background: #fff; color: var(--blue); }
+.final .btn:hover { background: #e8ebff; }
+
+/* Footer */
+footer { background: var(--blue); color: rgba(255,255,255,.85); font-size: 14px; padding: 44px 0; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+footer img { height: 34px; width: auto; }
+footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+footer a:hover { color: #fff; }
+footer .social { display: flex; gap: 4px; margin: 0 -11px; }
+footer .social a { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; transition: opacity .2s; }
+footer .social a:hover { opacity: .7; }
+footer .social svg { width: 22px; height: 22px; display: block; }
+footer .social a + a svg { width: 20px; height: 20px; }
+
+/* Reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  .nav ul { display: none; }
+  .hero { min-height: 0; }
+  .week, .inside .grid, .about, .tg .cols { grid-template-columns: 1fr; }
+  .stage { aspect-ratio: 16/11; }
+  .eds { grid-template-columns: 1fr 1fr; }
+  .ed.big { grid-column: span 2; grid-row: auto; min-height: 440px; }
+}
+@media (max-width: 960px) {
+  .tg .cols > div:nth-of-type(n+3) { order: 2; }
+  .tg .cols .p2 { order: 1; }
+}
+@media (max-width: 620px) {
+  .nav .brand img { height: 32px; }
+  .nav .bar { gap: 12px; }
+  .eds { grid-template-columns: 1fr; }
+  .ed.big { grid-column: auto; }
+  .day { min-height: 420px; }
+  .signup { flex-direction: column; gap: 8px; }
+  .signup input { flex: none; }
+  .signup input { border-right: 2px solid var(--blue); border-radius: 6px; }
+  .final .signup input, .hero .signup input { border-color: #fff; }
+  .signup .btn { border-radius: 6px; }
+}
+@media (max-width: 374px) {
+  .nav .bar { gap: 8px; }
+  .nav .lang a { min-width: 32px; }
+  .nav .btn { padding: 11px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
+
+.page { padding: clamp(48px, 7vw, 96px) 0 clamp(72px, 10vw, 128px); min-height: 62vh; }
+.page h1 { font-size: clamp(52px, 8vw, 120px); color: var(--blue); margin: 8px 0 18px; }
+.page .intro { font-size: 19px; color: #3d4659; max-width: 560px; }
+.season { margin-top: clamp(44px, 6vw, 72px); }
+.season h2 { font-size: 30px; color: var(--navy); padding-bottom: 14px; border-bottom: 2px solid var(--blue); }
+.list { list-style: none; }
+.list a { display: grid; grid-template-columns: 92px minmax(0, 300px) minmax(0, 1fr) 24px; gap: 8px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--rule); transition: color .2s; }
+.list time { font-size: 14px; font-weight: 600; color: var(--grey); }
+.list b { font: 400 25px/1.15 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--navy); transition: color .2s; }
+.list span { color: var(--grey); font-size: 16px; line-height: 1.4; }
+.list svg { width: 20px; height: 20px; color: var(--blue); transition: transform .25s var(--ease); }
+.list a:hover b { color: var(--blue); }
+.list a:hover svg { transform: translateX(4px); }
+.cta { margin-top: clamp(44px, 6vw, 72px); }
+.in { text-align: center; display: grid; place-items: center; }
+.in .ok { width: 84px; height: 84px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; margin-bottom: 26px; animation: pop .55s cubic-bezier(.2,.9,.25,1.25) both; }
+.in .ok svg { width: 40px; height: 40px; stroke-dasharray: 30; animation: tickin .4s .35s ease-out both; }
+.in .intro { margin: 0 auto; }
+.in .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 34px 0 40px; }
+.in .tip { font-size: 15px; color: var(--grey); max-width: 460px; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+@keyframes tickin { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+.read { max-width: 720px; margin: 0 auto; }
+.read .back { font-weight: 600; font-size: 15px; color: var(--blue); }
+.read .back:hover { text-decoration: underline; }
+.read header { margin: 34px 0 clamp(28px, 4vw, 44px); }
+.read h1 { font-size: clamp(50px, 8vw, 96px); margin: 8px 0 12px; }
+.read .when { color: var(--grey); font-size: 15px; font-weight: 600; margin-top: 14px; }
+.text { font-size: 18px; line-height: 1.65; color: #232c3d; overflow-wrap: anywhere; }
+.text > * + * { margin-top: 20px; }
+.text h2 { font: 400 clamp(34px, 5vw, 48px)/1.1 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--blue); margin-top: 8px; overflow-wrap: break-word; }
+.text h5 { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
+.text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
+.text strong { color: var(--navy); }
+.text ul, .text ol { padding-left: 22px; }
+.text li + li { margin-top: 12px; }
+.text li > ul { margin-top: 12px; }
+.text li::marker { color: var(--blue); }
+.text a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.text a:not(.btn):hover { text-decoration-thickness: 2px; }
+.text figure { margin-top: 28px; }
+.text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
+.text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
+.text .c { text-align: center; }
+.text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+.join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
+.join h2 { font-size: clamp(34px, 5vw, 50px); }
+.join p { margin: 8px 0 22px; }
+.near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
+.near a:hover { text-decoration: underline; }
+.near .new { margin-left: auto; text-align: right; }
+@media (max-width: 760px) {
+  .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
+  .list time, .list b, .list span { grid-column: 1; }
+  .list svg { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (prefers-reduced-motion: reduce) { .in .ok, .in .ok svg { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="The Tailgate Startseite"><img src="/img/logo-royal.png" alt="The Tailgate"></a>
+    <ul>
+      <li><a href="/#woche">Das Briefing</a></li>
+      <li><a href="/#ausgaben">Ausgaben</a></li>
+      <li><a href="/#about">Über uns</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Sprache"><a href="/ausgaben/week-9-preview-fa5d/" lang="de" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a><a href="/en/issues/" lang="en" hreflang="en" aria-label="English">EN</a></div>
+    <a class="btn" href="/#abo">Gratis anmelden</a>
+  </div>
+</header>
+
+<main class="page"><div class="wrap">
+<article class="read">
+<a class="back" href="/ausgaben/">← Alle Ausgaben</a>
+<header>
+<span class="label">Preview</span>
+<h1 class="h">Week 9 Preview</h1>
+<p class="intro">Die Cocktail Party zieht um &amp; Trick or Treat in L.A.</p>
+<p class="when"><time datetime="2026-10-30">30. Oktober 2026</time> · 8 Min. Lesezeit</p>
+</header>
+<div class="text">
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/620e0f64-0ecb-420f-b422-7711275eec3a/Unbenannt_-_27._Oktober_2026_um_21.55.36.png?t=1793134719" alt="" width="1200" height="675" loading="lazy"><figcaption>Week 9 Preview: Here We Go </figcaption></figure>
+<p>Good Morning &amp; cool, dass du dabei bist! Willkommen zu: <strong>The Tailgate</strong>, dein Go-To Briefing für College Football.</p>
+<p>Happy Friday und schon mal Happy Halloween! 🎃 Ihr fragt euch, wo wir waren? Kurzfassung: Umzug. Langfassung: Umzugskartons, kein WLAN und die bittere Erkenntnis, dass College Football um 2 Uhr nachts ohne Internet nur halb so viel Spaß macht. Die Kartons sind ausgepackt, das WLAN läuft, wir sind zurück.</p>
+<p>Die Saison hat ohne uns leider schon ordentlich Chaos produziert. Kurzes Update für alle, die nicht jeden Samstag bis 5 Uhr morgens wach waren:</p>
+<ul><li><strong>Miami</strong> steht auf Platz 1 und ist eins von nur noch drei ungeschlagenen Teams. Die anderen beiden: <strong>Utah</strong> und <strong>UCLA</strong>.</li><li>Die Nummer 1 hat zwei Wochen in Folge gegen ungerankte Gegner verloren: erst Texas gegen Oklahoma, dann Georgia gegen Auburn. Das gab es zuletzt im Oktober 1990.</li><li>Preseason #2 <strong>Oregon</strong> ist komplett aus dem Ranking geflogen. Dafür steht <strong>Northwestern</strong> auf #20. Ja, wirklich.</li><li><strong>Texas </strong>gewinnt mit<strong> Arch Manning </strong>gegen<strong>  #1 </strong>Ohio State&amp;<strong> #7 </strong>Ole Miss, verliert aber gegen<strong> unranked </strong>Floridaund Oklahoma<strong>,</strong> like wtf.</li></ul>
+<p><strong>Keep in mind:</strong> In den USA wird die Uhr erst am Sonntag umgestellt. Diesen Samstag liegen also nur 5 statt 6 Stunden zwischen uns und der Ostküste. Alle Uhrzeiten unten sind deutsche Zeit.</p>
+<p>Let’s dive in!</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/66f11744-7713-4dfb-b64f-857806229052/Universal_Studios_Football_GIF_by_UCF_Knights.gif?t=1793134964" alt="" width="480" height="268" loading="lazy"></figure>
+<h5>Watchlist </h5>
+<p><strong>Must Watch!</strong></p>
+<p><strong>Sa. 20:30</strong><br>#3 Georgia vs. #17 Florida<br><br><strong>Sa. 20:45</strong><br>#6 Utah @ Cincinnati<br><br><strong>So. 00:30</strong><br>#2 Ohio State @ USC</p>
+<p><strong>Maybe Watch</strong></p>
+<p><strong>Sa. 17:00</strong><br>#22 Arizona @ #13 Texas Tech<br><br><strong>Sa. 17:45</strong><br>#12 Ole Miss vs. Auburn<br><br><strong>Sa. 20:30</strong><br>#20 Northwestern @ Oregon<br><br><strong>So. 00:30</strong><br>#1 Miami @ North Carolina</p>
+<p><strong>It's College Football</strong></p>
+<p><strong>Sa. 17:00</strong><br>#5 Notre Dame @ Navy<br><br><strong>So. 00:30</strong><br>#11 Texas vs. Mississippi State<br><br><strong>So. 03:00</strong><br>#20 Boise State vs. Texas State</p>
+<p class="c"><em>Dir gefällt was du liest? Be a friend &amp; tell a friend :)</em></p>
+<a href="/" class="btn">Mit Freunden teilen 🤝</a><h5>Top Story</h5>
+<h2>The World’s Largest Cocktail Party</h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/cde4f206-f2c7-4246-81e0-c07cf38751c2/Unbenannt_-_27._Oktober_2026_um_21.55.36-2.png?t=1793134820" alt="" width="1200" height="675" loading="lazy"><figcaption>#3 Georgia vs. #17 Florida · Sa. 20:30 Uhr </figcaption></figure>
+<h3>#3 Georgia vs. #17 Florida</h3>
+<p><strong>Kurze History Lesson 🍸</strong></p>
+<ul><li><strong>Woher der Name kommt:</strong> In den 1950ern sah Bill Kastelz, Sportchef der Florida Times-Union, vor dem Stadion in Jacksonville einen betrunkenen Fan, der einem Polizisten einen Drink anbot. Kastelz taufte das Ganze „World's Largest Outdoor Cocktail Party“. Der Name blieb.</li><li><strong>Offiziell gestrichen, inoffiziell unsterblich:</strong> Jacksonville verbannte den Namen 1988, 2006 baten beide Unis auch CBS, ihn nicht mehr zu benutzen. Die Fans interessiert das bis heute herzlich wenig.</li><li><strong>Nicht mal beim Zählen einig:</strong> Georgia zählt ein 52:0 von 1904 mit, gegen ein Team, das Florida nicht als sein eigenes anerkennt. Je nach Lesart führt Georgia 57:44 oder 58:44 (plus zwei Unentschieden).</li><li><strong>Wellen der Dominanz:</strong> Unter Steve Spurrier holte Florida in den 90ern 11 von 12 Duellen. Heute ist es umgekehrt: Georgia hat fünf in Folge gewonnen, unter Kirby Smart 8 der letzten 9. Floridas letzter Sieg: 2020.</li><li><strong>Jacksonville seit 1933:</strong> Seitdem fast immer dort gespielt, Ausnahmen waren nur 1943 sowie 1994 und 1995. Bis jetzt.</li></ul>
+<p><strong>Was auf dem Spiel steht:</strong></p>
+<ul><li><strong>Atlanta statt Jacksonville:</strong> Weil das Stadion der Jaguars umgebaut wird, zieht die Party ins Mercedes-Benz Stadium. Offiziell ein Georgia Heimspiel, von Athens sind es keine 90 Minuten Autofahrt. Neutral? Naja. Florida darf sich auf ein sehr rotes Stadion einstellen.</li><li><strong>Georgia hat was gutzumachen:</strong> Vor zwei Wochen verloren die Dawgs (6-1) als Nummer 1 zu Hause gegen Auburn, 24:27 durch ein Field Goal mit Ablauf der Uhr. Damit riss eine Serie von 53 Siegen in Folge gegen ungerankte Gegner. Eine zweite SEC Niederlage wäre für den Weg ins Title Game richtig unangenehm.</li><li><strong>Florida will ein Statement:</strong> Erste Saison unter Head Coach Jon Sumrall, der nach einer 4-8 Saison auf Billy Napier folgte. Ein Sieg gegen Georgia wäre der Beweis, dass in Gainesville wirklich etwas Neues anfängt. Beide Teams kommen ausgeruht aus der Bye Week.</li></ul>
+<p>🐶 <strong>Georgia gewinnt, wenn:</strong></p>
+<ul><li><strong>die Defense ihre Lehren aus Auburn zieht.</strong> Auburn lief für 168 Yards, und Auburn QB Byrum Brown bekam Georgias Pass Rush den ganzen Tag nicht zu fassen.</li><li><strong>der Lauf gestoppt wird.</strong> Dann muss Florida QB Aaron Philo aus langen Third Downs werfen. Kein Spaß bei seiner ersten Cocktail Party.</li><li><strong>QB Gunner Stockton keine Geschenke verteilt.</strong> Gegen Auburn warf er eine Interception und wurde Ende des dritten Viertels gesackt, der Drive endete nur mit einem Field Goal. Bei einem 24:27 macht genau so etwas den Unterschied.</li></ul>
+<p>🐊 <strong>Florida gewinnt, wenn:</strong></p>
+<ul><li><strong>die Gators sich bei Auburn abschauen, wie es geht:</strong> früh punkten, viel laufen und das Spiel bis ins vierte Viertel offen halten.</li><li><strong>QB Aaron Philo und WR Eric Singleton Jr. für Big Plays sorgen.</strong> Beide kamen über das Transfer Portal, Philo von Georgia Tech, Singleton von Auburn.</li><li><strong>es am Ende eng wird.</strong> Georgias letzte beiden Spiele gingen jeweils mit drei Punkten aus. Unverwundbar sieht anders aus.</li></ul>
+<p><strong>Unser Bauchgefühl:</strong> Georgia ist Favorit, aber nicht mehr so klar wie in den letzten fünf Jahren. Wenn Sumrall einen Zeitpunkt für seinen ersten großen Coup sucht, dann diesen. Schafft Florida den Upset? Lass es uns wissen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
+<h5>The Essentials</h5>
+<h2><strong>Any Given Saturday</strong></h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/aea47bc4-c01a-4c5b-a254-75c75289b4e8/Unbenannt_-_27._Oktober_2026_um_21.55.36-3.png?t=1793135294" alt="" width="1200" height="675" loading="lazy"><figcaption>#6 Utah @ Cincinnati · Sa. 20:45 </figcaption></figure>
+<p><strong>#6 Utah @ Cincinnati:</strong> Utah (7-0) hat die längste Siegesserie im Land und letzte Woche auch Houston (damals #14) geschlagen, obwohl QB Devon Dampier keinen TD Pass und zwei Interceptions warf. Er lief einfach selbst für 150 Yards und zwei Touchdowns. Das Problem: Cincinnati (5-2) hat gerade Texas Tech mit 37:24 die erste Saisonniederlage verpasst. Klassisches Trap Game. Wenn eins der drei ungeschlagenen Teams diese Woche fällt, dann am ehesten hier.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/b58c74c8-d837-433e-ad80-87ef3f687dd9/Unbenannt_-_27._Oktober_2026_um_21.55.36-4.png?t=1793135302" alt="" width="1200" height="675" loading="lazy"><figcaption>#22 Arizona @ #13 Texas Tech · Sa. 17:00 Uhr </figcaption></figure>
+<p><strong>#22 Arizona @ #13 Texas Tech:</strong> Neben Georgia gegen Florida das einzige andere Ranked vs. Ranked Duell der Woche. Texas Tech (6-1) hat letzte Woche gegen Cincinnati die erste Niederlage kassiert, QB Will Hammond blieb ohne Touchdown Pass. Arizona (6-1) ist erst seit zwei Wochen gerankt und kann in Lubbock zeigen, dass das kein Zufall ist.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/87e14e13-30e9-4102-98b6-145ba593b711/Unbenannt_-_27._Oktober_2026_um_21.55.36-5.png?t=1793135277" alt="" width="1200" height="675" loading="lazy"><figcaption>#20 Northwestern @ Oregon · Sa. 20:30 Uhr </figcaption></figure>
+<p>🦆 <strong>#20 Northwestern @ Oregon:</strong> Die verkehrte Welt der Woche. Preseason #2 Oregon verlor QB Dante Moore Ende September durch einen Targeting Hit gegen USC, laut aktuellen Berichten wohl für den Rest der Saison. Seitdem sind die Ducks aus den Top 25 verschwunden. Northwestern (6-1) ist dagegen seit Anfang Oktober zum ersten Mal seit 2020 wieder gerankt. Ein Sieg in Eugene wäre das größte Ausrufezeichen der Saison.</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/7c363833-80b8-44c5-8096-6bdb5be53da3/Unbenannt_-_27._Oktober_2026_um_21.55.36-6.png?t=1793135286" alt="" width="1200" height="675" loading="lazy"><figcaption>#1 Miami @ North Carolina · So. 00:30 Uhr </figcaption></figure>
+<p>🌴 <strong>#1 Miami @ North Carolina:</strong> Die letzten beiden Nummer 1 Teams haben gegen ungerankte Gegner verloren. Miami will diese Tradition nicht fortsetzen: 52:23 gegen Pitt, QB Darian Mensah mit 31 von 37 Pässen, 387 Yards und vier Touchdowns. Gegner ist Bill Belichicks North Carolina im zweiten Jahr, das in dieser Saison unter anderem TCU in Dublin und Duke geschlagen hat. Belichick hat Mensah übrigens schon öffentlich gelobt. Ob ihm das hilft, bezweifeln wir.</p>
+<a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
+<h2><strong>Trick or Treat in L.A.</strong></h2>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/c6aa6a4d-09f5-488d-b6bf-d04836d363ca/Unbenannt_-_27._Oktober_2026_um_21.55.36-7.png?t=1793136421" alt="" width="1200" height="675" loading="lazy"><figcaption>#2 Ohio State @ USC · So. 00:30 Uhr · Los Angeles Memorial Coliseum </figcaption></figure>
+<h3>#2 Ohio State @ USC</h3>
+<p><strong>Was auf dem Spiel steht:</strong></p>
+<ul><li><strong>Sieg mit Beigeschmack:</strong> Ohio State (6-1) gewann 19:15 bei Indiana, verlor dabei aber QB Julian Sayin (Wurfschulter, mehrere Wochen). Ryan Day plant schon für den Fall, dass er diese Saison gar nicht mehr zurückkommt.</li><li><strong>Erster Start, größte Bühne:</strong> True Freshman QB Luke Fahey übernimmt. Saisonbilanz bisher: 9 von 13, 203 Yards, zwei Touchdowns, zwei Interceptions. Gegen Indiana: 0 von 2. Jetzt also Coliseum, Primetime, Halloween.</li><li><strong>Heimspiel für die Familie:</strong> Fahey kommt aus Mission Viejo, rund eine Autostunde südlich vom Coliseum. Ein Teil der Tribüne ist also auf seiner Seite.</li><li><strong>Keine Pause in Sicht:</strong> Nach USC kommt für die Buckeyes direkt Oregon. Ein Doppelpack, den man sich mit einem Freshman QB nicht aussuchen würde.</li><li><strong>USC hat nichts zu verlieren:</strong> Nach dem 7:24 gegen Wisconsin sind die Trojans (6-2) aus dem Ranking geflogen. Ein Sieg gegen die Nummer 2 könnte die Saison retten.</li></ul>
+<p>🔴 <strong>Ohio State gewinnt, wenn:</strong></p>
+<ul><li><strong>Fahey nicht alleine gelassen wird.</strong> Laufspiel, kurze Pässe, einfache Reads.</li><li><strong>Jeremiah Smith gefüttert wird.</strong> Gegen Iowa: 11 Catches, 206 Yards, zwei Touchdowns. Extra Antrieb: Den Biletnikoff Award verlor er letzte Saison im Voting an USCs Makai Lemon.</li><li><strong>die Defense ihren Job macht.</strong> Sie hat Ohio State bisher durch die Saison getragen.</li></ul>
+<p>✌️ <strong>USC gewinnt, wenn:</strong></p>
+<ul><li><strong>ein Laufspiel existiert.</strong> Gegen Wisconsin: minus 17 Rushing Yards, trotz 258 Passing Yards von QB Jayden Maiava.</li><li><strong>sie früh führen.</strong> Dann muss Fahey werfen, ob er will oder nicht.</li><li><strong>das Coliseum zum Geisterhaus wird.</strong> Halloween Nacht, laute Kulisse und gegenüber ein Freshman QB beim ersten Start. Gruseliger wird es für Ohio State diese Saison nicht.</li></ul>
+<h5>A Final Note</h5>
+<h3><strong>Danke, dass du dabei bist!</strong></h3>
+<ul><li>Am Dienstag, 3. November, veröffentlicht das Komitee die ersten offiziellen College Football Playoff Rankings (bei uns in der Nacht auf Mittwoch). Ab dann wird es ernst.</li><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir, und du kannst Teil davon sein.</li></ul>
+<p class="c">Stay Crispy &amp; See you on Monday,</p>
+<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+</div>
+<div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
+<nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/playoff-recap/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-9-recap-8d2c/">Neuere Ausgabe →</a></nav>
+</article>
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <img src="/img/logo.png" alt="The Tailgate">
+    <nav>
+      <a href="/ausgaben/">Alle Ausgaben</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.instagram.com/thetailgateee/" target="_blank" rel="noopener" aria-label="The Tailgate auf Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@thetailgateee" target="_blank" rel="noopener" aria-label="The Tailgate auf TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    </div>
+    <div>© 2026 The Tailgate</div>
+  </div>
+</footer>
+</body>
+</html>
