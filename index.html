@@ -210,13 +210,16 @@ a { color: inherit; text-decoration: none; }
 .tg details[open] .plus::after { transform: rotate(0); }
 .tg .in-tg { padding-bottom: clamp(52px, 7vw, 88px); }
 .tg details[open] .in-tg { animation: up .5s var(--ease) both; }
-.tg .lead { font-size: clamp(20px, 2vw, 25px); line-height: 1.5; font-weight: 600; max-width: 820px; }
-.tg .cols { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 1040px; gap: clamp(28px, 4vw, 52px) clamp(28px, 6vw, 88px); margin-top: clamp(32px, 4vw, 48px); }
+.tg .in-tg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: clamp(32px, 5vw, 80px); }
+.tg .lead { font-size: clamp(20px, 2vw, 25px); line-height: 1.5; font-weight: 600; }
+.tg .tx { display: grid; gap: clamp(24px, 2.6vw, 34px); align-content: space-between; }
 .tg h3 { font-size: 26px; line-height: 1.2; color: var(--blue); margin-bottom: 10px; }
-.tg .cols p { color: #2b3548; }
-.tg .cols img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; }
-.tg .credit { margin-top: 32px; font-size: 12px; color: var(--grey); }
-.tg .credit a { text-decoration: underline; text-underline-offset: 2px; }
+.tg .tx div p { color: #2b3548; }
+.tg .pics { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.25fr 1fr 1.2fr; gap: 12px; min-height: 860px; }
+.tg .pics img { width: 100%; height: 0; min-height: 100%; object-fit: cover; border-radius: 4px; }
+.tg .p-pickup, .tg .p-frat { grid-column: 1 / -1; }
+.tg .p-pickup { object-position: 50% 0; }
+.tg .credit { margin-top: 18px; font-size: 12px; color: var(--grey); grid-column: 2; text-align: right; }
 
 /* Final CTA */
 .final { position: relative; padding: clamp(110px, 16vw, 200px) 0; text-align: center; color: #fff; overflow: hidden; overflow: clip; background: var(--blue); }
@@ -250,14 +253,17 @@ footer .social a + a svg { width: 20px; height: 20px; }
 @media (max-width: 960px) {
   .nav ul { display: none; }
   .hero { min-height: 0; }
-  .week, .inside .grid, .about, .tg .cols { grid-template-columns: 1fr; }
+  .week, .inside .grid, .about { grid-template-columns: 1fr; }
   .stage { aspect-ratio: 16/11; }
   .eds { grid-template-columns: 1fr 1fr; }
   .ed.big { grid-column: span 2; grid-row: auto; min-height: 440px; }
 }
 @media (max-width: 960px) {
-  .tg .cols > div:nth-of-type(n+3) { order: 2; }
-  .tg .cols .p2 { order: 1; }
+  .tg .in-tg { display: flex; flex-direction: column; gap: 26px; }
+  .tg .tx, .tg .pics { display: contents; }
+  .tg .pics img { height: auto; min-height: 0; aspect-ratio: 3/2; }
+  .tg .p-pickup { order: 1; } .tg .b1 { order: 2; } .tg .p-grill { order: 3; } .tg .b2 { order: 4; } .tg .p-frat { order: 5; } .tg .b3 { order: 6; } .tg .p-fans { order: 7; } .tg .b4 { order: 8; }
+  .tg .credit { order: 9; text-align: left; margin: 0; }
 }
 @media (max-width: 620px) {
   .nav .brand img { height: 32px; }
@@ -473,28 +479,32 @@ footer .social a + a svg { width: 20px; height: 20px; }
         <span class="plus" aria-hidden="true"></span>
       </summary>
       <div class="in-tg">
-        <p class="lead">Die Party vor dem Spiel. Der Name kommt von der Heckklappe am Pickup: Klappe runter, Grill an, und Stunden vor dem Kickoff läuft auf dem Parkplatz vor dem Stadion schon die größte Party.</p>
-        <div class="cols">
-          <img class="p1" src="img/tailgate-grill.jpg" width="1200" height="799" alt="Ein Mann am Smoker, dahinter sitzen Fans in Campingstühlen" loading="lazy">
-          <img class="p2" src="img/tailgate-frat.jpg" width="1200" height="800" alt="Studenten feiern vor dem Spiel, einige stehen auf dem Dach eines Trucks" loading="lazy">
-          <div>
+        <div class="tx">
+          <p class="lead">Die Party vor dem Spiel. Der Name kommt von der Heckklappe am Pickup: Klappe runter, Grill an, und Stunden vor dem Kickoff läuft auf dem Parkplatz vor dem Stadion schon die größte Party.</p>
+          <div class="b1">
             <h3 class="h">Das Gefühl</h3>
             <p>Es riecht nach BBQ, irgendwo spielt die Marching Band, und ständig fliegt ein Football an dir vorbei. Wildfremde drücken dir einen Burger in die Hand, und nach fünf Minuten gehörst du dazu.</p>
           </div>
-          <div>
+          <div class="b2">
             <h3 class="h">Was dazugehört</h3>
             <p>Grill, Kühlbox, Campingstühle und die Farben deines Teams. Dazu eine Runde Cornhole und lange Diskussionen darüber, wer heute gewinnt. Ist der Kickoff mittags, gibt es die Burger eben zum Frühstück.</p>
           </div>
-          <div>
+          <div class="b3">
             <h3 class="h">Die Frat Section</h3>
             <p>Hier feiern die Studentenverbindungen, und du hörst sie, bevor du sie siehst. Die Boxen sind viel zu groß, beim Beer Pong geht es schon vormittags um die Ehre, und irgendwer trägt immer eine gestreifte Latzhose in Teamfarben.</p>
           </div>
-          <div>
+          <div class="b4">
             <h3 class="h">Warum wir so heißen</h3>
             <p>Weil es beim Tailgate um mehr geht als um das Spiel. Man kommt zusammen, redet über Football und freut sich auf das, was kommt. Genau so soll sich unser Briefing anfühlen.</p>
           </div>
         </div>
-        <p class="credit">Fotos: <a href="https://commons.wikimedia.org/wiki/File:13399-Homecoming_Tailgate_and_Game_4525_(10872553585).jpg" target="_blank" rel="noopener">Texas A&amp;M University-Commerce</a>, <a href="https://commons.wikimedia.org/wiki/File:2003_Harvard-Yale_game.JPG_(178440029).jpg" target="_blank" rel="noopener">Andrew Fong</a> (zugeschnitten), beide <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></p>
+        <div class="pics">
+          <img class="p-pickup" src="img/tailgate-pickup.jpg" width="1400" height="933" alt="Fans feiern auf der Ladefläche eines Pickups, vor ihnen eine Kühlbox" loading="lazy">
+          <img class="p-grill" src="img/tailgate-grill.jpg" width="1200" height="800" alt="Ein Fan im Trikot grillt auf dem Parkplatz" loading="lazy">
+          <img class="p-fans" src="img/tailgate-fans.jpg" width="1200" height="800" alt="Fans jubeln beim Tailgate" loading="lazy">
+          <img class="p-frat" src="img/tailgate-frat.jpg" width="1400" height="933" alt="Studenten einer Verbindung in gestreiften Latzhosen" loading="lazy">
+        </div>
+        <p class="credit">Fotos: West Virginia, Virginia Tech und Colorado State Athletics</p>
       </div>
     </details>
   </div>

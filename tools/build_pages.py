@@ -122,6 +122,7 @@ def page(lang, title, desc, main, de_url, en_url, noindex=False, head="", alt=Tr
               f'<a href="{en_url}" lang="en" hreflang="en" aria-label="English"{cur if lang == "en" else ""}>EN</a></div>')
     header = re.sub(r'<div class="lang".*?</div>', switch, header, flags=re.S)
     footer = re.sub(r'href="(?:\.\./)?(impressum|datenschutz)\.html"', r'href="/\1.html"', footer)
+    footer = re.sub(r'href="(legal-notice|privacy)\.html"', r'href="/en/\1.html"', footer)
     footer = footer.replace('href="ausgaben/"', 'href="/ausgaben/"').replace('href="issues/"', 'href="/en/issues/"')
     own = own or (de_url if lang == "de" else en_url).split("#")[0]
     tags = '<meta name="robots" content="noindex">' if noindex else (
