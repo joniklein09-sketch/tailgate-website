@@ -309,6 +309,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
 .text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
 .text strong { color: var(--navy); }
+.text h2 strong { color: inherit; font-weight: inherit; }
 .text ul, .text ol { padding-left: 22px; }
 .text li + li { margin-top: 12px; }
 .text li > ul { margin-top: 12px; }
@@ -319,6 +320,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
 .text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
 .text .c { text-align: center; }
+.text .sig { width: 120px; background: none; border-radius: 0; }
+.text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
+.text .col > * + * { margin-top: 14px; }
+.text .col > :first-child { margin-top: 0; }
+.text .col figcaption { font-size: 13px; }
+.text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
 .join h2 { font-size: clamp(34px, 5vw, 50px); }
@@ -326,6 +334,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
 .near a:hover { text-decoration: underline; }
 .near .new { margin-left: auto; text-align: right; }
+@media (max-width: 667px) {
+  .text .cols { grid-template-columns: 1fr; }
+  .text .col { font-size: inherit; line-height: inherit; }
+}
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -363,9 +375,15 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Good Morning &amp; cool, dass du dabei bist! Willkommen zu: <strong>The Tailgate</strong> – dein Go-To Newsletter für College Football. </p>
 <p>Wir melden uns jeden Freitag und Montag, während wir auf den besten Tag der Woche warten – Any Given Saturday – Let's Tailgate!</p>
 <p>Und weil Vorfreude bekanntlich die schönste Freude ist – hier noch ein kleiner <a href="https://youtu.be/B9INxHrY5w8" target="_blank" rel="noopener">Stimmungsbooster</a>🤝</p>
+<div class="cols">
+<div class="col">
 <h3><strong>Week 1 of College Football </strong></h3>
 <p>Und wir starten mit großartigen News ins Wochenende: <strong>DAZN ÜBERTRÄGT DIESE SAISON GRATIS COLLEGE FOOTBALL! </strong>Bis November gibt’s 10 Spiele pro Spieltag – danach sogar 25 pro Wochenende. Wir sagen danke – und wissen aber gleichzeitig, dass unsere Samstage für die nächsten 5 Monate so gut wie ausgebucht sein werden (sorry not sorry an unsere Partner).</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/195bf2f1-f195-409a-a52b-581d5a9fee51/1d0dfbfac00c8827398f2787d775e674.jpg?t=1756327027" alt="" width="736" height="920" loading="lazy"></figure>
+</div>
+</div>
 <h5>Top Story</h5>
 <h2>College Football 2025 Quarterback-Ranking</h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/3c370844-649f-4716-b6be-d500e272e934/dj-lagway-getty.jpg.jpg?t=1756375637" alt="" width="1200" height="675" loading="lazy"><figcaption>Haben die Gators in DJ Lagway ihren zukünftigen Superstar?</figcaption></figure>
@@ -377,14 +395,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Ist das Ranking valid? Würdest du etwas ändern, lass es uns wissen —&gt; <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <h5>The Essentials</h5>
 <h2><strong>Any Given Saturday</strong></h2>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/c2c4a02c-d184-4226-aac8-887e32a51d12/bryce_underwood_horizontal.jpg.jpg?t=1756327415" alt="" width="1200" height="675" loading="lazy"></figure>
 <p><strong>〽️ Michigan’s</strong> Starting Quarterback  ist tatsächlich der 18-jährige Bryce Underwood, der Top Rated Rookie, an dessen Rekrutierung einer der <a href="https://www.nytimes.com/athletic/5972995/2024/12/06/michigan-football-bryce-underwood-recruiting/?campaign=14687392&amp;source=athletic_untilsaturday_newsletter&amp;userId=28842941" target="_blank" rel="noopener">reichsten Menschen der Welt beteiligt war.</a></p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/6e0f677b-f3b5-4822-bc14-effed7cad278/GettyImages-2172024452-e1726927298498.jpg.jpg?t=1756327551" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🏈<strong> Für Texas QB </strong>Arch Manning heißt es nun Prime Time. Manche sehen in ihm den Heisman-Trophy Winner, andere sagen er ist overhyped. Hier sind <a href="https://www.espn.com/college-football/story/_/id/46079673/arch-manning-texas-five-stories" target="_blank" rel="noopener">5 Gründe warum Arch diese Saison durchstarten könnte.</a></p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/a7ccf003-189d-4946-846c-c825a8244731/LSg24nmp1dB4UOWjClVmhuy0xg5i6lpnfMprw796-1200x800.jpg?t=1756376846" alt="" width="1200" height="800" loading="lazy"></figure>
 <p>🚨<strong> In Alabama </strong>sind die Erwartungen  für die zweite Saison ohne Coach Legende Nick Saban außerordentlich hoch. Sollte Kalen DeBoer nochmal die Playoffs verpassen, dürfte ihm der Rausschmiss drohen. <a href="https://www.espn.com/college-football/story/_/id/46064669/how-kalen-deboer-looks-make-things-right-year-2-alabama" target="_blank" rel="noopener">In Alabama kennt man keine Geduld.</a></p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/9227ecf7-032b-45dd-b29f-36876919431d/d6b59547dead89634a457fb7de8230b6-1200x800.jpg?t=1756377802" alt="" width="1200" height="800" loading="lazy"></figure>
 <p>🟢<strong> Die Oregon Ducks </strong>sind bekannt für die besten Trikots im College Football (<em>mindestens aber Top 3</em>). Jetzt hat Oregon die Jersey-Kombination für den Season-Opener gegen Montana State vorgestellt. Wir sagen: <a href="https://bleacherreport.com/articles/25242267-oregon-unveils-uniforms-2025-cfb-season-opener-vs-montana-state-video-photos" target="_blank" rel="noopener">Tuff</a>.</p>
+</div>
+</div>
 <a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
 <h2><strong>Spiel der Woche</strong></h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/9550d5c0-7dd6-431c-9830-ea04f0430497/getty-matthew-golden-jeremiah-smith.png.jpg?t=1756388801" alt="" width="1200" height="675" loading="lazy"><figcaption>Top 3 Matchup (Sa 18:00 Uhr</figcaption></figure>
@@ -399,19 +429,31 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <h2><strong>Last But Not Least</strong></h2>
 <p>#1 Texas vs. #3 Ohio State wird nicht auf DAZN gezeigt. NO PROBLEM! </p>
 <p>Hier sind <strong>4 weitere Top Spiele</strong>, die wir dieses Wochenende auf DAZN schauen können.</p>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/2014ece2-e035-4242-9dc5-4feb83673fc1/85197553007-usatsi-25093484.jpg.jpg?t=1756411238" alt="" width="1200" height="675" loading="lazy"><figcaption>(So 01:30 Uhr)</figcaption></figure>
 <p><strong>#9 LSU vs. #4 Clemson </strong></p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/5154fb2c-b6dd-434a-9b0a-ec8e9a610235/tLyxYC15mT6AGU0Q.jpg?t=1756411287" alt="" width="1200" height="675" loading="lazy"><figcaption>(Mo 01:30)</figcaption></figure>
 <p><strong>#6 Notre Dame vs. #10 Miami</strong></p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/bb273f01-b79b-4452-a650-cd2224da90ea/72080101007-rose-49.jpg.jpg?t=1756411328" alt="" width="660" height="372" loading="lazy"><figcaption>(Sa 21:30)</figcaption></figure>
 <p><strong>#8 Alabama vs. Florida State</strong></p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/95784d45-2bb0-42d3-bbca-2e26d608a1a4/85497712007-georgiafootball-nate-frazier-lawson-luckie.jpg.jpg?t=1756411945" alt="" width="1200" height="675" loading="lazy"><figcaption>(Sa:21:30)</figcaption></figure>
 <p><strong>Marshall vs. #5 Georgia</strong></p>
+</div>
+</div>
 <h5>A Final Note</h5>
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir – und du kannst Teil davon sein. Diese Saison wird special!</li><li>Sky is the Limit <em>(naja, außer für Florida State, da sind 2 Siege das Limit)</em></li></ul>
 <p class="c">Stay Crispy &amp; See you on Monday,</p>
-<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+<figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 <p>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <p>PS: Wir verlinken oft Artikel von The Athletic (NY Times). Du kannst sie kostenlos lesen,  musst dir aber einen gratis Account bei <a href="https://www.nytimes.com/athletic/login2/?login_source=site_nav&amp;redirect_uri=https%3A%2F%2Fwww.nytimes.com%2Fathletic%2Fuk%2F&amp;ref_page=https%3A%2F%2Fwww.nytimes.com%2Fathletic%2Fuk%2F" target="_blank" rel="noopener">The Athletic</a> erstellen. Vertrau uns, it’s worth it🤝</p>
 </div>

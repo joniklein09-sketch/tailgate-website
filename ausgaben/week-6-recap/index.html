@@ -309,6 +309,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
 .text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
 .text strong { color: var(--navy); }
+.text h2 strong { color: inherit; font-weight: inherit; }
 .text ul, .text ol { padding-left: 22px; }
 .text li + li { margin-top: 12px; }
 .text li > ul { margin-top: 12px; }
@@ -319,6 +320,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
 .text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
 .text .c { text-align: center; }
+.text .sig { width: 120px; background: none; border-radius: 0; }
+.text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
+.text .col > * + * { margin-top: 14px; }
+.text .col > :first-child { margin-top: 0; }
+.text .col figcaption { font-size: 13px; }
+.text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
 .join h2 { font-size: clamp(34px, 5vw, 50px); }
@@ -326,6 +334,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
 .near a:hover { text-decoration: underline; }
 .near .new { margin-left: auto; text-align: right; }
+@media (max-width: 667px) {
+  .text .cols { grid-template-columns: 1fr; }
+  .text .col { font-size: inherit; line-height: inherit; }
+}
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -374,14 +386,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Würdest du James Franklin feuern? Lass es uns wissen —&gt; <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <h5>The Essentials</h5>
 <h2><strong>Any Given Saturday</strong></h2>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/e66324e9-ca2f-4861-bccf-2b8ebe1c67c8/Unbenannt-116.png?t=1759696397" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🐘 <strong><a href="https://youtu.be/vPrgHDlu1XE?si=xi7S-hQlXe5k5EX3" target="_blank" rel="noopener">#10 Alabama vs. #16 Vanderbilt  30-14:</a></strong> Alabama hielt Vanderbilt in der zweiten Halbzeit bei <strong>0 Punkten</strong> und Commodores-QB <strong>Diego Pavia</strong> verlor einen Fumble in der Red Zone und warf eine Interception. Alabama verbessert sich nach der Niederlage zum Saisonauftakt gegen Florida State auf 4:1. Den Commodores stehen <strong>hochkarätige Spiele</strong> gegen LSU, Missouri und Texas bevor, während sie versuchen, in der stark besetzten SEC Schritt zu halten.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4514afe5-7885-4872-a66d-42b0388cbded/Unbenannt-117.png?t=1759696437" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🐊 <strong><a href="https://youtu.be/iWRNl8sXnYw?si=6a04cCzI0lfPSu1z" target="_blank" rel="noopener">#9 Texas vs. Florida 21-29:</a></strong> Nach einem 1:3-Start in die Saison haben die Gators Texas einen <strong>vernichtenden Schlag</strong> versetzt. Floridas QB DJ Lagway setzte sich gegen Arch Manning durch und die Gators erzielten insgesamt <strong>457 Yards</strong> gegen eine der besten Defenses der SEC. Manning warf im vierten Viertel <strong>zwei kritische Interceptions</strong>. Die Longhorns, die zu Beginn der Saison auf Platz 1 der AP-Umfrage standen, stehen nun bei einer Bilanz von 3:2.</p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/616105c8-69d7-4375-b759-b38eaa0d2784/Unbenannt-118.png?t=1759696474" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🌴 <strong><a href="https://youtu.be/5uV8k_5snSI?si=AV-HcMf9VxMGqahl" target="_blank" rel="noopener">#3 Miami vs. #18 Florida State 28-22:</a></strong> Lasst euch nicht vom Endergebnis täuschen. Miami war <strong>nie wirklich in Gefahr</strong>, dieses Spiel zu verlieren. Die Hurricanes gingen mit 28:3 in Führung und gaben diese nie mehr ab. Ein paar späte Punkte der Seminoles machten das Ergebnis etwas <strong>respektabler</strong>, aber es war ein beeindruckender Auswärtssieg für die Canes, die weiterhin ungeschlagen sind.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/729a55ee-63ad-4215-b553-e197472b3d10/Unbenannt-119.png?t=1759696542" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>⚡️<strong> <a href="https://youtu.be/ojGxm4PcAXw?si=sJCo3lBptmOGhHXn" target="_blank" rel="noopener">Wisconsin vs. #20 Michigan 10-24:</a></strong> Michigan gerat in den <strong>ersten 40 Minuten</strong> gegen Wisconsin in Bedrängnis. Aber die Wolverines verbesserten sich auf 4:1 vor dem <strong>großen Showdown</strong> am kommenden Wochenende gegen USC auswärts. Michigan Running Back Justice Haynes ist der <strong>erste Michigan-Spieler</strong> seit Denard Robinson im Jahr 2010, der in seinen ersten fünf Spielen der Saison mindestens 100 Rushing Yards erzielte.</p>
+</div>
+</div>
 <a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
 <h2><strong>Top-25 Ranking Update</strong></h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/0b62b04f-06bc-473c-9a4c-f2a094198ff3/Unbenannt-121.png?t=1759697570" alt="" width="1200" height="675" loading="lazy"><figcaption>Ciao Texas &amp; Penn State</figcaption></figure>
@@ -398,7 +422,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir – und du kannst Teil davon sein. Diese Saison wird special!</li><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Noch zehn Samstage. Wir sehen uns am Freitag vor Woche 7✌️</li></ul>
 <p class="c">Stay Crispy &amp; See you on Friday,</p>
-<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+<figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
 <div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-6-preview/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-7-preview/">Neuere Ausgabe →</a></nav>

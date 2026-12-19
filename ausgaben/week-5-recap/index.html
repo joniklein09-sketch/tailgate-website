@@ -309,6 +309,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
 .text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
 .text strong { color: var(--navy); }
+.text h2 strong { color: inherit; font-weight: inherit; }
 .text ul, .text ol { padding-left: 22px; }
 .text li + li { margin-top: 12px; }
 .text li > ul { margin-top: 12px; }
@@ -319,6 +320,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
 .text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
 .text .c { text-align: center; }
+.text .sig { width: 120px; background: none; border-radius: 0; }
+.text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
+.text .col > * + * { margin-top: 14px; }
+.text .col > :first-child { margin-top: 0; }
+.text .col figcaption { font-size: 13px; }
+.text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
 .join h2 { font-size: clamp(34px, 5vw, 50px); }
@@ -326,6 +334,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
 .near a:hover { text-decoration: underline; }
 .near .new { margin-left: auto; text-align: right; }
+@media (max-width: 667px) {
+  .text .cols { grid-template-columns: 1fr; }
+  .text .col { font-size: inherit; line-height: inherit; }
+}
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -382,14 +394,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Warum kann Penn State keine großen Spiele gewinnen? Lasst es uns wissen —&gt; <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <h5>The Essentials</h5>
 <h2><strong>Any Given Saturday</strong></h2>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/3a6d94af-d4fd-405c-b88c-406aad44dc5d/Unbenannt-100.png?t=1759098913" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🐘 <strong>Alabama vs. Georgia 24-21:</strong> Welcome Back Alabama! Im Must-Win Spiel gegen #5 Georgia, zeigte Alabama mit einem <a href="https://youtu.be/wUytnLtsR5M?si=gALPs_31BlddgaP5" target="_blank" rel="noopener">24:21-Sieg</a>, warum viele glauben, dass die <strong>Crimson Tide</strong> um die Championship mitspielen könnten. Quarterback <strong>Ty Simpson</strong> war sensationell – warf für 276 Yards und <strong>zwei Touchdowns</strong>. Es war die <strong>erste Heim-Niederlage</strong> für Georgia seit 2019.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/95c25b89-b267-40ec-9999-05f192e103b1/Unbenannt-101.png?t=1759099040" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>💥 <strong>Ole Miss vs. LSU 21-19:</strong> Vor paar Wochen war LSU Quarterback <strong>Garrett Nussmeier</strong> noch der Favorit für die Heisman-Trophy, während Ole Miss Quarterback <strong>Trinidad Chambliss</strong> nur der Backup war. Gestern Abend erzielte der nur 1,83 m große Chambliss insgesamt <strong>385 Yards</strong> beim  <a href="https://youtu.be/_XtUbqNIR58?si=XUhSRiJApr43zbXm" target="_blank" rel="noopener">24:19-Sieg</a> über die #4 LSU Tigers. Ole Miss bleibt mit 5-0 ungeschlagen.</p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/67b7d9d0-b199-46f3-b6b1-1ff69d446a6f/Unbenannt-102.png?t=1759099641" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🟧 <strong>Illinois vs USC 34-14: </strong>Das Spiel  endete mit einem <a href="https://youtu.be/uxCPhXrhaig?si=XwennVcbiCgUs7o4" target="_blank" rel="noopener">klaren Statement</a> der Illini: <strong>Illinois</strong> dominierte an der Line of Scrimmage und hielt die Trojans-Offense weitgehend in Schach. Das Laufspiel der Illini überrante USC. Für USC war’s ein herber Rückschlag – und sie fliegen nach der Pleite wieder komplett aus den Top 25.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/18978b23-e3ce-454b-a7e4-644653f3649a/Unbenannt-103.png?t=1759099888" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>⛔️ Arkansas Head Coach Sam Pittman wurde <strong>gefeuert</strong>.Ein Kampf gegen die #22 Notre Dame hätte was ändern können. Aber eine <strong>56:13-Niederlage</strong> und Buhrufe zur Halbzeit  der eigenen Fans, sagen eigentlich alles. In seiner Zeit hatte er nur einen <strong>32:34 Rekord</strong>. Seine Abfindung ist satte <a href="https://www.nytimes.com/athletic/6668277/2025/09/27/arkansas-sam-pittman-contract-buyout/?campaign=15000640&amp;source=athletic_untilsaturday_newsletter&amp;userId=28842941" target="_blank" rel="noopener">$9.8 Millionen</a> (nicht untypisch für College Coaches).💸</p>
+</div>
+</div>
 <a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
 <h2><strong>Top-25 Ranking Update</strong></h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/97731b8c-9535-4789-afa3-6be0634cd257/Unbenannt-99.png?t=1759098446" alt="" width="1200" height="675" loading="lazy"><figcaption>Die Ducks springen auf #2</figcaption></figure>
@@ -406,7 +430,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir – und du kannst Teil davon sein. Diese Saison wird special!</li><li>Noch elf Samstage. Wir sehen uns am Freitag vor Woche 6✌️</li><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li></ul>
 <p class="c">Stay Crispy &amp; See you on Friday,</p>
-<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+<figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
 <div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-5-preview/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-6-preview/">Neuere Ausgabe →</a></nav>

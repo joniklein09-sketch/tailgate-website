@@ -309,6 +309,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
 .text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
 .text strong { color: var(--navy); }
+.text h2 strong { color: inherit; font-weight: inherit; }
 .text ul, .text ol { padding-left: 22px; }
 .text li + li { margin-top: 12px; }
 .text li > ul { margin-top: 12px; }
@@ -319,6 +320,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
 .text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
 .text .c { text-align: center; }
+.text .sig { width: 120px; background: none; border-radius: 0; }
+.text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
+.text .col > * + * { margin-top: 14px; }
+.text .col > :first-child { margin-top: 0; }
+.text .col figcaption { font-size: 13px; }
+.text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
 .join h2 { font-size: clamp(34px, 5vw, 50px); }
@@ -326,6 +334,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
 .near a:hover { text-decoration: underline; }
 .near .new { margin-left: auto; text-align: right; }
+@media (max-width: 667px) {
+  .text .cols { grid-template-columns: 1fr; }
+  .text .col { font-size: inherit; line-height: inherit; }
+}
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -374,14 +386,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p><strong>Unser Bauchgefühl:</strong> BYU zeigt Cignetti, wie Heimvorteil geht. Dazu kommen Tennessee und Texas weiter, und in Miami gibt es das Upset (<em>mehr dazu weiter unten</em>). Wen siehst du im Viertelfinale? Schreib uns: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <h5>The Essentials</h5>
 <h2><strong>Any Given Saturday</strong></h2>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/14c81bb9-fe63-4956-ba8a-45112971a375/Unbenannt_-_27._Oktober_2026_um_21.55.36-93.png?t=1797606600" alt="" width="1200" height="675" loading="lazy"><figcaption>#9 Indiana @ #8 BYU (Sa. 02:00 Uhr)</figcaption></figure>
 <p>🔴 <strong>#9 Indiana @ #8 BYU:</strong> Der Titelverteidiger als Auswärtsteam in Utah, das allein ist schon eine Story. Indiana setzt auf RB Lee Beebe Jr. (1.012 Rushing Yards), BYU auf die Stimmung in Provo und auf den Frust aus Bloomington. Cignettis Post hat in Provo jeder gelesen. Der Sieger trifft im Peach Bowl auf Georgia.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/cebf8ff5-6143-43d1-affc-16496f70dd74/Unbenannt_-_27._Oktober_2026_um_21.55.36-94.png?t=1797606611" alt="" width="1200" height="675" loading="lazy"><figcaption>#11 Iowa @ #6 Tennessee (Sa. 18:00 Uhr)</figcaption></figure>
 <p>🍊 <strong>#11 Iowa @ #6 Tennessee:</strong> Die Over/Under Linie liegt bei 36,5 Punkten, die niedrigste der Runde. Wer Touchdowns sehen will, schaltet besser später ein. Tennessee hat RB DeSean Bishop (1.215 Yards, 13 Touchdowns), Iowa die Defense. Kirk Ferentz freut sich schon auf Neyland, zumindest halb: Die Woche Training mit Stadionlärm vom Band <a href="https://atozsports.com/nashville/volunteers/vols-iowa-head-coach-kirk-ferentz-playing-tennessee-college-football-playoff/" target="_blank" rel="noopener">hasst er nämlich</a>. Der Sieger spielt im Cotton Bowl gegen Notre Dame.</p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/99e60fee-ef38-48f4-b249-ec3c782af08d/Unbenannt_-_27._Oktober_2026_um_21.55.36-95.png?t=1797606619" alt="" width="1200" height="675" loading="lazy"><figcaption>#12 Boise State @ #5 Texas (Sa. 21:30 Uhr)</figcaption></figure>
 <p>🐴 <strong>#12 Boise State @ #5 Texas:</strong> Das erste Duell überhaupt. Boise hat als bester Group of 5 Champion den letzten Platz bekommen, sein einziges Spiel gegen ein Power 4 Team ging knapp an Oregon. RB Dylan Riley (1.511 Rushing Yards) gegen Arch Manning. Coach Spencer Danielson sieht es sportlich: <a href="https://www.eastidahonews.com/2026/12/boise-state-vs-texas-broncos-relish-chance-to-face-one-of-the-best-in-playoffs/" target="_blank" rel="noopener">„an awesome opportunity“</a>. Der Sieger fährt in den Rose Bowl zu Wake Forest.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/db0e68ef-b863-452d-b9e1-e6f10ee8c09d/Unbenannt_-_27._Oktober_2026_um_21.55.36-96.png?t=1797606624" alt="" width="1200" height="675" loading="lazy"><figcaption>#13 Alabama vs. Cincinnati (Fr. 20:30 Uhr)</figcaption></figure>
 <p>🐘 <strong>#13 Alabama vs. Cincinnati:</strong> Kein Playoff Spiel, aber Alabama wollte unbedingt hierhin, um vor dem Transfer Portal fertig zu sein. Heute Abend ist es so weit, und WR Ryan Coleman-Williams ist schon nicht mehr dabei, er hat sich für den Draft angemeldet. Mal sehen, wie viel Lust der Rest auf den Gasparilla Bowl hat.</p>
+</div>
+</div>
 <a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
 <h2><strong>Objection Overruled</strong></h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/c21fba04-a5b1-4626-a8ae-434a8f839b63/Unbenannt_-_27._Oktober_2026_um_21.55.36-92.png?t=1797605927" alt="" width="1200" height="675" loading="lazy"><figcaption>#10 Texas Tech @ #7 Miami (So. 01:30 Uhr)</figcaption></figure>
@@ -392,7 +416,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Am Montag gibt es den Recap mit allen Ergebnissen der ersten Runde. Die Viertelfinals folgen an Silvester und Neujahr.</li><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir, und du kannst Teil davon sein.</li></ul>
 <p class="c">Stay Crispy &amp; See you on Monday,</p>
-<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+<figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
 <div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-15-preview/">← Ältere Ausgabe</a></nav>

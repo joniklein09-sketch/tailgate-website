@@ -309,6 +309,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
 .text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
 .text strong { color: var(--navy); }
+.text h2 strong { color: inherit; font-weight: inherit; }
 .text ul, .text ol { padding-left: 22px; }
 .text li + li { margin-top: 12px; }
 .text li > ul { margin-top: 12px; }
@@ -319,6 +320,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
 .text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
 .text .c { text-align: center; }
+.text .sig { width: 120px; background: none; border-radius: 0; }
+.text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
+.text .col > * + * { margin-top: 14px; }
+.text .col > :first-child { margin-top: 0; }
+.text .col figcaption { font-size: 13px; }
+.text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
 .join h2 { font-size: clamp(34px, 5vw, 50px); }
@@ -326,6 +334,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
 .near a:hover { text-decoration: underline; }
 .near .new { margin-left: auto; text-align: right; }
+@media (max-width: 667px) {
+  .text .cols { grid-template-columns: 1fr; }
+  .text .col { font-size: inherit; line-height: inherit; }
+}
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -387,14 +399,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p><strong>Unser Bauchgefühl:</strong> Seit der Pleite gegen Auburn gewinnt Georgia im Schnitt mit 34,4 Punkten Vorsprung. Georgia holt sich das letzte SEC Title Game, aber Texas hält es knapper als 9,5. Siehst du das anders? Schreib uns: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <h5>The Essentials</h5>
 <h2><strong>Any Given Saturday</strong></h2>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/744178bc-5340-4da9-8ec4-78c1630ec270/Unbenannt_-_27._Oktober_2026_um_21.55.36-72.png?t=1796339192" alt="" width="1200" height="675" loading="lazy"><figcaption>#9 Texas Tech vs. #2 Utah (Sa. 02:00 Uhr)</figcaption></figure>
 <p>🏔️ <strong>#9 Texas Tech vs. #2 Utah:</strong> Das Big 12 Title Game in der Nacht auf Samstag. Utah ist 12-0 und das einzige ungeschlagene Team in den Top 25. Ein Sieg bringt den Bye, vielleicht sogar Platz 1 der Setzliste. QB Devon Dampier steht bei 29 Touchdown Pässen und 11 Rushing Touchdowns. Aber Texas Tech hat Utah letzte Saison mit 34:10 abgeschossen, und Coach Joey McGuire weiß: <a href="https://www.nationalfootballpost.com/2026/12/03/no-2-utah-looks-to-hold-off-no-9-texas-tech-in-big-12-title-tilt" target="_blank" rel="noopener">„If we win that game, then they can't keep us out of the playoffs.“</a> Utah ist nur 2,5 Punkte Favorit.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/6c22519f-a1f1-4e7e-8710-8e208681a06a/Unbenannt_-_27._Oktober_2026_um_21.55.36-73.png?t=1796339241" alt="" width="1200" height="675" loading="lazy"><figcaption>#7 Wake Forest vs. #6 Miami (Sa. 18:00 Uhr)</figcaption></figure>
 <p>🌴 <strong>#7 Wake Forest vs. #6 Miami:</strong> Miami hat noch nie die ACC gewonnen. Ausgerechnet Wake Forest steht im Weg, und Wake hat diese Saison nur ein Spiel verloren: 20:33 gegen Miami in Week 3. Bei Miami ist WR Malachi Toney zurück (1.027 Yards und 13 Touchdowns in nur acht Spielen). Beide stehen sowieso fast sicher im Playoff Feld, der Sieger könnte aber noch in die Top 4 rutschen.</p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/1065bb64-46b0-41f9-8436-fc3fcf57b8d0/Unbenannt_-_27._Oktober_2026_um_21.55.36-74.png?t=1796339375" alt="" width="1200" height="675" loading="lazy"><figcaption>San Diego State @ Boise State (Sa. 02:00 Uhr)</figcaption></figure>
 <p>🐴 <strong>San Diego State @ Boise State:</strong> Win and in. Gewinnt Boise State das Pac-12 Title Game, ist der Platz als bester Group of 5 Champion sicher. Ein Problem: Vor zwei Wochen hat San Diego State (6-6) genau hier mit 22:20 gewonnen, per Field Goal mit dem Schlusspfiff. Boise setzt auf RB Dylan Riley (1.813 Yards, 16 Touchdowns) und ist 16,5 Punkte Favorit.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/6a9b1b1b-adcf-4b80-91b6-ee32e52d8bf4/Unbenannt_-_27._Oktober_2026_um_21.55.36-75.png?t=1796339469" alt="" width="1200" height="675" loading="lazy"><figcaption>North Texas @ UTSA (So. 02:00 Uhr)</figcaption></figure>
 <p>🧳 <strong>Zwei Coaches mit gepackten Koffern:</strong> UTSAs Jeff Traylor hat schon bei Baylor unterschrieben, New Mexicos Jason Eck bei TCU. Coachen dürfen beide trotzdem noch ihr Title Game: Traylor gegen North Texas (So. 02:00 Uhr), Eck gegen North Dakota State (Sa. 03:00 Uhr). Ein Titel als Abschiedsgeschenk wäre doch was.</p>
+</div>
+</div>
 <a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
 <h2><strong>Win and In</strong></h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/71fc6dd2-ab3e-4480-a4e9-2c35686230d0/Unbenannt_-_27._Oktober_2026_um_21.55.36-71.png?t=1796339133" alt="" width="1200" height="675" loading="lazy"><figcaption>#14 UCLA vs. #11 Indiana (So. 02:00 Uhr)</figcaption></figure>
@@ -412,7 +436,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Am Sonntag von 18:00 bis 21:00 Uhr verkündet das Komitee das Playoff Feld. Am Montag gibt es wie gewohnt den Recap mit allen Champions und dem Bracket.</li><li>Heisman: WR Jeremiah Smith ist mit 20 Receiving Touchdowns neuer Big Ten Rekordhalter (vorher Desmond Howard, 19) und klarer Favorit. Die Trophäe gibt es am Samstag, 12. Dezember, bei uns in der Nacht auf Sonntag um 01:00 Uhr.</li><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir, und du kannst Teil davon sein.</li></ul>
 <p class="c">Stay Crispy &amp; See you on Monday,</p>
-<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+<figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
 <div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-13-recap-92a5/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-14-recap-a0b1/">Neuere Ausgabe →</a></nav>

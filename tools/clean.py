@@ -74,6 +74,12 @@ class Cleaner(HTMLParser):
             close = "mute"
         elif self.mute:
             pass
+        elif tag == "div" and re.match(r"width:(?!100)\d+%", style):  # a column; the div around it is the row
+            if self.stack[-1] == "":
+                self.out.append('<div class="cols">')
+                self.stack[-1] = "</div>"
+            self.out.append('<div class="col">')
+            close = "</div>"
         elif "imageBlock" in css:
             self.out.append("<figure>")
             close = "</figure>"
@@ -114,6 +120,9 @@ class Cleaner(HTMLParser):
         src = a.get("src", "")
         if not src.startswith("https://media.beehiiv.com/"):
             return
+        if re.search(r"logo[^/]*$", src, re.I) and re.search(r"(?:^|;)\s*width:[1-4]\d%", a.get("style", "")):
+            self.out.append('<img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy">')
+            return
         if "width=" not in src:
             src = src.replace("fit=scale-down,", "fit=scale-down,width=1200,", 1)
         size, share = image_size(src, self.sizes), re.search(r"(?:^|;)\s*width:(\d+)%", a.get("style", ""))
@@ -134,6 +143,8 @@ def clean(page, title, old=""):
         s = re.sub(rf"</{tag}>(\s*)<{tag}>", r"\1", s)
     for _ in range(4):  # empty leftovers, from the inside out
         s = re.sub(r"<(strong|em|p|li|ul|ol|h[2-5]|figcaption|figure|a)(?: [^>]*)?>(?:\s|&nbsp;|\xa0|<br>)*</\1>", "", s)
+    s = re.sub(r'<div class="col">\s*</div>', "", s)
+    s = re.sub(r'<div class="cols">\s*</div>', "", s)
     s = re.sub(r"<li><p>((?:(?!</?p>).)*)</p></li>", r"<li>\1</li>", s, flags=re.S)
     s = re.sub(rf"<figcaption>\s*{re.escape(html.escape(title, quote=False))}\s*</figcaption>", "", s, count=1)
-    return re.sub(r"(</(?:p|ul|ol|h[2-5]|figure|blockquote)>)", r"\1\n", s).strip() + "\n"
+    return re.sub(r"(</(?:p|ul|ol|h[2-5]|figure|blockquote|div)>|<div class=\"cols?\">)", r"\1\n", s).strip() + "\n"

@@ -7,7 +7,10 @@ GENERIC = "Dein deutsches College Football Briefing"
 # Published under a placeholder title, or with a typo in the subtitle
 TITLE = {"new-post-4a41": "Week 2 Preview", "new-post-30ff": "Week 2 Recap", "new-post-42d1": "Week 3 Preview", "preview-week-10": "Week 10 Preview",
          "college-football-week-1-recap": "Week 1 Recap", "college-football-week-1-here-we-go-31a1ddbb427954ce": "Week 1: Here we go"}
-SUB = {"title-games-preview": "Das Kalender-Problem", "week-14-preview": "Rivalry Week"}
+SUB = {"title-games-preview": "Das Kalender-Problem", "week-14-preview": "Rivalry Week",
+       "week-5-preview": "White Out in Happy Valley", "week-4-recap": "The Hoosiers Are Legit", "week-3-recap": "Wide Right in Knoxville",
+       "new-post-42d1": "Rocky Top Calling", "new-post-30ff": "Schock im Swamp", "new-post-4a41": "Clash der Quarterbacks",
+       "college-football-week-1-recap": "Reality Check"}
 # Card photos chosen by hand; every other issue takes the next one from POOL
 PHOTO = {"week-16-preview": "trophy", "week-15-preview": "texas", "week-14-recap-a0b1": "sectrophy", "week-14-preview-8e42": "miami",
          "week-13-recap-92a5": "ole", "playoff-special": "secflag"}
@@ -23,6 +26,13 @@ def short(d, lang):
     return f"{d.day}. {M_DE[d.month - 1]}" if lang == "de" else f"{M_EN[d.month - 1]} {d.day}"
 
 
+def top_story(slug):
+    """Headline of the top story, for issues sent without a subtitle of their own."""
+    f = Path(__file__).with_name("issues") / (slug + ".html")
+    m = re.search(r"<h5[^>]*>(?:(?!</h5>).)*Top Story.*?<h2[^>]*>(.*?)</h2>", f.read_text(encoding="utf-8"), re.S) if f.exists() else None
+    return html.unescape(re.sub(r"<[^>]+>", "", m[1])).strip() if m else ""
+
+
 def load():
     out = []
     for i in json.loads(Path(__file__).with_name("issues.json").read_text(encoding="utf-8")):
@@ -33,7 +43,7 @@ def load():
         sub = SUB.get(slug, re.sub(r"^[^\w]+", "", i["sub"]).strip())
         sub = re.sub(r"[^\w.!?)]+$", "", sub)
         if sub.startswith(GENERIC) or sub == title:
-            sub = ""
+            sub = top_story(slug)
         kind = next((w for w in ("Preview", "Recap") if w in title), "Special")
         out.append({"slug": slug, "kind": kind, "title": title, "sub": sub, "date": date.fromisoformat(i["date"])})
     photos, n = [], 0  # oldest first, so a photo stays with its issue and never repeats among six neighbours

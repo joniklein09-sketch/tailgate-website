@@ -309,6 +309,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
 .text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
 .text strong { color: var(--navy); }
+.text h2 strong { color: inherit; font-weight: inherit; }
 .text ul, .text ol { padding-left: 22px; }
 .text li + li { margin-top: 12px; }
 .text li > ul { margin-top: 12px; }
@@ -319,6 +320,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
 .text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
 .text .c { text-align: center; }
+.text .sig { width: 120px; background: none; border-radius: 0; }
+.text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
+.text .col > * + * { margin-top: 14px; }
+.text .col > :first-child { margin-top: 0; }
+.text .col figcaption { font-size: 13px; }
+.text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
 .join h2 { font-size: clamp(34px, 5vw, 50px); }
@@ -326,6 +334,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
 .near a:hover { text-decoration: underline; }
 .near .new { margin-left: auto; text-align: right; }
+@media (max-width: 667px) {
+  .text .cols { grid-template-columns: 1fr; }
+  .text .col { font-size: inherit; line-height: inherit; }
+}
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -386,14 +398,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p><strong>Unser Bauchgefühl:</strong> Die Buchmacher sehen Ohio State rund 10 Punkte vorne. Wir nicht: Michigan kommt mit dem Upset gegen UCLA im Rücken, und Ohio State hat in Columbus seit 2018 nicht gegen Michigan gewonnen. Michigan gewinnt die fünfte <em>The Game</em> in sechs Jahren, und in Columbus wird es danach ungemütlich. Siehst du das anders? Schreib uns: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <h5>The Essentials</h5>
 <h2><strong>Any Given Saturday</strong></h2>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/705781dd-312b-4d26-a988-8578ce8db905/Unbenannt_-_27._Oktober_2026_um_21.55.36-51.png?t=1795734864" alt="" width="1200" height="675" loading="lazy"><figcaption>#15 USC @ #9 UCLA (Sa. 21:30 Uhr)</figcaption></figure>
 <p>🐻 <strong>#15 USC @ #9 UCLA:</strong> Das Stadtduell um Los Angeles, und UCLA ist trotz des besseren Rankings Underdog. Der Grund: QB Ty Dieffenbach ist nach seiner Hüftverletzung in Michigan fraglich. Coach Bob Chesney sagt, es gehe ihm <a href="https://www.espn.com/college-football/story/_/id/50573866/ucla-qb-dieffenbach-not-ruled-saturday-game-vs-usc" target="_blank" rel="noopener">„better than we thought“</a>, er sei aber „nowhere near in the clear“. Fällt er aus, startet QB Madden Iamaleava. Für UCLA geht es um den Platz im Bracket, für USC um die letzte Playoff Chance.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/e844fbe6-287d-4993-85f7-b2bef677f736/Unbenannt_-_27._Oktober_2026_um_21.55.36-52.png?t=1795734857" alt="" width="1200" height="675" loading="lazy"><figcaption>#3 Texas @ Texas A&amp;M (Sa. 01:30 Uhr)</figcaption></figure>
 <p>🤘 <strong>#3 Texas @ Texas A&amp;M:</strong> Der Lone Star Showdown in der Nacht auf Samstag. Texas hat fünf Spiele in Folge gewonnen und steht beim Komitee auf einem Bye Platz, Texas A&amp;M (4-7) hat vier Mal in Folge verloren. QB Arch Manning brachte gegen Arkansas 21 von 25 Pässen an. Texas ist rund 12 Punkte Favorit, aber auf Kyle Field und gegen den Erzrivalen zählt die Bilanz wenig.</p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/8dc29474-c68d-4595-bc0b-efa7431669de/Unbenannt_-_27._Oktober_2026_um_21.55.36-53.png?t=1795734849" alt="" width="1200" height="675" loading="lazy"><figcaption>#25 Nebraska @ #13 Iowa (Fr. 18:00 Uhr)</figcaption></figure>
 <p>🌽 <strong>#25 Nebraska @ #13 Iowa:</strong> Letzte Woche hat Nebraska gegen Ohio State eine Serie von 31 Pleiten gegen gerankte Teams beendet. Jetzt wartet am Freitag gleich das nächste. Gewinnt Nebraska in Iowa City, ist es die beste Saison seit 2016. Iowa ist nur 3,5 Punkte Favorit, und bei einer Over/Under Linie von 40,5 Punkten erwarten wir einen echten Big Ten Abwehrkampf.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/47491de4-fa96-4185-9eb2-a5039e5b55ff/Unbenannt_-_27._Oktober_2026_um_21.55.36-54.png?t=1795734840" alt="" width="1200" height="675" loading="lazy"><figcaption>West Virginia @ #2 Utah (Sa. 03:00 Uhr)</figcaption></figure>
 <p>🏔️ <strong>West Virginia @ #2 Utah:</strong> Utah ist 11-0 und hat das Big 12 Title Game schon sicher. Jetzt fehlt nur noch ein Sieg zur perfekten Regular Season. QB Devon Dampier steht bei 24 Touchdown Pässen und 11 Rushing Touchdowns. Utah ist über drei Touchdowns Favorit. Für alle, die in der Nacht auf Samstag lange wach bleiben.</p>
+</div>
+</div>
 <a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
 <h2><strong>Spoiler Alert</strong></h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/7a80dc0a-f798-48cb-8ba5-1713b92f47d0/Unbenannt_-_27._Oktober_2026_um_21.55.36-55.png?t=1795734921" alt="" width="1200" height="675" loading="lazy"><figcaption>Auburn @ #6 Alabama (So. 01:30 Uhr)</figcaption></figure>
@@ -411,7 +435,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Am Montag gibt es wie gewohnt den Recap. Am Dienstag kommen die fünften Playoff Rankings, bei uns in der Nacht auf Mittwoch.</li><li>Danach wird es ernst: Am Wochenende darauf stehen die Conference Championship Games an, am Sonntag, 6. Dezember, verkündet das Komitee das Playoff Feld.</li><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir, und du kannst Teil davon sein.</li></ul>
 <p class="c">Stay Crispy &amp; See you on Monday,</p>
-<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+<figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
 <div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-12-recap/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-13-recap-92a5/">Neuere Ausgabe →</a></nav>

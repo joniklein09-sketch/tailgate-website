@@ -309,6 +309,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
 .text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
 .text strong { color: var(--navy); }
+.text h2 strong { color: inherit; font-weight: inherit; }
 .text ul, .text ol { padding-left: 22px; }
 .text li + li { margin-top: 12px; }
 .text li > ul { margin-top: 12px; }
@@ -319,6 +320,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
 .text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
 .text .c { text-align: center; }
+.text .sig { width: 120px; background: none; border-radius: 0; }
+.text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
+.text .col > * + * { margin-top: 14px; }
+.text .col > :first-child { margin-top: 0; }
+.text .col figcaption { font-size: 13px; }
+.text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
 .join h2 { font-size: clamp(34px, 5vw, 50px); }
@@ -326,6 +334,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
 .near a:hover { text-decoration: underline; }
 .near .new { margin-left: auto; text-align: right; }
+@media (max-width: 667px) {
+  .text .cols { grid-template-columns: 1fr; }
+  .text .col { font-size: inherit; line-height: inherit; }
+}
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -368,14 +380,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/36052e4f-79c7-49d4-8f7e-568c1e9e1bfb/joe-burrow-touching-chest-96i09y0qcx104oz2.gif?t=1762122568" alt="" width="480" height="270" loading="lazy"></figure>
 <h5>The Essentials</h5>
 <h2><strong>Upset Watch</strong></h2>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/a14b7b51-c184-4ecc-8bda-bf8d427563e2/Unbenannt-193.png?t=1762126173" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🐴<strong> SMU vs.  #10 Miami (26-20):</strong> SMU schnappt sich im <a href="https://youtu.be/RtiFijLD4s4?si=4IkYnvD21bmrTUki" target="_blank" rel="noopener">Overtime-Thriller</a> den Sieg gegen Miami. Carson Beck wirft die fatale Interception und T.J. Harden erzielt den Walk-Off-Touchdown für Miami. Für die Hurricanes könnten damit die Playoff-Träume schon wieder vorbei sein. Wie wir es von Miami gewohnt sind, zum Ende der Saison zerstören sie ihre sonst starke Bilanz.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/b7061561-dd41-42d5-af50-8c2389cf7784/Unbenannt-194.png?t=1762126278" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🐺<strong> NC State vs. #8 Georgia Tech (48-36): </strong>Die Yellow Jackets kassieren gegen den Wolfpack die erste Saisonniederlage. Georgia Techs Defense fand keine Antworten, und die Wolfpack-Front kontrollierte die Line of Scrimmage. Im letzten Viertel wurde es nochmal knapp – GT kam kurz auf einen Score ran, ehe NC State mit einem <a href="https://youtu.be/D6cmE8O0t8o?si=G1PTBX-IFYsIsFq2" target="_blank" rel="noopener">65-Yard-Touchdown-Run</a> den Deckel draufmachte. Ein Sieg mit Ausrufezeichen – und kritisch für Georgia Techs Playoff-Ambitionen.</p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/320b8599-00c8-4593-8f62-fca84bcbf213/Unbenannt-195.png?t=1762126376" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🤠 <strong>#20 Texas vs. #9 Vanderbilt (34-31): </strong>Texas holt sich in Austin einen <a href="https://youtu.be/jlDp7IBOluw?si=CVSAMwYunnP4lzWF" target="_blank" rel="noopener">knappen, aber hochverdienten Sieg</a> gegenVanderbilt. QB Arch Manning liefert sein bestes Spiel der Saison (328 Yards, 3 TDs) – und das direkt nach seiner Rückkehr aus dem Concussion-Protocol. Texas führte früh deutlich, ehe Vanderbilt mit drei späten Scores fast das Comeback des Jahres schaffte. Ein Onside-Kick im letzten Drive brachte kurz Spannung, aber die Longhorns blieben cool. Für Texas ein Statement-Win, für Vandy das Ende eines historischen Laufs.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/bf9bee86-7925-41d7-a3d6-5926a18717a5/Unbenannt-196.png?t=1762126556" alt="" width="1200" height="675" loading="lazy"></figure>
 <p>🏔️<strong> #24 Utah vs. #17 Cincinnati (45-14): </strong>Utah zerlegt Cincinnati und meldet sich eindrucksvoll zurück. QB Devon Dampier glänzt mit 213 Passing Yards und 2 TDs, dazu kommt ein <a href="https://youtu.be/BvyNazikG5U?si=fypyIdQul8aPb2Me" target="_blank" rel="noopener">brutales Laufspiel</a>: über 300 Rushing Yards bei 8,1 Yards pro Carry. Cincinnati fand offensiv nie Rhythmus – die O-Line wurde komplett überrannt. Besonders beeindruckend: Utahs Backup-QB Byrd Ficklin führte die Offense effizient und ruhig. Für die Utes ist es ein Signature-Win, für Cincinnati ein bitterer Rückfall nach starkem Saisonstart.</p>
+</div>
+</div>
 <a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Top Story</h5>
 <h2>Heisman Rankings</h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4b1b9c77-9028-4509-a32f-50177d62a3d0/Unbenannt-192.png?t=1762124950" alt="" width="1200" height="675" loading="lazy"><figcaption>Julian Sayin dominiert seine Gegner bislang </figcaption></figure>
@@ -414,7 +438,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Noch 6 Samstage. Wir sehen uns am Freitag vor Woche 11✌️</li><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir – und du kannst Teil davon sein. Diese Saison wird special!</li></ul>
 <p class="c">Stay Crispy &amp; See you on Friday,</p>
-<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+<figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
 <div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/preview-week-10/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/week-11-preview/">Neuere Ausgabe →</a></nav>

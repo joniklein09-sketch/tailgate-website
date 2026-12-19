@@ -309,6 +309,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text h3 { font-size: 23px; line-height: 1.3; font-weight: 800; color: var(--navy); margin-top: 36px; text-transform: none; }
 .text h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--navy); margin-top: 28px; }
 .text strong { color: var(--navy); }
+.text h2 strong { color: inherit; font-weight: inherit; }
 .text ul, .text ol { padding-left: 22px; }
 .text li + li { margin-top: 12px; }
 .text li > ul { margin-top: 12px; }
@@ -319,6 +320,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text img { width: 100%; height: auto; border-radius: 4px; margin: 0 auto; background: var(--mist); }
 .text figcaption { font-size: 14px; color: var(--grey); text-align: center; margin-top: 8px; }
 .text .c { text-align: center; }
+.text .sig { width: 120px; background: none; border-radius: 0; }
+.text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
+.text .col > * + * { margin-top: 14px; }
+.text .col > :first-child { margin-top: 0; }
+.text .col figcaption { font-size: 13px; }
+.text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 .join { background: var(--blue); color: #fff; border-radius: 6px; padding: clamp(28px, 5vw, 44px); margin-top: 64px; text-align: center; }
 .join h2 { font-size: clamp(34px, 5vw, 50px); }
@@ -326,6 +334,10 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 36px; font-weight: 600; color: var(--blue); }
 .near a:hover { text-decoration: underline; }
 .near .new { margin-left: auto; text-align: right; }
+@media (max-width: 667px) {
+  .text .cols { grid-template-columns: 1fr; }
+  .text .col { font-size: inherit; line-height: inherit; }
+}
 @media (max-width: 760px) {
   .list a { grid-template-columns: minmax(0, 1fr) 24px; gap: 3px 16px; }
   .list time, .list b, .list span { grid-column: 1; }
@@ -376,14 +388,26 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <p>Wer gewinnt die Big10? Lass es uns wissen —&gt; <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></p>
 <h5>The Essentials</h5>
 <h2><strong>Any Given Saturday</strong></h2>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/db379dbc-bd79-4fb8-8d04-3667c3f8bc74/Unbenannt-283.png?t=1764890431" alt="" width="1200" height="675" loading="lazy"><figcaption>SEC Championship (Sa. 22:00 Uhr)</figcaption></figure>
 <p>🐘<strong> #9 Alabama: vs. #3 Georgia:</strong> Die Crimson Tide und die Bulldogs liefern sich das SEC-Finale im Mercedes-Benz Stadium in Atlanta. Georgia bringt eine starke Saison und stabil laufende Offense mit – Alabama antwortet mit dominanter Defense und Erfahrung im Titelrennen. Der Schlüssel wird sein, wer den Rhythmus bestimmen kann – Georgias Laufspiel und Ballkontrolle oder Alabamas physische Dominanz und Druck der Pass Rusher? Das Match hat alles: Titel, Prestige, Playoff-Implikationen – sollte Alabama hoch verlieren, könnten sie theoretisch noch aus den Playoffs fliegen.</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/b7c5307a-3092-4db3-88c2-89ddb69833e3/Unbenannt-284.png?t=1764890495" alt="" width="1200" height="675" loading="lazy"><figcaption>Big 12 Championship (Sa. 18:00 Uhr)</figcaption></figure>
 <p><strong>#4 Texas Tech vs. #11 BYU: </strong>In Arlington, TX, steht das Big 12-Finale zwischen den Red Raiders und den Cougars an. Texas Tech kommt mit Momentum, einer stabilen Defense und dem Drive eines Überraschungsteams – BYU bietet dagegen die typische Mischung aus explosiver Offense und variablen Spielzügen. Für BYU wird es darum gehen, den Druck aufs Feld zu bringen, während Tech versuchen muss, BYUs Big-Play-Potenzial durch Konstanz und physische Kontrolle zu neutralisieren. Während Texas Tech das erste Aufeinandertreffen in dieser Saison dominierte, stehen für BYU diesmal die Playoffs auf dem Spiel. Drama ist garantiert.</p>
+</div>
+</div>
+<div class="cols">
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/c1ff8087-6f37-4056-9ce5-05f804703e1f/Unbenannt-285.png?t=1764890566" alt="" width="1200" height="675" loading="lazy"><figcaption>ACC Championship (So. 02:00 Uhr)</figcaption></figure>
 <p><strong>#17 Virginia vs. Duke: </strong>In Charlotte steigt das ACC-Finale zwischen den Cavaliers und den Blue Devils. Virginia hat über die Saison eine gute Balance aus Offense und Defense gezeigt – Duke hingegen bringt eine der defensiv stabilsten Leistungen der Conference aufs Feld. Das Spiel könnte taktisch werden: Virginia will über Big Plays und Tempo punkten, Duke dagegen auf Sicherheit, Ballkontrolle und eine „keep it clean“-Mentalität. Sollte Duke gewinnen, und ein Sieger einer anderen Conference höher gerankt werden, könnte die ACC als Conference die Playoffs komplett verpassen!!!</p>
+</div>
+<div class="col">
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/9e248cac-25e9-4e41-a410-0f486725e2d0/Unbenannt-286.png?t=1764890621" alt="" width="1200" height="675" loading="lazy"><figcaption>AAC Championship (Sa. 02:00 Uhr)</figcaption></figure>
 <p><strong>#20 Tulane vs. #24 North Texas: </strong>Auch in der „Group of Five“-Welt ist dieses Spiel ein Big Deal. Die Tulane Green Wave trifft auf die North Texas Mean Green zum AAC-Title Game. Tulane bringt taktische Disziplin, solides Run Game und Konstanz mit – North Texas kontert mit Tempo, explosiven Plays. Für Tulane zählt Kontrolle, Ballbesitz und Fehlervermeidung. Ein Charaktertest für beide, in dem sich Geschichte schreiben lässt. Es geht um nichts weniger als eine Playoffteilnahme. (<em>Auch wenn der Sieger höchstwahrscheinlich in der ersten Playoff-Runde eine Klatsche kassieren wird</em>)</p>
+</div>
+</div>
 <a href="https://forms.gle/S43HHya88VJRvTPs9" class="btn" target="_blank" rel="noopener">Was ist dein Lieblingsteam?</a><h5>Prime Time</h5>
 <h2>Das Kalender-Problem</h2>
 <figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/ec02fa29-777a-481b-8380-82caea9bd992/Unbenannt-287.png?t=1764890971" alt="" width="1200" height="675" loading="lazy"><figcaption>Lane Kiffin bei seiner ersten LSU Presse Konferenz</figcaption></figure>
@@ -406,7 +430,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <h3><strong>Danke, dass du dabei bist!</strong></h3>
 <ul><li>Wie fandest du diese Ausgabe? Lass uns gerne dein Feedback da, wir würden uns freuen: <a href="mailto:webmaster@thetailgate.de">webmaster@thetailgate.de</a></li><li>Bei <strong>THE TAILGATE</strong> sind wir überzeugt: College Football ist im deutschsprachigen Raum noch viel zu klein. Das ändern wir – und du kannst Teil davon sein. Diese Saison wird special!</li></ul>
 <p class="c">Stay Crispy &amp; See you on Monday,</p>
-<figure><img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,width=1200,quality=80,format=auto,onerror=redirect/uploads/asset/file/4cf4ff85-d3d7-41ce-a9ba-9c8c4934a306/1200_630_Logo.png?t=1756392836" alt="" width="1200" height="630" style="width:20%" loading="lazy"></figure>
+<figure><img class="sig" src="/img/logo-royal.png" alt="The Tailgate" width="582" height="298" loading="lazy"></figure>
 </div>
 <div class="join"><h2 class="h">Nächste Ausgabe gratis</h2><p>Jeden Montag und Freitag in deiner Inbox.</p><a class="btn white" href="/#abo">Gratis anmelden</a></div>
 <nav class="near" aria-label="Weitere Ausgaben"><a href="/ausgaben/week-14-recap/">← Ältere Ausgabe</a><a class="new" href="/ausgaben/playoff-bound/">Neuere Ausgabe →</a></nav>
