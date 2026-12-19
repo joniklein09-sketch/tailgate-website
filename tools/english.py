@@ -7,14 +7,40 @@ python3 tools/english.py todo            issues without an up-to-date translatio
 python3 tools/english.py show <name>     German text, in the format to translate
 python3 tools/english.py check [<name>]  checks translations, shows what is wrong
 """
-import hashlib, re, sys
+import hashlib, json, re, sys
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).parent
 DE, EN = HERE / "issues", HERE / "en"
 BLOCK = re.compile(r'(</?(?:div|ul|ol|li|figure|figcaption|p|h[2-5]|blockquote)\b[^>]*>|<img\b[^>]*>|<a [^>]*class="btn"[^>]*>.*?</a>)', re.S)
 LINK = re.compile(r'<a (?![^>]*class="btn")[^>]*>')
 GERMAN = re.compile(r"\b(und|der|das|ist|nicht|wir|eine?|mit|auf|für|gegen|auch|Uhr|beim|wird|haben?|sind)\b")
+
+DAYS = "Mon Tue Wed Thu Fri Sat Sun".split()
+KICKOFF = re.compile(r"\b(" + "|".join(DAYS) + r")(?:, (Dec|Jan)\. (\d+),)? (\d+):(\d\d) ([ap])\.m\. German time")
+
+
+def kickoffs(text, slug):
+    """'Sat 2:00 a.m. German time' becomes 'Fri 8:00 p.m. ET / Sat 2:00 a.m. CET', for the first such day from the issue on."""
+    issued = next((date.fromisoformat(i["date"]) for i in json.loads((HERE / "issues.json").read_text(encoding="utf-8")) if i["url"].endswith("/" + slug)), None)
+    if not issued:
+        return text
+
+    def both(m):
+        day, month, num, h, mi, ap = m.groups()
+        if month:
+            d = date(issued.year + (month == "Jan" and issued.month > 6), {"Dec": 12, "Jan": 1}[month], int(num))
+        else:
+            d = issued + timedelta((DAYS.index(day) - issued.weekday()) % 7)
+        de = datetime(d.year, d.month, d.day, int(h) % 12 + 12 * (ap == "p"), int(mi), tzinfo=ZoneInfo("Europe/Berlin"))
+        us = de.astimezone(ZoneInfo("America/New_York"))
+        clock = lambda t: f"{t.hour % 12 or 12}:{t.minute:02} {'ap'[t.hour > 11]}.m."
+        name = lambda t: DAYS[t.weekday()] + (f", {t:%b}. {t.day}," if month else "")
+        return f"{name(us)} {clock(us)} ET / {name(de) + ' ' if us.date() != de.date() else ''}{clock(de)} {de.tzname()}"
+
+    return KICKOFF.sub(both, text)
 
 
 def split(text):
@@ -59,6 +85,8 @@ def problems(slug):
         en = lines[n]
         if en == "-":
             continue
+        if "German time" in KICKOFF.sub("", en):
+            bad.append(f"{n}: kickoff needs the form 'Sat 9:30 p.m. German time', or write ET and CET yourself")
         tags = lambda s: sorted(re.findall(r"</?a\d+>", s))
         if tags(de) != tags(en):
             bad.append(f"{n}: links differ")
@@ -87,7 +115,7 @@ def english(slug):
     out = "".join(parts)
     for _ in range(3):
         out = re.sub(r"<(p|li|ul|ol|h[2-5]|figcaption)(?: [^>]*)?>\s*</\1>\n?", "", out)
-    return head["sub"], out
+    return head["sub"], kickoffs(out, slug)
 
 
 def todo():

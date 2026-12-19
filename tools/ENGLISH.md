@@ -17,7 +17,8 @@ The Tailgate is a German college football briefing by two friends who love the s
 - Links: keep `<a1>…</a1>` with the same numbers, around the matching words. The order may change. Keep `<strong>`, `<em>`, `<br>` and emojis. Write `&amp;` for &.
 - Quotes: “ ” instead of „ “. English quotes of players and coaches stay word for word; quotes given in German become indirect speech unless the English original is in the text.
 - Numbers the American way: 38-7, 1,012 yards, 36.5 points, $9 million. The winner's score comes first when the sentence says who won.
-- Kickoffs stay in German time, as in "Sat 9:30 p.m. German time" (02:00 Uhr is 2:00 a.m.).
+- Kickoffs: write exactly "Sat 9:30 p.m. German time", always with the day (02:00 Uhr is 2:00 a.m.; with a date: "Wed, Dec. 30, 3:00 a.m. German time"). The website turns this into "Sat 3:30 p.m. ET / 9:30 p.m. CET" by itself.
+- Times inside a sentence that do not fit this form: write both yourself, US Eastern first, as in "on Tuesday at 7:00 p.m. ET (Wednesday, 1:00 a.m. CET)". Germany is 6 hours ahead, only 5 between the last Sunday of October and the first Sunday of November and for about three weeks in March. German summer time is CEST.
 - Football words the way American fans say them: road team, favored by, ranked, seed, bye, pick, walk-off field goal.
 - "Newsletter" becomes "briefing". The issues are free: never suggest that they cost money.
 - No long dashes between parts of a sentence; use a comma, colon or full stop.

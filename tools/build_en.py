@@ -49,7 +49,7 @@ T = [
     ("Miami läuft aufs Feld", "Miami running onto the field", 1),
     ('<div class="d">Freitag</div>', '<div class="d">Friday</div>', 1),
     ("Welche Spiele du am Samstag schauen musst, worum es geht und wann sie in deutscher Zeit starten.",
-     "Which games to watch on Saturday, what's at stake and when they kick off in German time.", 1),
+     "Which games to watch on Saturday, what's at stake and when they kick off, in ET and Central European time.", 1),
     # inside
     ("Was drin ist", "What's inside", 1),
     ("Jede Woche<br>im Briefing", "Every week<br>in the briefing", 1),
