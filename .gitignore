@@ -1,2 +1,3 @@
 .DS_Store
 _previews/
+__pycache__/
