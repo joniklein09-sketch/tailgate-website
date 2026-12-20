@@ -13,7 +13,7 @@ SITE = Path(__file__).resolve().parent.parent
 FORM_DE = "88c0de85-cc76-44cb-a0d6-4f3ff56f4e0f"
 # The English form belongs to the English beehiiv account
 FORM_EN = "6ccc674d-16d9-4672-b666-58bdc6238dfb"
-SUBSCRIBE_EN = "https://jonathans-newsletter-82022d.beehiiv.com/subscribe"
+SUBSCRIBE_EN = "https://thetailgate-en.beehiiv.com/subscribe"
 
 # (German, English, how often it occurs)
 T = [
