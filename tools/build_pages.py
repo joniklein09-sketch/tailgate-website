@@ -268,6 +268,23 @@ write("en/welcome", page("en", "You're in! | The Tailgate", "Your signup is conf
 <div class="acts"><a class="btn" href="/en/issues/">Start reading</a><a class="btn line" href="https://www.instagram.com/thetailgateee/" target="_blank" rel="noopener">Follow us on Instagram</a></div>
 <p class="tip">Quick tip: if one of our emails ends up in spam or promotions, drag it into your inbox once. That way you won't miss an issue.</p></div>""", *W, noindex=True))
 
+# Both sign-up forms lead here right after the click (set in beehiiv, "Redirect to an external website"): the confirmation email is still missing.
+B = ("/fast-geschafft/", "/en/almost-there/")
+MAIL = '<div class="ok"><svg style="stroke-dasharray:none" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>'
+TIDY = "<script>if (location.search) history.replaceState(null, '', location.pathname);</script>"
+write("fast-geschafft", page("de", "Fast geschafft! | The Tailgate", "Bestätige noch kurz deine Anmeldung.", f"""<div class="in">{MAIL}
+<span class="label">Nur noch ein Klick</span>
+<h1 class="h">Fast geschafft!</h1>
+<p class="intro">Check dein Postfach: Wir haben dir gerade eine Mail geschickt. Klick darin auf <strong>„Anmeldung bestätigen“</strong>, dann bist du dabei.</p>
+<p class="tip" style="margin-top:34px">Nichts da? Warte kurz und schau auch im Spam und unter Werbung nach. Die Mail kommt von The Tailgate und heißt „Bestätige deine Einladung zu The Tailgate“.</p></div>
+{TIDY}""", *B, noindex=True))
+write("en/almost-there", page("en", "Almost there! | The Tailgate", "Just confirm your signup.", f"""<div class="in">{MAIL}
+<span class="label">One click to go</span>
+<h1 class="h">Almost there!</h1>
+<p class="intro">Check your inbox: we just sent you an email. Hit <strong>“Confirm signup”</strong> in it and you're in.</p>
+<p class="tip" style="margin-top:34px">Nothing there? Give it a minute and check your spam and promotions folders too. The email comes from The Tailgate and is called “Confirm your invite to The Tailgate”.</p></div>
+{TIDY}""", *B, noindex=True))
+
 S = ("/teilen/", "/en/share/")
 
 
