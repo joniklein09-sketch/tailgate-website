@@ -161,17 +161,17 @@ a { color: inherit; text-decoration: none; }
 .ed .ph { aspect-ratio: 16/10; overflow: hidden; background: var(--mist); }
 .ed .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .ed:hover .ph img { transform: scale(1.04); }
-.ed .body { padding: 18px 20px 22px; }
+.ed .body { padding: 18px 20px 22px; container-type: inline-size; }
 .ed .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--grey); font-weight: 600; }
 .ed .meta b { color: var(--blue); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
-.ed h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1.05; margin-top: 8px; color: var(--navy); }
+.ed h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: min(30px, 200cqi / var(--n, 1)); line-height: 1.05; margin-top: 8px; color: var(--navy); overflow-wrap: break-word; }
 .ed.big { grid-column: span 2; grid-row: span 2; position: relative; min-height: 540px; color: #fff; border: 0; }
 .ed.big .ph { position: absolute; inset: 0; aspect-ratio: auto; }
 .ed.big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,40,0) 40%, rgba(5,10,40,.85)); }
 .ed.big .body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(22px, 3vw, 36px); }
 .ed.big .meta { color: rgba(255,255,255,.85); }
 .ed.big .meta b { color: #fff; background: var(--blue); padding: 5px 10px; }
-.ed.big h3 { color: #fff; font-size: clamp(46px, 5.4vw, 84px); }
+.ed.big h3 { color: #fff; font-size: min(clamp(46px, 5.4vw, 84px), 200cqi / var(--n, 1)); } /* --n = letters in the longest word */
 .ed.big .read { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 15px; border-bottom: 2px solid #fff; }
 .more { margin-top: 36px; text-align: center; }
 
@@ -389,29 +389,29 @@ footer .social a + a svg { width: 20px; height: 20px; }
         <div class="ph"><img src="img/hero-olemiss.jpg" alt="" loading="lazy"></div>
         <div class="body">
           <div class="meta"><b>Neu</b><span>25. Dezember 2026</span></div>
-          <h3>Weihnachtsausgabe</h3>
+          <h3 style="--n:17">Weihnachtsausgabe</h3>
           <span class="read">Jetzt lesen</span>
         </div>
       </a>
       <a class="ed rv" href="ausgaben/week-16-recap/">
         <div class="ph"><img src="img/runout.jpg" alt="" loading="lazy"></div>
-        <div class="body"><div class="meta"><b>Recap</b><span>21. Dez.</span></div><h3>Week 16 Recap</h3></div>
+        <div class="body"><div class="meta"><b>Recap</b><span>21. Dez.</span></div><h3 style="--n:5">Week 16 Recap</h3></div>
       </a>
       <a class="ed rv" href="ausgaben/week-16-preview/">
         <div class="ph"><img src="img/trophy.jpg" alt="" loading="lazy"></div>
-        <div class="body"><div class="meta"><b>Preview</b><span>18. Dez.</span></div><h3>Week 16 Preview</h3></div>
+        <div class="body"><div class="meta"><b>Preview</b><span>18. Dez.</span></div><h3 style="--n:7">Week 16 Preview</h3></div>
       </a>
       <a class="ed rv" href="ausgaben/week-15-preview/">
         <div class="ph"><img src="img/texas.jpg" alt="" loading="lazy"></div>
-        <div class="body"><div class="meta"><b>Preview</b><span>11. Dez.</span></div><h3>Week 15 Preview</h3></div>
+        <div class="body"><div class="meta"><b>Preview</b><span>11. Dez.</span></div><h3 style="--n:7">Week 15 Preview</h3></div>
       </a>
       <a class="ed rv" href="ausgaben/week-14-recap-a0b1/">
         <div class="ph"><img src="img/sectrophy.jpg" alt="" loading="lazy"></div>
-        <div class="body"><div class="meta"><b>Recap</b><span>8. Dez.</span></div><h3>Week 14 Recap</h3></div>
+        <div class="body"><div class="meta"><b>Recap</b><span>8. Dez.</span></div><h3 style="--n:5">Week 14 Recap</h3></div>
       </a>
       <a class="ed rv" href="ausgaben/week-14-preview-8e42/">
         <div class="ph"><img src="img/miami.jpg" alt="" loading="lazy"></div>
-        <div class="body"><div class="meta"><b>Preview</b><span>4. Dez.</span></div><h3>Week 14 Preview</h3></div>
+        <div class="body"><div class="meta"><b>Preview</b><span>4. Dez.</span></div><h3 style="--n:7">Week 14 Preview</h3></div>
       </a>
 <!-- /latest issues -->
     </div>

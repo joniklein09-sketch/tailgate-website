@@ -76,9 +76,9 @@ class Cleaner(HTMLParser):
             close = "mute"
         elif self.mute:
             pass
-        elif tag == "div" and re.match(r"width:(?!100)\d+%", style):  # a column; the div around it is the row
+        elif tag == "div" and (share := re.match(r"width:(?!100)(\d+)(?:\.\d+)?%", style)):  # a column; the div around it is the row
             if self.stack[-1] == "":
-                self.out.append('<div class="cols">')
+                self.out.append('<div class="cols three">' if int(share[1]) < 40 else '<div class="cols">')
                 self.stack[-1] = "</div>"
             self.out.append('<div class="col">')
             close = "</div>"
@@ -146,7 +146,7 @@ def clean(page, title, old=""):
     for _ in range(4):  # empty leftovers, from the inside out
         s = re.sub(r"<(strong|em|p|li|ul|ol|h[2-5]|figcaption|figure|a)(?: [^>]*)?>(?:\s|&nbsp;|\xa0|<br>)*</\1>", "", s)
     s = re.sub(r'<div class="col">\s*</div>', "", s)
-    s = re.sub(r'<div class="cols">\s*</div>', "", s)
+    s = re.sub(r'<div class="cols(?: three)?">\s*</div>', "", s)
     s = re.sub(r"<li><p>((?:(?!</?p>).)*)</p></li>", r"<li>\1</li>", s, flags=re.S)
     s = re.sub(rf"<figcaption>\s*{re.escape(html.escape(title, quote=False))}\s*</figcaption>", "", s, count=1)
-    return re.sub(r"(</(?:p|ul|ol|h[2-5]|figure|blockquote|div)>|<div class=\"cols?\">)", r"\1\n", s).strip() + "\n"
+    return re.sub(r"(</(?:p|ul|ol|h[2-5]|figure|blockquote|div)>|<div class=\"cols?(?: three)?\">)", r"\1\n", s).strip() + "\n"

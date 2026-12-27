@@ -11,7 +11,7 @@ import html, re, shutil, subprocess, sys
 from pathlib import Path
 
 from english import english
-from issues import cards, link, load, long, short
+from issues import cards, link, load, long, longest, short
 
 SITE = Path(__file__).resolve().parent.parent
 home = (SITE / "index.html").read_text(encoding="utf-8")
@@ -51,7 +51,8 @@ CSS = """
 .read .back { font-weight: 600; font-size: 15px; color: var(--blue); }
 .read .back:hover { text-decoration: underline; }
 .read header { margin: 34px 0 clamp(28px, 4vw, 44px); }
-.read h1 { font-size: clamp(50px, 8vw, 96px); margin: 8px 0 12px; }
+.read header { container-type: inline-size; }
+.read h1 { font-size: min(clamp(50px, 8vw, 96px), 200cqi / var(--n, 1)); margin: 8px 0 12px; overflow-wrap: break-word; } /* --n = letters in the longest word */
 .read .when { color: var(--grey); font-size: 15px; font-weight: 600; margin-top: 14px; }
 .text { font-size: 18px; line-height: 1.65; color: #232c3d; overflow-wrap: anywhere; }
 .text > * + * { margin-top: 20px; }
@@ -73,9 +74,13 @@ CSS = """
 .text .c { text-align: center; }
 .text .sig { width: 120px; background: none; border-radius: 0; }
 .text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .three { grid-template-columns: repeat(3, 1fr); gap: 10px 28px; background: var(--mist); border-radius: 6px; padding: 24px; }
 .text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
 .text .col > * + * { margin-top: 14px; }
 .text .col > :first-child { margin-top: 0; }
+/* The watchlist: three columns next to each other, on phones too; the games start on the same line */
+.text .three:not(:has(.col > :nth-child(3), .col > :only-child)) .col { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.text .three:not(:has(.col > :nth-child(3), .col > :only-child)) .col > * { margin-top: 0; }
 .text .col figcaption { font-size: 13px; }
 .text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
@@ -88,6 +93,8 @@ CSS = """
 @media (max-width: 667px) {
   .text .cols { grid-template-columns: 1fr; }
   .text .col { font-size: inherit; line-height: inherit; }
+  .text .three { grid-template-columns: repeat(3, 1fr); gap: 8px 12px; padding: 18px 12px; }
+  .text .three .col { font-size: 14px; line-height: 1.4; }
 }
 @media (max-width: 760px) {
   .share .acts { display: grid; width: 260px; }
@@ -227,7 +234,7 @@ def reading(i, lang, text, sub, older, newer, has_en):
 <a class="back" href="{w["archive"]}">{w["all"]}</a>
 <header>
 <span class="label">{i["kind"]}</span>
-<h1 class="h">{title}</h1>
+<h1 class="h" style="--n:{longest(i["title"])}">{title}</h1>
 {f'<p class="intro">{sub}</p>' if sub else ""}
 <p class="when"><time datetime="{d}">{long(d, lang)}</time> · {minutes} {w["min"]}</p>
 </header>

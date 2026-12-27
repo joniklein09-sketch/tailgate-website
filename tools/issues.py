@@ -67,9 +67,15 @@ def link(i, lang):
     return f'en/issues/{i["slug"]}/' if lang == "en" and english(i["slug"]) else f'ausgaben/{i["slug"]}/'
 
 
+def longest(title):
+    """Letters in the longest word: the CSS shrinks a headline until that word fits on one line."""
+    return max(map(len, re.split(r"[\s-]+", title)))
+
+
 def cards(lang, base=""):
     out = []
     for k, i in enumerate(load()[:6]):
+        n = longest(i["title"])
         d, title, img = i["date"], html.escape(i["title"]), f'<div class="ph"><img src="{base}img/{i["photo"]}.jpg" alt="" loading="lazy"></div>'
         if k == 0:
             day = long(d, lang)
@@ -78,7 +84,7 @@ def cards(lang, base=""):
         {img}
         <div class="body">
           <div class="meta"><b>{new}</b><span>{day}</span></div>
-          <h3>{title}</h3>
+          <h3 style="--n:{n}">{title}</h3>
           <span class="read">{read}</span>
         </div>
       </a>''')
@@ -86,6 +92,6 @@ def cards(lang, base=""):
             kind = i["kind"]
             out.append(f'''      <a class="ed rv" href="{base}{link(i, lang)}">
         {img}
-        <div class="body"><div class="meta"><b>{kind}</b><span>{short(d, lang)}</span></div><h3>{title}</h3></div>
+        <div class="body"><div class="meta"><b>{kind}</b><span>{short(d, lang)}</span></div><h3 style="--n:{n}">{title}</h3></div>
       </a>''')
     return "\n".join(out)

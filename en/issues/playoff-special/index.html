@@ -156,17 +156,17 @@ a { color: inherit; text-decoration: none; }
 .ed .ph { aspect-ratio: 16/10; overflow: hidden; background: var(--mist); }
 .ed .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .ed:hover .ph img { transform: scale(1.04); }
-.ed .body { padding: 18px 20px 22px; }
+.ed .body { padding: 18px 20px 22px; container-type: inline-size; }
 .ed .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--grey); font-weight: 600; }
 .ed .meta b { color: var(--blue); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
-.ed h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1.05; margin-top: 8px; color: var(--navy); }
+.ed h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: min(30px, 200cqi / var(--n, 1)); line-height: 1.05; margin-top: 8px; color: var(--navy); overflow-wrap: break-word; }
 .ed.big { grid-column: span 2; grid-row: span 2; position: relative; min-height: 540px; color: #fff; border: 0; }
 .ed.big .ph { position: absolute; inset: 0; aspect-ratio: auto; }
 .ed.big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,40,0) 40%, rgba(5,10,40,.85)); }
 .ed.big .body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(22px, 3vw, 36px); }
 .ed.big .meta { color: rgba(255,255,255,.85); }
 .ed.big .meta b { color: #fff; background: var(--blue); padding: 5px 10px; }
-.ed.big h3 { color: #fff; font-size: clamp(46px, 5.4vw, 84px); }
+.ed.big h3 { color: #fff; font-size: min(clamp(46px, 5.4vw, 84px), 200cqi / var(--n, 1)); } /* --n = letters in the longest word */
 .ed.big .read { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 15px; border-bottom: 2px solid #fff; }
 .more { margin-top: 36px; text-align: center; }
 
@@ -313,7 +313,8 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .read .back { font-weight: 600; font-size: 15px; color: var(--blue); }
 .read .back:hover { text-decoration: underline; }
 .read header { margin: 34px 0 clamp(28px, 4vw, 44px); }
-.read h1 { font-size: clamp(50px, 8vw, 96px); margin: 8px 0 12px; }
+.read header { container-type: inline-size; }
+.read h1 { font-size: min(clamp(50px, 8vw, 96px), 200cqi / var(--n, 1)); margin: 8px 0 12px; overflow-wrap: break-word; } /* --n = letters in the longest word */
 .read .when { color: var(--grey); font-size: 15px; font-weight: 600; margin-top: 14px; }
 .text { font-size: 18px; line-height: 1.65; color: #232c3d; overflow-wrap: anywhere; }
 .text > * + * { margin-top: 20px; }
@@ -335,9 +336,13 @@ footer .social a + a svg { width: 20px; height: 20px; }
 .text .c { text-align: center; }
 .text .sig { width: 120px; background: none; border-radius: 0; }
 .text .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.text .three { grid-template-columns: repeat(3, 1fr); gap: 10px 28px; background: var(--mist); border-radius: 6px; padding: 24px; }
 .text .col { min-width: 0; font-size: 16px; line-height: 1.6; }
 .text .col > * + * { margin-top: 14px; }
 .text .col > :first-child { margin-top: 0; }
+/* The watchlist: three columns next to each other, on phones too; the games start on the same line */
+.text .three:not(:has(.col > :nth-child(3), .col > :only-child)) .col { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.text .three:not(:has(.col > :nth-child(3), .col > :only-child)) .col > * { margin-top: 0; }
 .text .col figcaption { font-size: 13px; }
 .text .col:only-child:not(:has(img)) { grid-column: 1 / -1; font-size: inherit; line-height: inherit; }
 .text > .btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
@@ -350,6 +355,8 @@ footer .social a + a svg { width: 20px; height: 20px; }
 @media (max-width: 667px) {
   .text .cols { grid-template-columns: 1fr; }
   .text .col { font-size: inherit; line-height: inherit; }
+  .text .three { grid-template-columns: repeat(3, 1fr); gap: 8px 12px; padding: 18px 12px; }
+  .text .three .col { font-size: 14px; line-height: 1.4; }
 }
 @media (max-width: 760px) {
   .share .acts { display: grid; width: 260px; }
@@ -380,7 +387,7 @@ footer .social a + a svg { width: 20px; height: 20px; }
 <a class="back" href="/en/issues/">← All issues</a>
 <header>
 <span class="label">Special</span>
-<h1 class="h">Playoff Special</h1>
+<h1 class="h" style="--n:7">Playoff Special</h1>
 <p class="intro">24 teams from 2027 &amp; the new CFP rankings</p>
 <p class="when"><time datetime="2026-11-11">November 11, 2026</time> · 5 min read</p>
 </header>
