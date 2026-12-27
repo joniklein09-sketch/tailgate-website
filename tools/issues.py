@@ -36,7 +36,7 @@ def top_story(slug):
 def title_photo(slug):
     """Address of the first photo in the briefing: it always belongs to the main topic."""
     f = Path(__file__).with_name("issues") / (slug + ".html")
-    m = re.search(r'<img src="(https://media\.beehiiv\.com/[^"]+)"', f.read_text(encoding="utf-8")) if f.exists() else None
+    m = re.search(r'<img src="([^"]+)"', f.read_text(encoding="utf-8")) if f.exists() else None
     return m[1] if m else ""
 
 

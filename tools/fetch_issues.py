@@ -14,6 +14,17 @@ TEXTS = Path(__file__).with_name("issues")
 TEXTS.mkdir(exist_ok=True)
 
 
+# Title photo replaced on the website (wrong one in the sent issue): file in img/, alt text, width, height
+PHOTO = {"week-14-preview-8e42": ("week-14-preview.jpg", "Georgias Nate Frazier im SEC Championship Game 2024 gegen Texas", 1600, 1066)}
+
+
+def own_photo(slug, text):
+    if slug not in PHOTO:
+        return text
+    name, alt, w, h = PHOTO[slug]
+    return re.sub(r'<img src="[^"]+"[^>]*>', f'<img src="/img/{name}" alt="{alt}" width="{w}" height="{h}" loading="lazy">', text, count=1)
+
+
 def text_file(url):
     return TEXTS / (url.rsplit("/", 1)[1] + ".html")
 
@@ -41,7 +52,7 @@ def issue(url):
     if not (found["title"] and found["date"]):
         raise SystemExit("Title or date missing: " + url)
     old = text_file(url).read_text(encoding="utf-8") if text_file(url).exists() else ""
-    text = clean(page, found["title"], old)
+    text = own_photo(url.rsplit("/", 1)[1], clean(page, found["title"], old))
     if len(re.sub(r"<[^>]+>", "", text)) < 300:
         raise SystemExit("Hardly any text found: " + url)
     text_file(url).write_text(text, encoding="utf-8")
