@@ -13,9 +13,7 @@ SUB = {"title-games-preview": "Das Kalender-Problem", "week-14-preview": "Rivalr
        "week-5-preview": "White Out in Happy Valley", "week-4-recap": "The Hoosiers Are Legit", "week-3-recap": "Wide Right in Knoxville",
        "new-post-42d1": "Rocky Top Calling", "new-post-30ff": "Schock im Swamp", "new-post-4a41": "Clash der Quarterbacks",
        "college-football-week-1-recap": "Reality Check"}
-# Card photos chosen by hand; every other issue takes the next one from POOL
-PHOTO = {"week-16-preview": "trophy", "week-15-preview": "texas", "week-14-recap-a0b1": "sectrophy", "week-14-preview-8e42": "miami",
-         "week-13-recap-92a5": "ole", "playoff-special": "secflag"}
+# Only for issues without a photo of their own
 POOL = ["georgia", "osu", "nd", "bama", "runout", "hero-olemiss", "byu-white", "texas", "miami", "ole", "trophy", "sectrophy"]
 
 M_DE = "Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.".split()
@@ -35,6 +33,17 @@ def top_story(slug):
     return html.unescape(re.sub(r"<[^>]+>", "", m[1])).strip() if m else ""
 
 
+def title_photo(slug):
+    """Address of the first photo in the briefing: it always belongs to the main topic."""
+    f = Path(__file__).with_name("issues") / (slug + ".html")
+    m = re.search(r'<img src="(https://media\.beehiiv\.com/[^"]+)"', f.read_text(encoding="utf-8")) if f.exists() else None
+    return m[1] if m else ""
+
+
+def sized(photo, width):
+    return photo.replace("width=1200,", f"width={width},")
+
+
 def load():
     out = []
     for i in json.loads(Path(__file__).with_name("issues.json").read_text(encoding="utf-8")):
@@ -48,13 +57,8 @@ def load():
             sub = top_story(slug)
         kind = next((w for w in ("Preview", "Recap") if w in title), "Special")
         out.append({"slug": slug, "kind": kind, "title": title, "sub": sub, "date": date.fromisoformat(i["date"])})
-    photos, n = [], 0  # oldest first, so a photo stays with its issue and never repeats among six neighbours
-    for i in reversed(out):
-        photo = PHOTO.get(i["slug"])
-        while not photo or (i["slug"] not in PHOTO and photo in photos[-5:]):
-            photo, n = POOL[n % len(POOL)], n + 1
-        i["photo"] = photo
-        photos.append(photo)
+    for n, i in enumerate(reversed(out)):
+        i["photo"] = title_photo(i["slug"]) or f"/img/{POOL[n % len(POOL)]}.jpg"
     return out
 
 
@@ -76,7 +80,7 @@ def cards(lang, base=""):
     out = []
     for k, i in enumerate(load()[:6]):
         n = longest(i["title"])
-        d, title, img = i["date"], html.escape(i["title"]), f'<div class="ph"><img src="{base}img/{i["photo"]}.jpg" alt="" loading="lazy"></div>'
+        d, title, img = i["date"], html.escape(i["title"]), f'<div class="ph"><img src="{sized(i["photo"], 800 if k else 1600)}" alt="" loading="lazy"></div>'
         if k == 0:
             day = long(d, lang)
             new, read = ("Neu", "Jetzt lesen") if lang == "de" else ("New", "Read now")

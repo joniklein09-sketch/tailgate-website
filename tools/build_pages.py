@@ -229,7 +229,7 @@ def reading(i, lang, text, sub, older, newer, has_en):
         text = re.sub(r'href="/ausgaben/([\w-]+)/"', lambda m: f'href="/{link({"slug": m[1]}, "en")}"', text).replace('href="/teilen/"', 'href="/en/share/"')
     near = "".join(f'<a{cls} href="/{link(n, lang)}">{label}</a>' for n, label, cls in ((older, w["old"], ""), (newer, w["new"], ' class="new"')) if n)
     head = (f'<meta property="og:title" content="{title} | The Tailgate">\n<meta property="og:description" content="{sub or w["about"]}">\n'
-            f'<meta property="og:image" content="https://thetailgate.de/img/{i["photo"]}.jpg">\n<meta property="og:url" content="https://thetailgate.de{own}">\n')
+            f'<meta property="og:image" content="{("https://thetailgate.de" if i["photo"].startswith("/") else "") + i["photo"].replace("format=auto", "format=jpeg")}">\n<meta property="og:url" content="https://thetailgate.de{own}">\n')
     write(own.strip("/"), page(lang, f'{w["title"].format(title, long(d, lang))} | The Tailgate', sub or f'{title}: {w["about"]}.', f"""<article class="read">
 <a class="back" href="{w["archive"]}">{w["all"]}</a>
 <header>
