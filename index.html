@@ -176,7 +176,7 @@ a { color: inherit; text-decoration: none; }
 .more { margin-top: 36px; text-align: center; }
 
 /* Instagram */
-.ig { background: var(--mist); overflow: hidden; overflow: clip; }
+.ig { overflow: hidden; overflow: clip; }
 .handle { display: inline-flex; align-items: center; gap: 12px; font-family: Anton, sans-serif; font-size: clamp(36px, 4.4vw, 60px); text-transform: uppercase; color: var(--blue); line-height: 1.1; margin-top: 8px; }
 .handle:hover { color: var(--blue-d); }
 .handle svg { width: .75em; height: .75em; }
@@ -187,6 +187,7 @@ a { color: inherit; text-decoration: none; }
 .rail a:hover img { transform: scale(1.04); }
 
 /* About */
+#about { background: var(--mist); }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .about h2 { font-size: clamp(46px, 6vw, 88px); color: var(--blue); margin: 8px 0 24px; line-height: 1.1; }
 .about p { color: #2b3548; max-width: 520px; font-size: 18px; }
@@ -195,7 +196,7 @@ a { color: inherit; text-decoration: none; }
 .stack { position: relative; aspect-ratio: 1; }
 .stack img { position: absolute; object-fit: cover; border-radius: 4px; }
 .stack img:nth-child(1) { width: 72%; height: 76%; left: 0; top: 0; }
-.stack img:nth-child(2) { width: 56%; height: 58%; right: 0; bottom: 0; border: 8px solid #fff; }
+.stack img:nth-child(2) { width: 56%; height: 58%; right: 0; bottom: 0; border: 8px solid var(--mist); }
 
 /* Tailgating: fold-out */
 .tg { background: var(--mist); }
@@ -419,6 +420,48 @@ footer .social a + a svg { width: 20px; height: 20px; }
   </div>
 </section>
 
+<section class="tg" id="tailgating">
+  <div class="wrap">
+    <details>
+      <summary>
+        <div>
+          <span class="label">Kurz erklärt</span>
+          <h2 class="h">Was ist Tailgating?</h2>
+        </div>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="in-tg">
+        <div class="tx">
+          <p class="lead">Die Party vor dem Spiel. Der Name kommt von der Heckklappe am Pickup: Klappe runter, Grill an, und Stunden vor dem Kickoff läuft auf dem Parkplatz vor dem Stadion schon die größte Party.</p>
+          <div class="b1">
+            <h3 class="h">Das Gefühl</h3>
+            <p>Es riecht nach BBQ, irgendwo spielt die Marching Band, und ständig fliegt ein Football an dir vorbei. Wildfremde drücken dir einen Burger in die Hand, und nach fünf Minuten gehörst du dazu.</p>
+          </div>
+          <div class="b2">
+            <h3 class="h">Was dazugehört</h3>
+            <p>Grill, Kühlbox, Campingstühle und die Farben deines Teams. Dazu eine Runde Cornhole und lange Diskussionen darüber, wer heute gewinnt. Ist der Kickoff mittags, gibt es die Burger eben zum Frühstück.</p>
+          </div>
+          <div class="b3">
+            <h3 class="h">Die Frat Section</h3>
+            <p>Hier feiern die Studentenverbindungen, und du hörst sie, bevor du sie siehst. Die Boxen sind viel zu groß, beim Beer Pong geht es schon vormittags um die Ehre, und irgendwer trägt immer eine gestreifte Latzhose in Teamfarben.</p>
+          </div>
+          <div class="b4">
+            <h3 class="h">Warum wir so heißen</h3>
+            <p>Weil es beim Tailgate um mehr geht als um das Spiel. Man kommt zusammen, redet über Football und freut sich auf das, was kommt. Genau so soll sich unser Briefing anfühlen.</p>
+          </div>
+        </div>
+        <div class="pics">
+          <img class="p-pickup" src="img/tailgate-pickup.jpg" width="1400" height="933" alt="Fans feiern auf der Ladefläche eines Pickups, vor ihnen eine Kühlbox" loading="lazy">
+          <img class="p-grill" src="img/tailgate-grill.jpg" width="1200" height="800" alt="Ein Fan im Trikot grillt auf dem Parkplatz" loading="lazy">
+          <img class="p-fans" src="img/tailgate-fans.jpg" width="1200" height="800" alt="Fans jubeln beim Tailgate" loading="lazy">
+          <img class="p-frat" src="img/tailgate-frat.jpg" width="1400" height="933" alt="Studenten einer Verbindung in gestreiften Latzhosen" loading="lazy">
+        </div>
+        <p class="credit">Fotos: West Virginia, Virginia Tech und Colorado State Athletics</p>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section class="sec ig" id="instagram">
   <div class="wrap">
     <div class="head">
@@ -465,48 +508,6 @@ footer .social a + a svg { width: 20px; height: 20px; }
       <img src="img/bama.jpg" alt="Alabama gegen LSU" loading="lazy">
       <img src="img/nd.jpg" alt="Notre Dame Quarterback" loading="lazy">
     </div>
-  </div>
-</section>
-
-<section class="tg" id="tailgating">
-  <div class="wrap">
-    <details>
-      <summary>
-        <div>
-          <span class="label">Kurz erklärt</span>
-          <h2 class="h">Was ist Tailgating?</h2>
-        </div>
-        <span class="plus" aria-hidden="true"></span>
-      </summary>
-      <div class="in-tg">
-        <div class="tx">
-          <p class="lead">Die Party vor dem Spiel. Der Name kommt von der Heckklappe am Pickup: Klappe runter, Grill an, und Stunden vor dem Kickoff läuft auf dem Parkplatz vor dem Stadion schon die größte Party.</p>
-          <div class="b1">
-            <h3 class="h">Das Gefühl</h3>
-            <p>Es riecht nach BBQ, irgendwo spielt die Marching Band, und ständig fliegt ein Football an dir vorbei. Wildfremde drücken dir einen Burger in die Hand, und nach fünf Minuten gehörst du dazu.</p>
-          </div>
-          <div class="b2">
-            <h3 class="h">Was dazugehört</h3>
-            <p>Grill, Kühlbox, Campingstühle und die Farben deines Teams. Dazu eine Runde Cornhole und lange Diskussionen darüber, wer heute gewinnt. Ist der Kickoff mittags, gibt es die Burger eben zum Frühstück.</p>
-          </div>
-          <div class="b3">
-            <h3 class="h">Die Frat Section</h3>
-            <p>Hier feiern die Studentenverbindungen, und du hörst sie, bevor du sie siehst. Die Boxen sind viel zu groß, beim Beer Pong geht es schon vormittags um die Ehre, und irgendwer trägt immer eine gestreifte Latzhose in Teamfarben.</p>
-          </div>
-          <div class="b4">
-            <h3 class="h">Warum wir so heißen</h3>
-            <p>Weil es beim Tailgate um mehr geht als um das Spiel. Man kommt zusammen, redet über Football und freut sich auf das, was kommt. Genau so soll sich unser Briefing anfühlen.</p>
-          </div>
-        </div>
-        <div class="pics">
-          <img class="p-pickup" src="img/tailgate-pickup.jpg" width="1400" height="933" alt="Fans feiern auf der Ladefläche eines Pickups, vor ihnen eine Kühlbox" loading="lazy">
-          <img class="p-grill" src="img/tailgate-grill.jpg" width="1200" height="800" alt="Ein Fan im Trikot grillt auf dem Parkplatz" loading="lazy">
-          <img class="p-fans" src="img/tailgate-fans.jpg" width="1200" height="800" alt="Fans jubeln beim Tailgate" loading="lazy">
-          <img class="p-frat" src="img/tailgate-frat.jpg" width="1400" height="933" alt="Studenten einer Verbindung in gestreiften Latzhosen" loading="lazy">
-        </div>
-        <p class="credit">Fotos: West Virginia, Virginia Tech und Colorado State Athletics</p>
-      </div>
-    </details>
   </div>
 </section>
 

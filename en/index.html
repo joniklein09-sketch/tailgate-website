@@ -176,7 +176,7 @@ a { color: inherit; text-decoration: none; }
 .more { margin-top: 36px; text-align: center; }
 
 /* Instagram */
-.ig { background: var(--mist); overflow: hidden; overflow: clip; }
+.ig { overflow: hidden; overflow: clip; }
 .handle { display: inline-flex; align-items: center; gap: 12px; font-family: Anton, sans-serif; font-size: clamp(36px, 4.4vw, 60px); text-transform: uppercase; color: var(--blue); line-height: 1.1; margin-top: 8px; }
 .handle:hover { color: var(--blue-d); }
 .handle svg { width: .75em; height: .75em; }
@@ -187,6 +187,7 @@ a { color: inherit; text-decoration: none; }
 .rail a:hover img { transform: scale(1.04); }
 
 /* About */
+#about { background: var(--mist); }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .about h2 { font-size: clamp(46px, 6vw, 88px); color: var(--blue); margin: 8px 0 24px; line-height: 1.1; }
 .about p { color: #2b3548; max-width: 520px; font-size: 18px; }
@@ -195,7 +196,7 @@ a { color: inherit; text-decoration: none; }
 .stack { position: relative; aspect-ratio: 1; }
 .stack img { position: absolute; object-fit: cover; border-radius: 4px; }
 .stack img:nth-child(1) { width: 72%; height: 76%; left: 0; top: 0; }
-.stack img:nth-child(2) { width: 56%; height: 58%; right: 0; bottom: 0; border: 8px solid #fff; }
+.stack img:nth-child(2) { width: 56%; height: 58%; right: 0; bottom: 0; border: 8px solid var(--mist); }
 
 /* Tailgating: fold-out */
 .tg { background: var(--mist); }
@@ -421,6 +422,48 @@ footer .social a + a svg { width: 20px; height: 20px; }
   </div>
 </section>
 
+<section class="tg" id="tailgating">
+  <div class="wrap">
+    <details>
+      <summary>
+        <div>
+          <span class="label">Quick explainer</span>
+          <h2 class="h">What is tailgating?</h2>
+        </div>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="in-tg">
+        <div class="tx">
+          <p class="lead">The party before the game. It's named after the tailgate of a pickup truck: tailgate down, grill on, and hours before kickoff the biggest party in town is already going in the stadium parking lot.</p>
+          <div class="b1">
+            <h3 class="h">The feeling</h3>
+            <p>It smells like BBQ, the marching band is playing somewhere, and there's always a football flying past you. Total strangers hand you a burger, and five minutes later you're one of them.</p>
+          </div>
+          <div class="b2">
+            <h3 class="h">What you need</h3>
+            <p>A grill, a cooler, camping chairs and your team's colors. Add a round of cornhole and long debates about who's winning today. And if kickoff is at noon, it's burgers for breakfast.</p>
+          </div>
+          <div class="b3">
+            <h3 class="h">The frat section</h3>
+            <p>This is where the fraternities party, and you'll hear them before you see them. The speakers are way too big, beer pong is a matter of honor before noon, and someone is always wearing striped overalls in team colors.</p>
+          </div>
+          <div class="b4">
+            <h3 class="h">Why we're called that</h3>
+            <p>Because a tailgate is about more than the game. People get together, talk football and look forward to what's coming. That's exactly how our briefing should feel.</p>
+          </div>
+        </div>
+        <div class="pics">
+          <img class="p-pickup" src="../img/tailgate-pickup.jpg" width="1400" height="933" alt="Fans partying in the bed of a pickup truck with a cooler in front of them" loading="lazy">
+          <img class="p-grill" src="../img/tailgate-grill.jpg" width="1200" height="800" alt="A fan in a jersey grilling in the parking lot" loading="lazy">
+          <img class="p-fans" src="../img/tailgate-fans.jpg" width="1200" height="800" alt="Fans cheering at a tailgate" loading="lazy">
+          <img class="p-frat" src="../img/tailgate-frat.jpg" width="1400" height="933" alt="Fraternity brothers in striped overalls" loading="lazy">
+        </div>
+        <p class="credit">Photos: West Virginia, Virginia Tech and Colorado State Athletics</p>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section class="sec ig" id="instagram">
   <div class="wrap">
     <div class="head">
@@ -467,48 +510,6 @@ footer .social a + a svg { width: 20px; height: 20px; }
       <img src="../img/bama.jpg" alt="Alabama vs. LSU" loading="lazy">
       <img src="../img/nd.jpg" alt="Notre Dame Quarterback" loading="lazy">
     </div>
-  </div>
-</section>
-
-<section class="tg" id="tailgating">
-  <div class="wrap">
-    <details>
-      <summary>
-        <div>
-          <span class="label">Quick explainer</span>
-          <h2 class="h">What is tailgating?</h2>
-        </div>
-        <span class="plus" aria-hidden="true"></span>
-      </summary>
-      <div class="in-tg">
-        <div class="tx">
-          <p class="lead">The party before the game. It's named after the tailgate of a pickup truck: tailgate down, grill on, and hours before kickoff the biggest party in town is already going in the stadium parking lot.</p>
-          <div class="b1">
-            <h3 class="h">The feeling</h3>
-            <p>It smells like BBQ, the marching band is playing somewhere, and there's always a football flying past you. Total strangers hand you a burger, and five minutes later you're one of them.</p>
-          </div>
-          <div class="b2">
-            <h3 class="h">What you need</h3>
-            <p>A grill, a cooler, camping chairs and your team's colors. Add a round of cornhole and long debates about who's winning today. And if kickoff is at noon, it's burgers for breakfast.</p>
-          </div>
-          <div class="b3">
-            <h3 class="h">The frat section</h3>
-            <p>This is where the fraternities party, and you'll hear them before you see them. The speakers are way too big, beer pong is a matter of honor before noon, and someone is always wearing striped overalls in team colors.</p>
-          </div>
-          <div class="b4">
-            <h3 class="h">Why we're called that</h3>
-            <p>Because a tailgate is about more than the game. People get together, talk football and look forward to what's coming. That's exactly how our briefing should feel.</p>
-          </div>
-        </div>
-        <div class="pics">
-          <img class="p-pickup" src="../img/tailgate-pickup.jpg" width="1400" height="933" alt="Fans partying in the bed of a pickup truck with a cooler in front of them" loading="lazy">
-          <img class="p-grill" src="../img/tailgate-grill.jpg" width="1200" height="800" alt="A fan in a jersey grilling in the parking lot" loading="lazy">
-          <img class="p-fans" src="../img/tailgate-fans.jpg" width="1200" height="800" alt="Fans cheering at a tailgate" loading="lazy">
-          <img class="p-frat" src="../img/tailgate-frat.jpg" width="1400" height="933" alt="Fraternity brothers in striped overalls" loading="lazy">
-        </div>
-        <p class="credit">Photos: West Virginia, Virginia Tech and Colorado State Athletics</p>
-      </div>
-    </details>
   </div>
 </section>
 
